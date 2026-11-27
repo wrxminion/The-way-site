@@ -99,8 +99,19 @@ def main():
     print('appeal records naming a trial judge:', len(oci_judge), flush=True)
 
     appeal_docket = {}   # appeals court docket id -> trial judge person id
+    # the dockets file is 5 GB and takes about an hour, so its result is kept next to the bulk files for a rerun
+    cache = os.path.join(folder, '_dockets_pass-%s.json' % date)
+    if os.path.exists(cache):
+        c = json.load(open(cache, encoding='utf-8'))
+        appeal_docket = c['appeal_docket']
+        for p, x in c['rec'].items():
+            if p in rec:
+                rec[p]['cases'].update(x['cases'])
+                rec[p]['kinds'].update(x['kinds'])
+                rec[p]['crim'] = x['crim']
+        print('dockets pass read from', cache, flush=True)
     n = 0
-    for r in rows(folder, 'dockets', date):
+    for r in ([] if os.path.exists(cache) else rows(folder, 'dockets', date)):
         n += 1
         if n % 5_000_000 == 0:
             print('  dockets read:', n, flush=True)
@@ -120,6 +131,10 @@ def main():
             if kind:
                 rec[p]['kinds'][kind[:80]] += 1
     print('dockets read:', n, 'appeal dockets tied to a judge:', len(appeal_docket), flush=True)
+    if n:
+        with open(cache, 'w', encoding='utf-8') as fh:
+            json.dump({'appeal_docket': appeal_docket, 'rec': {p: {'cases': x['cases'], 'kinds': x['kinds'], 'crim': sorted(x['crim'], reverse=True)[:5]}
+                                                               for p, x in rec.items()}}, fh)
 
     for r in rows(folder, 'opinion-clusters', date):
         cid, did = r['id'], r['docket_id']
