@@ -16,6 +16,7 @@ import urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_congress import ROOT, SITE_URL, e, long_date, page  # noqa: E402
 from photos import figure_html  # noqa: E402  D230: building photos
+from judge_record_html import by_president  # noqa: E402  D296: rulings and reversals by appointing president
 
 OUT = os.path.join(ROOT, 'site', 'government', 'courts')
 CHECKED = 'November 6, 2026'
@@ -274,13 +275,14 @@ def main():
             '<p class="gw-status">Article III of the Constitution sets up the federal courts. Checked against supremecourt.gov, uscourts.gov '
             'and the U.S. Code on %s.</p></header>'
             '<nav class="gw-jumps" aria-label="On this page"><a href="#levels">How a case moves</a><a href="#supreme-court">The Supreme Court</a>'
-            '<a href="#circuits">Circuit map</a>%s</nav>%s%s%s%s'
+            '<a href="#circuits">Circuit map</a>%s</nav>%s%s%s%s%s'
             '<section class="gw-record"><h2>Where this comes from.</h2><p>Justices and the building: supremecourt.gov. Court structure: uscourts.gov. '
             'Circuits and judgeships: 28 U.S.C. §§ 1, 41 and 44. Checked %s. Individual judges: the Federal Judicial Center’s judge directory. The 179 total is our sum of the counts in § 44. The map reuses the '
             'state outlines from our district lookup. Nothing here rates or ranks a judge.</p>'
             '<nav aria-label="Keep exploring"><a href="/how-government-works.html">How government works</a> · <a href="/government/congress/">Congress</a> · '
             '<a href="/government/executive/">The executive branch</a> · <a href="#top">Return to surface ↑</a></nav></section>') % (
-        CHECKED, '<a href="#judges">Every federal judge</a>' if jd else '', ladder, supreme, circuits, every_judge(), CHECKED)
+        CHECKED, '<a href="#judges">Every federal judge</a>' if jd else '', ladder, supreme, circuits, every_judge(),
+        by_president([(j['r']['nid'].strip(), j['president']) for j in jd['judges'] if not j.get('retired')]) if jd else '', CHECKED)
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8', newline='\n') as fh:
         fh.write(page('The federal courts', 'The Supreme Court, the 13 courts of appeals and the 94 district courts, layer by layer: '
