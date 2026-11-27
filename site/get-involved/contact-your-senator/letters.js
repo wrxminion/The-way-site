@@ -290,7 +290,7 @@
       return join([
         pick(['Dear ' + c.S + ',', c.S + ',', 'Hello ' + c.S + ',']),
         para([constituent(c), whoLine(c), pick(['I have a few questions I hope you will think about.', 'Before this vote, I want to ask you a few things.'])]),
-        shuffle(c.issue.questions[c.stance]).slice(0, 2).join('\n'),
+        shuffle((c.issue.questions || {})[c.stance] || []).slice(0, 2).join('\n'),
         para([pick(['For me, the answer is clear.', 'I have thought about these, and here is where I land.', 'My own answer is simple.']), ask(c)]),
         reasonsBlock(c),
         factsBlock(c, ['What I base that on:', 'Here is what I have read:', '']),
@@ -302,7 +302,7 @@
       return join([
         pick(['Dear ' + c.S + ',', 'Dear ' + c.full + ',']),
         para([constituent(c), whoLine(c), pick(['I know good people disagree about ' + c.topic + '.', 'I have tried to look at ' + c.topic + ' from both sides.', 'This is not a simple question, and I do not think it should be treated like one.'])]),
-        para([fill(c.issue.otherSide[c.stance], c), pick(['Still, I come down on one side.', 'After thinking it over, here is where I stand.', 'But on balance, my view is this.']), ask(c)]),
+        para([fill((c.issue.otherSide || {})[c.stance] || '', c), pick(['Still, I come down on one side.', 'After thinking it over, here is where I stand.', 'But on balance, my view is this.']), ask(c)]),
         factsBlock(c, ['What tipped it for me:', 'These facts weigh most with me:', '']),
         viewLine(c),
         reasonsBlock(c),
