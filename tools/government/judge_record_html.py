@@ -5,6 +5,7 @@ no script. Counts describe what is in a public archive, not every case, and noth
 import json
 import os
 import re
+import urllib.parse
 
 from build_congress import e, long_date
 
@@ -29,8 +30,8 @@ def load():
     return DATA
 
 
-def years_svg(years, label):
-    ys = sorted((int(y), n) for y, n in years.items() if y.isdigit() and int(y) >= 1950)
+def years_svg(years, label, since=1950):
+    ys = sorted((int(y), n) for y, n in years.items() if y.isdigit() and int(y) >= since)
     if not ys:
         return ''
     lo, hi = ys[0][0], max(ys[-1][0], ys[0][0])
@@ -43,6 +44,10 @@ def years_svg(years, label):
     return ('<figure class="gv-chart"><svg viewBox="0 0 %d 100" role="img" aria-label="%s, by year, %d to %d. Most in one year: %d.">%s</svg>'
             '<figcaption><span>%d</span><span>%s</span><span>%d</span></figcaption></figure>') % (
                 w, e(label), lo, hi, top, bars, lo, e(label), hi)
+
+
+def known(out):
+    return sum(n for k, n in (out or {}).items() if k != 'none')
 
 
 def outcome_html(out):
@@ -62,17 +67,17 @@ def outcome_html(out):
 
 
 def recent_html(items):
-    lis = ''.join('<li><a href="%s/opinion/%s/%s/">%s</a> <span class="gv-muted">%s · %s</span></li>' % (
+    lis = ''.join('<li><a href="%s/opinion/%s/%s/">%s</a> <span class="gv-muted">%s%s</span></li>' % (
         CL, e(str(cid)), e(slug), e(name or 'Untitled case'), e(long_date(d) if re.match(r'\d{4}-\d{2}-\d{2}$', d or '') else d),
-        e(dict(WORDS).get(o, o))) for d, name, cid, slug, o in items)
+        '' if o == 'none' else ' · ' + e(dict(WORDS).get(o, o))) for d, name, cid, slug, o in items)
     return '<details><summary>Newest decisions</summary><div class="gw-detail"><ul class="gv-list">%s</ul></div></details>' % lis
 
 
 def ask_link(text):
-    return '/members/pull-a-thread.html?ask=' + re.sub(r'\s+', '+', text.strip())
+    return '/members/pull-a-thread.html?ask=' + urllib.parse.quote_plus(re.sub(r'\s+', ' ', text.strip()))
 
 
-def record_sections(nid, name, is_sc):
+def record_sections(nid, name, is_sc, since=''):
     """Returns the HTML for the two sections. Every judge gets the help box, even with no record rows."""
     d = load()
     rec = d['judges'].get(str(nid))
@@ -84,7 +89,9 @@ def record_sections(nid, name, is_sc):
                'federal cases but not all of them, so these are counts of what is public there, not a full record. Nothing here rates or '
                'ranks a judge. <a class="gw-source" href="%s">This judge on CourtListener ↗</a></p>') % (
                    e(long_date(meta.get('file_date', ''))), e(cl))
-        if rec.get('panel'):
+        # Nov 28 2026: CourtListener's free files list panel judges for few appeals and almost never record the outcome
+        # (47,359 of 47,396 panel decisions and all 7,869 appeals had none). So outcomes and panels show only once the data has them.
+        if rec.get('panel') and known(rec['panel']['out']) >= 20:
             p = rec['panel']
             n = sum(p['years'].values())
             parts.append('<h3>Decisions on appeals panels they sat on: %s</h3>%s<p class="gv-small">What the panel did with the decision it '
@@ -93,9 +100,11 @@ def record_sections(nid, name, is_sc):
         if rec.get('appeals'):
             a = rec['appeals']
             n = sum(a['years'].values())
-            parts.append('<h3>Their own cases that went up on appeal: %s decisions</h3>%s<p class="gv-small">What the appeals court did with '
-                         'this judge’s ruling.</p>%s%s' % (format(n, ','), years_svg(a['years'], 'Appeals decided'), outcome_html(a['out']),
-                                                          recent_html(a['recent'])))
+            out = (outcome_html(a['out']) if known(a['out']) >= 5 else
+                   '<p class="gv-small">The free archive does not record what the appeals court decided in these cases yet. '
+                   'Each decision is linked below, and the outcome is in its text.</p>')
+            parts.append('<h3>Their own cases that went up on appeal: %s appeals court decision%s</h3>%s%s%s' % (
+                format(n, ','), '' if n == 1 else 's', years_svg(a['years'], 'Appeals court decisions', int(since) if str(since).isdigit() else 1950), out, recent_html(a['recent'])))
         if rec.get('cases'):
             c = rec['cases']
             kinds = ''.join('<li>%s: <strong>%s</strong></li>' % (e(k), format(n, ',')) for k, n in c['kinds'])
@@ -114,7 +123,11 @@ def record_sections(nid, name, is_sc):
             parts = ['<section class="gv-sec" id="record"><h2>In the public court record</h2>%s%s</section>' % (src, ''.join(parts))]
 
     # Sentences are not in any free file: the help box says so and shows how to fill a case in.
-    miss = (rec or {}).get('missing') or []
+    miss, seen = [], set()
+    for m in (rec or {}).get('missing') or []:   # one line per case: a case with several defendants has several dockets
+        if m[2] not in seen:
+            seen.add(m[2])
+            miss.append(m)
     rows = ''.join('<li><strong>%s</strong> <span class="gv-muted">%s · filed %s</span><br>'
                    '<a href="%s/docket/%s/%s/">Open the docket on CourtListener</a> · '
                    '<a href="%s">Ask us to look into this case</a></li>' % (
@@ -134,12 +147,12 @@ def record_sections(nid, name, is_sc):
         '<a class="gw-source" href="%s">PACER fees ↗</a> <a class="gw-source" href="%s">2027 change ↗</a></p>%s</div>'
         '<div class="gv-help"><h3>How to add a document for everyone</h3><ol class="gv-steps">'
         '<li>Install the free RECAP browser extension. <a class="gw-source" href="%s">free.law/recap ↗</a></li>'
-        '<li>Open the case on PACER (the docket link above, or the <a href="%s">PACER Case Locator</a>) and buy the judgment.</li>'
+        '<li>Find the case on PACER%s, or with the <a href="%s">PACER Case Locator</a>, and buy the judgment.</li>'
         '<li>RECAP sends a copy to the free public archive automatically, so nobody has to pay for it again.</li>'
         '<li>Tell us it is there, and we add it to this page after a person checks it.</li></ol>'
         '<p><a class="gv-open" href="%s">Send it to us, or ask us to look into this judge →</a></p></div>'
         '<p class="gv-small">Soon: a way to chip in toward the cost of court records.</p></section>') % (
-        cases, FEES, FEE_2027, FREE_NOTE, RECAP, PCL, e(ask_link('Court records for Judge %s' % name)))
+        cases, FEES, FEE_2027, FREE_NOTE, RECAP, ' (each docket link above opens the case)' if rows else '', PCL, e(ask_link('Court records for Judge %s' % name)))
     return ''.join(parts) + box
 
 
@@ -157,13 +170,15 @@ def by_president(judges):
         for k, n in ((rec.get('appeals') or {}).get('out') or {}).items():
             x['a'][k] = x['a'].get(k, 0) + n
         x['p'] += sum(((rec.get('panel') or {}).get('years') or {}).values())
+    if sum(known(x['a']) for x in g.values()) < 1000:
+        return ''  # not enough recorded outcomes to show (see the note in record_sections)
     rows = ''
     for pres, x in sorted(g.items(), key=lambda kv: -kv[1]['judges']):
         a = x['a']
-        known = sum(n for k, n in a.items() if k != 'none')
+        kn = known(a)
 
         def pct(k):
-            return ('%d%%' % round(100 * a.get(k, 0) / known)) if known else 'n/a'
+            return ('%d%%' % round(100 * a.get(k, 0) / kn)) if kn else 'n/a'
         rows += ('<tr><th scope="row">%s</th><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (
             e(pres), format(x['judges'], ','), format(sum(a.values()), ','), pct('affirmed'), pct('reversed'), pct('mixed'), format(x['p'], ',')))
     meta = d.get('meta') or {}
