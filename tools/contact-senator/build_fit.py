@@ -245,7 +245,7 @@ def main(cpath, mpath):
     topics = json.loads((HERE / 'topics.json').read_text(encoding='utf-8'))['groups']
     data = {
         'built': datetime.now(timezone.utc).strftime('%Y-%m-%d'),
-        'checked': {'committees': 'congress-legislators, read %s' % datetime.now(timezone.utc).strftime('%B %-d, %Y'),
+        'checked': {'committees': 'congress-legislators, read %s' % (lambda d: '%s %d, %d' % (d.strftime('%B'), d.day, d.year))(datetime.now(timezone.utc)),
                     'upcoming': U.get('checked', ''), 'states': S.get('checked', '')},
         'committees': comm, 'member': member,
         'order': {'house': horder, 'senate': sorder},
