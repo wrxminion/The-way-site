@@ -30,7 +30,7 @@
   // Kept here so issues.js entries stay as they are.
   var ISSUE_FIT = {
     'permitting-baaja': { committees: ['SSEG'], sponsors: ['H001046', 'L000577', 'C001047', 'W000802'],
-      follow: { bill: 'hr2347', ch: 'senate', after: '2026-11-11', label: 'Later Senate votes on H.R. 2347, the House bill the Senate is using to carry this bill (see the summary above)' } },
+      follow: { bill: 'hr2347', ch: 'senate', after: '2026-11-19', label: 'Later Senate votes on H.R. 2347, the House bill the Senate is using to carry this bill (see the summary above)' } },
     'veterans-hr9237': { committees: ['SSVA', 'HSVR'], sponsors: ['B001295'] },
     'open-courts-s4667': { committees: ['SSJU', 'HSJU'], sponsors: ['K000393', 'W000779'] }
   };
@@ -144,6 +144,7 @@
         against: ['Your vote on ' + cut(what, 70), 'My view on the ' + when + ' vote', 'From a constituent in {state}: I was against it'] },
       call: { for: 'I am calling about ' + what + ' on ' + when + '. I was for it, and I want {S} to know.', against: 'I am calling about ' + what + ' on ' + when + '. I was against it, and I want {S} to know.' },
       facts: { for: [], against: [], either: either },
+      otherSide: { for: 'I know some people saw this vote differently.', against: 'I know some people saw this vote differently.' },
       views: { for: ['I think this was the right call.', 'This matters to people where I live.', 'I want my view on the record with your office.'],
         against: ['I think this was the wrong call.', 'I do not think this helps people where I live.', 'I want my view on the record with your office.'] },
       record: { type: 'fit', vote: v.id, what: what, date: when, url: v.url, srcLabel: (v.ch === 'house' ? 'House' : 'Senate') + ' roll call', short: '',
@@ -163,7 +164,7 @@
   function billIssue(u) {
     var body = CH[u.ch], Body = body.charAt(0).toUpperCase() + body.slice(1);
     var what = u.number + ', the ' + u.title;
-    var gi = c('Bill record, ' + u.number + ' (Library of Congress, govinfo)', 'read ' + (F.checked.upcoming || 'November 2026'), govinfo(u.bill));
+    var gi = c('Bill record, ' + u.number + ' (Library of Congress, govinfo)', 'read ' + (F.checked.upcoming ? dateLabel(F.checked.upcoming) : 'November 2026'), govinfo(u.bill));
     var sched = u.ch === 'house' ? c('House Majority Leader, weekly schedule', 'week of ' + u.whenLabel, 'https://www.majorityleader.gov/schedule/weekly-schedule.htm')
       : c('U.S. Senate floor schedule', u.whenLabel, 'https://www.senate.gov/legislative/schedule/floor_schedule.htm');
     var sp = u.sponsor && u.sponsor.name ? 'Sponsor: ' + u.sponsor.name + '.' : '';
@@ -179,9 +180,9 @@
       states: u.states || [], page: u.page || '',
       menu: 'Coming up, ' + u.whenLabel + ': ' + cut(what, 110),
       title: what,
-      status: 'On ' + body + ' schedule for ' + u.whenLabel + (u.how === 'suspension' ? ', under a fast-track rule that needs two thirds to pass' : u.how === 'rule' ? ', under a rule for debate' : '') + ' ([schedule](' + sched.url + ')).' + (u.page ? ' More on [our page for this bill](' + u.page + ').' : ''),
+      status: (u.sa ? u.sa + ' ' : '') + 'On ' + body + ' schedule for ' + u.whenLabel.replace(/^Week of/, 'the week of') + (u.how === 'suspension' ? ', under a fast-track rule that needs two thirds to pass' : u.how === 'rule' ? ', under a rule for debate' : '') + ' ([schedule](' + sched.url + ')).' + (u.page ? ' More on [our page for this bill](' + u.page + ').' : ''),
       summary: [u.summary ? 'What the bill does, from the official summary (' + (u.summaryOf || 'Library of Congress') + '): ' + u.summary : 'The official summary is not out yet.', (sp + co).trim()].filter(Boolean),
-      searched: 'From the official bill record (Library of Congress, govinfo) and the ' + (u.ch === 'house' ? 'House Majority Leader\'s weekly schedule' : 'Senate floor schedule') + ', checked ' + (F.checked.upcoming || '') + '. Every bill on the schedule is listed the same way. We have not gathered arguments for and against this one yet, so the letter uses your reasons and the official facts.',
+      searched: 'From the official bill record (Library of Congress, govinfo) and the ' + (u.ch === 'house' ? 'House Majority Leader\'s weekly schedule' : 'Senate floor schedule') + ', checked ' + (F.checked.upcoming ? dateLabel(F.checked.upcoming) : 'recently') + '. Every bill on the schedule is listed the same way. We have not gathered arguments for and against this one yet, so the letter uses your reasons and the official facts.',
       voters: 'all',
       question: 'Should ' + body + ' pass ' + what + '?',
       labels: { for: 'Vote yes', against: 'Vote no' },
@@ -199,6 +200,7 @@
       subjects: { for: ['Please vote yes on ' + u.number, 'Yes on ' + u.number, 'From a constituent in {state}: ' + u.number], against: ['Please vote no on ' + u.number, 'No on ' + u.number, 'From a constituent in {state}: ' + u.number] },
       call: { for: 'I would like {S} to vote yes on ' + u.number + ', the ' + u.title + '.', against: 'I would like {S} to vote no on ' + u.number + ', the ' + u.title + '.' },
       facts: { for: [], against: [], either: either },
+      otherSide: { for: 'I know some people see this bill differently.', against: 'I know some people see this bill differently.' },
       views: { for: ['I think this bill will help people where I live.', 'This is a sensible step.', 'I want my view on the record before the vote.'],
         against: ['I do not think this bill is the right approach.', 'I have concerns about what this bill would do.', 'I want my view on the record before the vote.'] },
       sources: [gi, sched]
@@ -224,7 +226,24 @@
       var past = dayDiff(today, u.when);
       if (past > 21) return;                              // three weeks after its date, it leaves the list
       var it = billIssue(u);
-      if (past > 0) {
+      if (u.result) {
+        // What happened, from the official record. A voice vote has no record of each member's vote.
+        var w = u.number + ', the ' + u.title;
+        it.recent = true;
+        it.menu = (/^Passed|agreed/.test(u.result) ? 'Passed ' + dateLabel(u.when) : 'Was on the schedule') + ': ' + cut(it.title, 100);
+        it.status = u.result + ' ([Official record](' + u.resultSrc[1] + '))' + (u.page ? ' More on [our page for this bill](' + u.page + ').' : '');
+        it.question = 'Are you for or against ' + w + '?';
+        it.labels = { for: 'For it', against: 'Against it' };
+        it.also = { for: 'I support ' + u.number + '.', against: 'I oppose ' + u.number + '.' };
+        it.asks = {
+          for: ['I support ' + w + '.', 'I want you to know that I support ' + u.number + '.'], forShort: ['I support ' + u.number + '.'],
+          against: ['I oppose ' + w + '.', 'I want you to know that I oppose ' + u.number + '.'], againstShort: ['I oppose ' + u.number + '.']
+        };
+        it.subjects = { for: ['I support ' + u.number, 'From a constituent in {state}: ' + u.number], against: ['I oppose ' + u.number, 'From a constituent in {state}: ' + u.number] };
+        it.call = { for: 'I would like {S} to know that I support ' + w + '.', against: 'I would like {S} to know that I oppose ' + w + '.' };
+        it.views = { for: ['I think this bill will help people where I live.', 'I want my view on the record.'], against: ['I have concerns about what this bill does.', 'I want my view on the record.'] };
+        it.sources = it.sources.concat([c(u.resultSrc[0], dateLabel(u.when), u.resultSrc[1])]);
+      } else if (past > 0) {
         it.recent = true;
         it.menu = 'Was set for a vote ' + u.whenLabel + ': ' + cut(it.title, 100);
         it.status = 'It was on ' + CH[u.ch] + ' schedule for ' + u.whenLabel + '. We found no recorded vote on it: it may have passed by voice vote, or it may not have come up yet.' + (u.page ? ' Check [our page for this bill](' + u.page + ') for its latest action.' : '');
