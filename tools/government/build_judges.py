@@ -324,7 +324,7 @@ def judge_page(j, file_date, keep_justice_title=None):
             '<a href="../#judges">Every federal judge</a> · <a href="../">The federal courts</a></nav>') % (
         e(court_short(court) if not is_sc else 'Supreme Court of the United States'), e(j['name']), e(role), e(court), badge_html,
         tile_html, e(SOURCE_NOTE), path_html, earlier_html, edu_html, career_html, other_html, e(r['nid'].strip()),
-        record_sections(r['nid'].strip(), j['name'], is_sc), cslug)
+        record_sections(r['nid'].strip(), j['name'], is_sc, (first if first != '9999' else j['commission'] or '')[:4]), cslug)
     desc = '%s, %s on the %s. Appointment, Senate confirmation, education and career, from the Federal Judicial Center.' % (j['name'], role, court)
     crumbs = [('The Way', '/'), ('Government', '/how-government-works.html'), ('Federal courts', '../'),
               (court_short(court) if not is_sc else 'Supreme Court', '../court/%s.html' % cslug), (j['name'], None)]
