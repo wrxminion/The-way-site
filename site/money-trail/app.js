@@ -426,6 +426,8 @@ $('#filter-toggle').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key==='
     if (/\(Stock trades tracker\)$/i.test(t)) return null;
     // D303: the Promises vs votes dot belongs to the Promises vs votes tracker and the Money web only.
     if (/\(Promises vs votes tracker\)$/i.test(t)) return null;
+    // D304: the Denver payments dot and Denver's vendors belong to the Local spending tracker and the Money web only.
+    if (/\(Local spending tracker\)$/i.test(t)) return null;
     // D290: companies, the nonprofits with a Form 990 card, media companies, outlets and owners have their own trackers, and
     // upcoming bills are on the Money web and Get Involved, so none of them shows in the Other tracker (it was the Organization tracker).
     if (/^(company|media company|media outlet|media owner|upcoming bill)$/i.test(t) || e.nonprofit_ein) return null;
@@ -951,6 +953,7 @@ $('#filter-toggle').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key==='
     ['contracts', 'Federal contracts and contractors, ICE first (Contracts tracker)'],
     ['stocks', 'Stock trades by members of Congress (Stock trades tracker)'],
     ['promises', 'What members said before a vote, and how they voted (Promises vs votes tracker)'],
+    ['local', 'City spending and city vendors, Colorado first (Local spending tracker)'],
     ['nonprofit', 'Nonprofits and groups in IRS Form 990 returns'],
     ['media', 'Media companies, outlets and owners'],
     ['pac', 'PACs and Super PACs'],
@@ -971,7 +974,8 @@ $('#filter-toggle').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key==='
   // D301: ICE and federal contract dots and federal contractors (contracts-view.js).
   // D302: the stock trades dot and the stocks members traded (stocks-view.js).
   // D303: the Promises vs votes dot (promises-view.js).
-  const typeKind = ty => /\(War tracker\)$|^federal law authorizing military force$/i.test(ty) ? 'war' : /\(Tariff tracker\)$/i.test(ty) ? 'tariff' : /\(Lobbying tracker\)$|^lobbying firm$/i.test(ty) ? 'lobby' : /\(Revolving door tracker\)$/i.test(ty) ? 'revolving' : /\(Contracts tracker\)$/i.test(ty) ? 'contracts' : /\(Stock trades tracker\)$/i.test(ty) ? 'stocks' : /\(Promises vs votes tracker\)$/i.test(ty) ? 'promises' : /^Nonprofit, IRS|named on an IRS Form 990/i.test(ty) ? 'nonprofit' : /^media|company PAC of a media/i.test(ty) ? 'media' : /party/i.test(ty) ? 'party' : /candidate/i.test(ty) ? 'candidate' : /ballot measure$/i.test(ty) ? 'measure'
+  // D304: the Denver payments dot and Denver's vendors (local-view.js).
+  const typeKind = ty => /\(War tracker\)$|^federal law authorizing military force$/i.test(ty) ? 'war' : /\(Tariff tracker\)$/i.test(ty) ? 'tariff' : /\(Lobbying tracker\)$|^lobbying firm$/i.test(ty) ? 'lobby' : /\(Revolving door tracker\)$/i.test(ty) ? 'revolving' : /\(Contracts tracker\)$/i.test(ty) ? 'contracts' : /\(Stock trades tracker\)$/i.test(ty) ? 'stocks' : /\(Promises vs votes tracker\)$/i.test(ty) ? 'promises' : /\(Local spending tracker\)$/i.test(ty) ? 'local' : /^Nonprofit, IRS|named on an IRS Form 990/i.test(ty) ? 'nonprofit' : /^media|company PAC of a media/i.test(ty) ? 'media' : /party/i.test(ty) ? 'party' : /candidate/i.test(ty) ? 'candidate' : /ballot measure$/i.test(ty) ? 'measure'
     : /ballot (support |opposition )?committee|issue committee|referendum committee|ballot_group|campaign committee/i.test(ty) ? 'ballotcmte'
     : /labor|education association|NEA/i.test(ty) ? 'union' : /\bPAC\b|political action|political committee|Committee \(FEC\)|hybrid|super pac/i.test(ty) ? 'pac'
     : /payee|vendor/i.test(ty) ? 'payee' : /municipal|public body|election authority/i.test(ty) ? 'gov'
