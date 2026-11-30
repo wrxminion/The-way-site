@@ -1,159 +1,174 @@
 {
- "checked": "2026-11-15",
+ "checked": "2026-11-27",
  "note": "Hand-checked list. Edit this file, then run: python3 tools/get-involved/build_get_involved.py",
  "house": {
-  "week": "Week of November 16, 2026",
-  "status": "The House Clerk's site said on November 15 that the next House session is Tuesday, November 17, 2026 at 12:00 p.m.",
+  "week": "Week of November 30, 2026",
+  "status": "The House Clerk's site said on November 27 that the next House session is Monday, November 30, 2026 at 12:00 p.m.",
   "status_src": [
    "Office of the Clerk, U.S. House",
    "https://clerk.house.gov/"
   ],
-  "more": "The Majority Leader's schedule says additional legislative items are possible.",
+  "more": "The Majority Leader had not posted the day-by-day schedule for this week when we checked on November 27, so the day each bill comes up is not known. The list is from the House floor documents page, last updated November 25. A bill on the list can come up any day that week, or not at all.",
   "days": [
    {
-    "label": "Tuesday, November 17",
-    "note": "The House meets at noon for morning hour and 2:00 p.m. for legislative business. Votes are postponed until 6:30 p.m.",
+    "label": "Week of November 30",
+    "note": "The House meets at noon on Monday, November 30. The day each bill comes up was not posted yet.",
     "items": [
      {
-      "bill": "H.R. 7954",
+      "bill": "H.R. 2332",
+      "how": "suspension",
+      "amended": true
+     },
+     {
+      "bill": "S. 3296",
       "how": "suspension"
      },
      {
-      "bill": "H.R. 8195",
+      "bill": "H.R. 4624",
       "how": "suspension",
-      "amended": true
+      "senate_amendment": true,
+      "note": "The House passed this bill by voice vote on March 24, 2026. The Senate passed it with changes on November 19, 2026, so the House now votes on the Senate's changes."
      },
      {
-      "bill": "H.R. 8483",
-      "how": "suspension",
-      "amended": true
-     },
-     {
-      "bill": "H.R. 9600",
+      "bill": "S. 162",
       "how": "suspension"
      },
      {
-      "bill": "H.R. 10136",
+      "bill": "H.R. 3514",
       "how": "suspension",
       "amended": true
      },
      {
-      "bill": "H.R. 9640",
+      "bill": "H.R. 9503",
       "how": "suspension",
       "amended": true
      },
      {
-      "bill": "H.R. 9785",
-      "how": "suspension",
-      "amended": true
-     },
-     {
-      "bill": "H.R. 9269",
-      "how": "suspension",
-      "amended": true
-     },
-     {
-      "bill": "H.R. 2400",
-      "how": "suspension",
-      "amended": true,
-      "senate_amendment": true
-     },
-     {
-      "bill": "H.R. 7254",
-      "how": "suspension",
-      "amended": true
-     }
-    ],
-    "at": "2026-11-17T18:30:00-05:00",
-    "at_label": "House votes start"
-   },
-   {
-    "label": "Wednesday, November 18 to Friday, November 20",
-    "note": "On Wednesday and Thursday the House meets at 10:00 a.m. for morning hour and noon for legislative business. On Friday it meets at 9:00 a.m., and last votes are expected no later than 3:00 p.m. The schedule does not say which of these days each bill comes up.",
-    "items": [
-     {
-      "bill": "H.R. 5490",
-      "how": "suspension",
-      "amended": true
-     },
-     {
-      "bill": "H.R. 4464",
+      "bill": "S. 4394",
       "how": "suspension"
      },
      {
-      "bill": "H.R. 7934",
+      "bill": "H.R. 3100",
+      "how": "suspension",
+      "amended": true
+     },
+     {
+      "bill": "S. 4850",
       "how": "suspension"
      },
      {
-      "bill": "H.R. 5267",
+      "bill": "S. 921",
+      "how": "suspension"
+     },
+     {
+      "bill": "S. 1157",
+      "how": "suspension"
+     },
+     {
+      "bill": "S. 494",
+      "how": "suspension"
+     },
+     {
+      "bill": "H.R. 1669",
+      "how": "suspension",
+      "amended": true
+     },
+     {
+      "bill": "H.R. 1520",
+      "how": "suspension",
+      "senate_amendment": true,
+      "note": "The House passed this bill by voice vote on June 23, 2025. The Senate passed it with changes on November 19, 2026, so the House now votes on the Senate's changes."
+     },
+     {
+      "bill": "S. 645",
+      "how": "suspension"
+     },
+     {
+      "bill": "H.R. 4382",
+      "how": "suspension"
+     },
+     {
+      "bill": "H.R. 1628",
+      "how": "suspension",
+      "amended": true
+     },
+     {
+      "bill": "H.R. 4449",
+      "how": "suspension",
+      "amended": true
+     },
+     {
+      "bill": "S. 4631",
+      "how": "suspension"
+     },
+     {
+      "bill": "H.R. 2347",
+      "how": "rule",
+      "senate_amendment": true,
+      "note": "The House passed H.R. 2347 as a tax bill (the Survivor Justice Tax Prevention Act). The Senate put the permitting bill (BAAJA) into it and passed it 62 to 33 on November 19, 2026, so the House now votes on the Senate version."
+     },
+     {
+      "bill": "H.R. 11142",
       "how": "rule"
      },
      {
       "bill": "H.R. 3495",
       "how": "rule"
+     },
+     {
+      "bill": "H.R. 5267",
+      "how": "rule"
      }
     ],
-    "at": "2026-11-18T12:00:00-05:00",
-    "at_label": "Earliest these can come up"
+    "at": "2026-11-30T12:00:00-05:00",
+    "at_label": "House meets"
    }
   ],
   "sources": [
    [
-    "House Majority Leader, weekly schedule (days, times and sponsors)",
+    "House floor documents for the week of November 30, 2026 (the bills the House may take up)",
+    "https://docs.house.gov/floor/Default.aspx?date=2026-11-30"
+   ],
+   [
+    "House Majority Leader, weekly schedule (days and times, once posted)",
     "https://www.majorityleader.gov/schedule/weekly-schedule.htm"
    ],
    [
-    "House floor documents for the week of November 16, 2026 (bill text the House will vote on)",
-    "https://docs.house.gov/floor/Default.aspx?date=2026-11-16"
-   ],
-   [
-    "Office of the Clerk, U.S. House (session status and roll call votes)",
+    "Office of the Clerk, U.S. House (session status, floor proceedings and roll call votes)",
     "https://clerk.house.gov/"
    ]
   ]
  },
  "senate": {
-  "week": "Week of November 16, 2026",
-  "status": "The Senate convenes at 3:00 p.m. on Monday, November 16, 2026. The Senate has not posted times for later days yet.",
+  "week": "Week of November 30, 2026",
+  "status": "The Senate convenes at 3:00 p.m. on Monday, November 30, 2026. At 5:30 p.m. it votes on confirming Kyle Frederick Reardon as a district judge.",
   "status_src": [
    "U.S. Senate floor schedule",
    "https://www.senate.gov/legislative/schedule/floor_schedule.htm"
   ],
   "days": [
    {
-    "label": "Monday, November 16",
+    "label": "Monday, November 30",
     "items": [
      {
       "kind": "nomination",
-      "what": "Daniel Desmond Domenico, of Colorado, to be U.S. Circuit Judge for the Tenth Circuit",
-      "when": "Confirmation vote at 5:30 p.m.",
+      "what": "Kyle Frederick Reardon, of Alaska, to be U.S. District Judge for the District of Alaska",
+      "when": "Confirmation vote at 5:30 p.m. The Senate voted 55 to 31 on November 20 to end debate on this nomination.",
       "src": [
-       "Senate Executive Calendar, November 16, 2026",
-       "https://www.senate.gov/legislative/LIS/executive_calendar/xcalv.pdf"
+       "Congressional Record, November 20, 2026, page S5847 (Senate orders)",
+       "https://www.govinfo.gov/content/pkg/CREC-2026-11-20/html/CREC-2026-11-20-pt1-PgS5847-3.htm"
       ],
-      "at": "2026-11-16T17:30:00-05:00",
+      "at": "2026-11-30T17:30:00-05:00",
       "at_label": "Confirmation vote",
       "committee": "Senate Committee on the Judiciary"
      },
      {
       "kind": "nomination",
-      "what": "Four district judge nominations: Richard Wesley Bennett (Southern District of Texas), Courtney Leigh Coker (Northern District of Texas), Kyle Frederick Reardon (District of Alaska) and Daniel Lewis Ballou (Eastern District of Kentucky)",
-      "when": "The motions to end debate (cloture) on these nominations ripen at 5:30 p.m., which means the Senate can then vote on them. The Senate's order says the cloture motions filed during Wednesday's session ripen then, \"including\" these four.",
+      "what": "Four district judge nominations: Daniel Lewis Ballou (Eastern District of Kentucky), Robert E. Long, Jr. (Middle District of Florida), Peter M. Mansfield (Eastern District of Louisiana) and Jesus A. Osete (Western District of Missouri)",
+      "when": "The Senate voted on November 20 to end debate on all four. The confirmation votes come at times the Majority Leader sets with the Democratic Leader, no earlier than Monday, November 30.",
       "src": [
-       "Senate Executive Calendar, November 16, 2026",
-       "https://www.senate.gov/legislative/LIS/executive_calendar/xcalv.pdf"
-      ],
-      "at": "2026-11-16T17:30:00-05:00",
-      "at_label": "Cloture motions ripen",
-      "committee": "Senate Committee on the Judiciary"
-     },
-     {
-      "kind": "nomination",
-      "what": "Anna St. John, of Louisiana, to be U.S. Circuit Judge for the Fifth Circuit",
-      "when": "Confirmation vote at a time the Majority Leader sets with the Democratic Leader, no earlier than Monday, November 16.",
-      "src": [
-       "Senate Executive Calendar, November 16, 2026",
-       "https://www.senate.gov/legislative/LIS/executive_calendar/xcalv.pdf"
+       "Congressional Record, Daily Digest, November 20, 2026",
+       "https://www.govinfo.gov/content/pkg/CREC-2026-11-20/html/CREC-2026-11-20-pt1-PgD1054.htm"
       ],
       "committee": "Senate Committee on the Judiciary"
      }
@@ -162,19 +177,17 @@
   ],
   "pending": [
    {
-    "bill": "H.R. 2347",
-    "what": "The permitting reform bill (BAAJA), carried in the Senate on H.R. 2347",
-    "when": "A motion to end debate (cloture) on the bill was filed November 11, 2026. The Senate's order says cloture motions filed during Wednesday's session ripen at 5:30 p.m. Monday, November 16. Check the Senate floor schedule for when the vote is held.",
-    "at": "2026-11-16T17:30:00-05:00",
-    "at_label": "Cloture motions from Nov 11 ripen"
+    "bill": "H.R. 8469",
+    "what": "Military construction and Veterans Affairs funding for 2027 (H.R. 8469)",
+    "when": "The House passed it 400 to 15 on May 15, 2026. On November 20 the Senate began debating whether to take it up (the motion to proceed). Check the Senate floor schedule for votes."
    },
    {
     "bill": "H.R. 9237",
     "what": "The House veterans bill, Take Care of America's Veterans Act",
-    "when": "Passed the House November 11, 2026. No Senate vote is scheduled on the pages we read."
+    "when": "Passed the House November 11, 2026, and received in the Senate November 18. No Senate vote is scheduled on the pages we read."
    }
   ],
-  "breaks": "The Senate's tentative 2026 schedule lists a state work period (no session) from November 23 to 27 (Thanksgiving) and from December 21 to 31.",
+  "breaks": "The Senate's tentative 2026 schedule lists a state work period (no session) from December 21 to 31.",
   "breaks_src": [
    "U.S. Senate, tentative 2026 legislative schedule",
    "https://www.senate.gov/legislative/2026_schedule.htm"
@@ -185,8 +198,12 @@
     "https://www.senate.gov/legislative/schedule/floor_schedule.htm"
    ],
    [
-    "Senate Executive Calendar for November 16, 2026 (nominations and the order for Monday's votes)",
-    "https://www.senate.gov/legislative/LIS/executive_calendar/xcalv.pdf"
+    "Congressional Record, November 20, 2026: the Senate orders for November 30 (page S5847)",
+    "https://www.govinfo.gov/content/pkg/CREC-2026-11-20/html/CREC-2026-11-20-pt1-PgS5847-3.htm"
+   ],
+   [
+    "Congressional Record, Daily Digest, November 20, 2026 (what the Senate did and agreed to)",
+    "https://www.govinfo.gov/content/pkg/CREC-2026-11-20/html/CREC-2026-11-20-pt1-PgD1054.htm"
    ],
    [
     "Senate Democrats floor page",
@@ -201,6 +218,1331 @@
   "breaks_dates": true
  },
  "bills": [
+  {
+   "number": "H.R. 2332",
+   "title": "SHARE Act of 2026",
+   "introduced": "2025-03-25",
+   "sponsor": {
+    "name": "Rep. Mann, Tracey [R-KS-1]",
+    "bioguide": "M000871"
+   },
+   "cosponsors": {
+    "total": 29,
+    "D": 8,
+    "R": 21,
+    "I": 0
+   },
+   "committees": [
+    "House Committee on the Judiciary",
+    "House Committee on Education and Workforce"
+   ],
+   "policy_area": "Government Operations and Politics",
+   "latest_action": {
+    "date": "2026-09-28",
+    "text": "Placed on the Union Calendar, Calendar No. 734."
+   },
+   "actions": [
+    [
+     "2025-03-25",
+     "Introduced in House"
+    ],
+    [
+     "2026-06-25",
+     "Ordered to be Reported (Amended) by the Yeas and Nays: 33 - 0."
+    ],
+    [
+     "2026-09-28",
+     "Reported (Amended) by the Committee on Education and Workforce. H. Rept. 119-837, Part I."
+    ],
+    [
+     "2026-09-28",
+     "Placed on the Union Calendar, Calendar No. 734."
+    ]
+   ],
+   "summary": {
+    "version": "Reported to House",
+    "date": "2026-09-28",
+    "text": "Lets a state licensing board get FBI criminal history checks on people who apply to work in that state under an interstate licensing compact (an agreement that lets a license from one member state count in the others). The board may not share the records with the compact's commission, other state offices or the public; it may only say whether a check was done and was satisfactory."
+   },
+   "related": [
+    "S. 1101"
+   ],
+   "update_date": "2026-11-25"
+  },
+  {
+   "number": "S. 3296",
+   "title": "Improving Access to Workers' Compensation for Injured Federal Workers Act of 2025",
+   "introduced": "2025-12-02",
+   "sponsor": {
+    "name": "Sen. Collins, Susan M. [R-ME]",
+    "bioguide": "C001035"
+   },
+   "cosponsors": {
+    "total": 10,
+    "D": 8,
+    "R": 2,
+    "I": 0
+   },
+   "committees": [
+    "Senate Committee on Homeland Security and Governmental Affairs"
+   ],
+   "policy_area": "Government Operations and Politics",
+   "latest_action": {
+    "date": "2026-11-17",
+    "text": "Held at the desk."
+   },
+   "actions": [
+    [
+     "2025-12-02",
+     "Introduced in Senate"
+    ],
+    [
+     "2026-09-14",
+     "Placed on Senate Legislative Calendar under General Orders. Calendar No. 568."
+    ],
+    [
+     "2026-11-16",
+     "Passed Senate without amendment by Unanimous Consent."
+    ],
+    [
+     "2026-11-17",
+     "Received in the House."
+    ]
+   ],
+   "summary": {
+    "version": "Reported to Senate",
+    "date": "2026-09-14",
+    "text": "Lets nurse practitioners and physician assistants, within their scope of practice, treat injured federal workers under the federal workers' compensation program, certify an injury and how disabled the worker is likely to be, and take part in required exams with a Labor Department doctor. Today mostly only physicians can do these things."
+   },
+   "related": [
+    "H.R. 3170"
+   ],
+   "update_date": "2026-11-24"
+  },
+  {
+   "number": "H.R. 4624",
+   "title": "Muhammad Ali American Boxing Revival Act of 2026",
+   "introduced": "2025-07-23",
+   "sponsor": {
+    "name": "Rep. Jack, Brian [R-GA-3]",
+    "bioguide": "J000311"
+   },
+   "cosponsors": {
+    "total": 13,
+    "D": 8,
+    "R": 5,
+    "I": 0
+   },
+   "committees": [
+    "House Committee on Energy and Commerce",
+    "House Committee on Education and Workforce",
+    "Senate Committee on Commerce, Science, and Transportation"
+   ],
+   "policy_area": "Sports and Recreation",
+   "latest_action": {
+    "date": "2026-11-20",
+    "text": "Message on Senate action sent to the House."
+   },
+   "actions": [
+    [
+     "2025-07-23",
+     "Introduced in House"
+    ],
+    [
+     "2026-01-21",
+     "Ordered to be Reported (Amended) by the Yeas and Nays: 30 - 4."
+    ],
+    [
+     "2026-02-25",
+     "Reported (Amended) by the Committee on Education and Workforce. H. Rept. 119-524, Part I."
+    ],
+    [
+     "2026-03-24",
+     "On motion to suspend the rules and pass the bill, as amended Agreed to by voice vote."
+    ],
+    [
+     "2026-03-25",
+     "Received in the Senate and Read twice and referred to the Committee on Commerce, Science, and Transportation."
+    ],
+    [
+     "2026-11-19",
+     "Passed Senate with an amendment by Unanimous Consent."
+    ],
+    [
+     "2026-11-20",
+     "Message on Senate action sent to the House."
+    ]
+   ],
+   "summary": {
+    "version": "Passed Senate",
+    "date": "2026-11-19",
+    "text": "Allows private \"Unified Boxing Organizations\" that sign boxers and put on matches, alongside existing groups such as the World Boxing Council. They must hold matches under a state boxing commission and follow added rules, including drug testing before matches, extra physical exams for boxers 40 and older, and at least two ambulances at every match."
+   },
+   "related": [],
+   "update_date": "2026-11-25"
+  },
+  {
+   "number": "S. 162",
+   "title": "Recruiting Families Using Data Act of 2025",
+   "introduced": "2025-01-21",
+   "sponsor": {
+    "name": "Sen. Grassley, Chuck [R-IA]",
+    "bioguide": "G000386"
+   },
+   "cosponsors": {
+    "total": 4,
+    "D": 3,
+    "R": 1,
+    "I": 0
+   },
+   "committees": [
+    "Senate Committee on Finance"
+   ],
+   "policy_area": "Families",
+   "latest_action": {
+    "date": "2026-06-15",
+    "text": "Held at the desk."
+   },
+   "actions": [
+    [
+     "2025-01-21",
+     "Introduced in Senate"
+    ],
+    [
+     "2026-06-11",
+     "Passed Senate with an amendment by Unanimous Consent."
+    ],
+    [
+     "2026-06-15",
+     "Received in the House."
+    ]
+   ],
+   "summary": {
+    "version": "Introduced in Senate",
+    "date": "2025-01-21",
+    "text": "Requires each state's child welfare plan to include a family partnership plan to keep foster placements stable, place more children with relatives, and recruit foster and adoptive families that fit the needs of the children in care. The federal Children's Bureau must report each year on foster and adoptive families and on the challenges of recruiting them."
+   },
+   "related": [
+    "H.R. 579"
+   ],
+   "update_date": "2026-06-16"
+  },
+  {
+   "number": "H.R. 3514",
+   "title": "Improving Seniors' Timely Access to Care Act of 2025",
+   "introduced": "2025-05-20",
+   "sponsor": {
+    "name": "Rep. Kelly, Mike [R-PA-16]",
+    "bioguide": "K000376"
+   },
+   "cosponsors": {
+    "total": 312,
+    "D": 173,
+    "R": 139,
+    "I": 0
+   },
+   "committees": [
+    "House Committee on Ways and Means",
+    "House Committee on Energy and Commerce"
+   ],
+   "policy_area": "Health",
+   "latest_action": {
+    "date": "2026-07-15",
+    "text": "Ordered to be Reported in the Nature of a Substitute by the Yeas and Nays: 42 - 0."
+   },
+   "actions": [
+    [
+     "2025-05-20",
+     "Introduced in House"
+    ],
+    [
+     "2026-07-15",
+     "Ordered to be Reported in the Nature of a Substitute by the Yeas and Nays: 42 - 0."
+    ]
+   ],
+   "summary": {
+    "version": "Introduced in House",
+    "date": "2025-05-20",
+    "text": "Sets rules for prior authorization in Medicare Advantage plans (when a plan must approve care before a patient gets it). Plans must run an electronic prior authorization system, report each year how many requests they approve and how fast they answer, and meet Medicare's standards for timely, sound decisions. Medicare must also report on real-time decisions and on decisions made with artificial intelligence."
+   },
+   "related": [
+    "S. 1816"
+   ],
+   "update_date": "2026-11-18"
+  },
+  {
+   "number": "H.R. 9503",
+   "title": "Officer Leslie Coffelt U.S. Secret Service Police Act of 2026",
+   "introduced": "2026-06-29",
+   "sponsor": {
+    "name": "Rep. Rutherford, John H. [R-FL-5]",
+    "bioguide": "R000609"
+   },
+   "cosponsors": {
+    "total": 3,
+    "D": 2,
+    "R": 1,
+    "I": 0
+   },
+   "committees": [
+    "House Committee on the Judiciary"
+   ],
+   "policy_area": "Crime and Law Enforcement",
+   "latest_action": {
+    "date": "2026-09-16",
+    "text": "Ordered to be Reported (Amended) by Voice Vote."
+   },
+   "actions": [
+    [
+     "2026-06-29",
+     "Introduced in House"
+    ],
+    [
+     "2026-09-16",
+     "Ordered to be Reported (Amended) by Voice Vote."
+    ]
+   ],
+   "summary": {
+    "version": "Introduced in House",
+    "date": "2026-06-29",
+    "text": "Renames the U.S. Secret Service Uniformed Division as the U.S. Secret Service Police and updates federal laws to use the new name."
+   },
+   "related": [],
+   "update_date": "2026-11-25"
+  },
+  {
+   "number": "S. 4394",
+   "title": "Promoting Police Leadership Act",
+   "introduced": "2026-04-27",
+   "sponsor": {
+    "name": "Sen. Cornyn, John [R-TX]",
+    "bioguide": "C001056"
+   },
+   "cosponsors": {
+    "total": 14,
+    "D": 9,
+    "R": 5,
+    "I": 0
+   },
+   "committees": [
+    "Senate Committee on the Judiciary"
+   ],
+   "policy_area": "Crime and Law Enforcement",
+   "latest_action": {
+    "date": "2026-06-15",
+    "text": "Held at the desk."
+   },
+   "actions": [
+    [
+     "2026-04-27",
+     "Introduced in Senate"
+    ],
+    [
+     "2026-05-14",
+     "Committee on the Judiciary. Ordered to be reported with an amendment in the nature of a substitute favorably."
+    ],
+    [
+     "2026-05-19",
+     "Placed on Senate Legislative Calendar under General Orders. Calendar No. 414."
+    ],
+    [
+     "2026-06-10",
+     "Passed Senate with an amendment by Voice Vote."
+    ],
+    [
+     "2026-06-15",
+     "Received in the House."
+    ]
+   ],
+   "summary": {
+    "version": "Passed Senate",
+    "date": "2026-06-10",
+    "text": "Directs the Justice Department to develop or pick training for police commanders in state, local and tribal agencies on leadership, handling major incidents, managing risk, officer wellness, using data, and building community trust, working with police groups and universities, and to set up a way to certify training programs that use it."
+   },
+   "related": [
+    "H.R. 8849"
+   ],
+   "update_date": "2026-09-30"
+  },
+  {
+   "number": "H.R. 3100",
+   "title": "CHILD Act of 2026",
+   "introduced": "2025-04-30",
+   "sponsor": {
+    "name": "Rep. Fry, Russell [R-SC-7]",
+    "bioguide": "F000478"
+   },
+   "cosponsors": {
+    "total": 4,
+    "D": 1,
+    "R": 3,
+    "I": 0
+   },
+   "committees": [
+    "House Committee on the Judiciary"
+   ],
+   "policy_area": "Crime and Law Enforcement",
+   "latest_action": {
+    "date": "2026-11-05",
+    "text": "Placed on the Union Calendar, Calendar No. 770."
+   },
+   "actions": [
+    [
+     "2025-04-30",
+     "Introduced in House"
+    ],
+    [
+     "2026-07-15",
+     "Ordered to be Reported (Amended) by the Yeas and Nays: 23 - 0."
+    ],
+    [
+     "2026-11-05",
+     "Reported (Amended) by the Committee on Judiciary. H. Rept. 119-873."
+    ],
+    [
+     "2026-11-05",
+     "Placed on the Union Calendar, Calendar No. 770."
+    ]
+   ],
+   "summary": {
+    "version": "Reported to House",
+    "date": "2026-11-05",
+    "text": "Lets businesses and groups that care for or place children, older people or people with disabilities again request national criminal background checks on their contractors, their contractors' workers, and people they license or certify. A 2018 law had limited these checks to employees, volunteers, owners and operators."
+   },
+   "related": [
+    "S. 1528"
+   ],
+   "update_date": "2026-11-25"
+  },
+  {
+   "number": "S. 4850",
+   "title": "Diversity Jurisdiction Inflation Adjustment Act",
+   "introduced": "2026-06-22",
+   "sponsor": {
+    "name": "Sen. Kennedy, John [R-LA]",
+    "bioguide": "K000393"
+   },
+   "cosponsors": {
+    "total": 4,
+    "D": 3,
+    "R": 1,
+    "I": 0
+   },
+   "committees": [
+    "Senate Committee on the Judiciary"
+   ],
+   "policy_area": "Law",
+   "latest_action": {
+    "date": "2026-08-10",
+    "text": "Held at the desk."
+   },
+   "actions": [
+    [
+     "2026-06-22",
+     "Introduced in Senate"
+    ],
+    [
+     "2026-08-07",
+     "Passed Senate without amendment by Unanimous Consent."
+    ],
+    [
+     "2026-08-10",
+     "Received in the House."
+    ]
+   ],
+   "summary": {
+    "version": "Passed Senate",
+    "date": "2026-08-07",
+    "text": "Raises how much a lawsuit must be worth for a federal court to hear it when the two sides are from different states, from more than $75,000 to more than $150,000, and adjusts that amount for inflation every 10 years starting in 2030."
+   },
+   "related": [],
+   "update_date": "2026-09-30"
+  },
+  {
+   "number": "S. 921",
+   "title": "Tyler's Law",
+   "introduced": "2025-03-10",
+   "sponsor": {
+    "name": "Sen. Banks, Jim [R-IN]",
+    "bioguide": "B001299"
+   },
+   "cosponsors": {
+    "total": 13,
+    "D": 7,
+    "R": 6,
+    "I": 0
+   },
+   "committees": [
+    "Senate Committee on Health, Education, Labor, and Pensions"
+   ],
+   "policy_area": "Health",
+   "latest_action": {
+    "date": "2026-03-24",
+    "text": "Held at the desk."
+   },
+   "actions": [
+    [
+     "2025-03-10",
+     "Introduced in Senate"
+    ],
+    [
+     "2026-01-15",
+     "Committee on Health, Education, Labor, and Pensions. Ordered to be reported with an amendment in the nature of a substitute favorably."
+    ],
+    [
+     "2026-01-28",
+     "Placed on Senate Legislative Calendar under General Orders. Calendar No. 307."
+    ],
+    [
+     "2026-03-23",
+     "Passed Senate with an amendment by Unanimous Consent."
+    ],
+    [
+     "2026-03-24",
+     "Received in the House."
+    ]
+   ],
+   "summary": {
+    "version": "Passed Senate",
+    "date": "2026-03-24",
+    "text": "Requires the Substance Abuse and Mental Health Services Administration to study, within three years, how often hospital emergency rooms test overdose patients for fentanyl, and then to issue guidance on whether that testing should be routine."
+   },
+   "related": [
+    "H.R. 2004"
+   ],
+   "update_date": "2026-11-25"
+  },
+  {
+   "number": "S. 1157",
+   "title": "Women and Lung Cancer Research and Preventive Services Act of 2025",
+   "introduced": "2025-03-26",
+   "sponsor": {
+    "name": "Sen. Smith, Tina [D-MN]",
+    "bioguide": "S001203"
+   },
+   "cosponsors": {
+    "total": 7,
+    "D": 5,
+    "R": 2,
+    "I": 0
+   },
+   "committees": [
+    "Senate Committee on Health, Education, Labor, and Pensions"
+   ],
+   "policy_area": "Health",
+   "latest_action": {
+    "date": "2026-06-09",
+    "text": "Held at the desk."
+   },
+   "actions": [
+    [
+     "2025-03-26",
+     "Introduced in Senate"
+    ],
+    [
+     "2026-01-15",
+     "Committee on Health, Education, Labor, and Pensions. Ordered to be reported with an amendment in the nature of a substitute favorably."
+    ],
+    [
+     "2026-01-28",
+     "Placed on Senate Legislative Calendar under General Orders. Calendar No. 308."
+    ],
+    [
+     "2026-06-08",
+     "Passed Senate with an amendment by Unanimous Consent."
+    ],
+    [
+     "2026-06-09",
+     "Received in the House."
+    ]
+   ],
+   "summary": {
+    "version": "Passed Senate",
+    "date": "2026-06-08",
+    "text": "Requires the Department of Health and Human Services to review federal work on lung cancer research, prevention, screening and treatment for women and some other groups, such as people 50 to 80 who have smoked, update it as needed, and report to Congress on gaps and recommendations."
+   },
+   "related": [
+    "H.R. 2319"
+   ],
+   "update_date": "2026-11-24"
+  },
+  {
+   "number": "S. 494",
+   "title": "National Plan for Epilepsy Act",
+   "introduced": "2025-02-10",
+   "sponsor": {
+    "name": "Sen. Schmitt, Eric [R-MO]",
+    "bioguide": "S001227"
+   },
+   "cosponsors": {
+    "total": 27,
+    "D": 19,
+    "R": 8,
+    "I": 0
+   },
+   "committees": [
+    "Senate Committee on Health, Education, Labor, and Pensions"
+   ],
+   "policy_area": "Health",
+   "latest_action": {
+    "date": "2026-08-10",
+    "text": "Held at the desk."
+   },
+   "actions": [
+    [
+     "2025-02-10",
+     "Introduced in Senate"
+    ],
+    [
+     "2026-07-22",
+     "Committee on Health, Education, Labor, and Pensions. Ordered to be reported with an amendment in the nature of a substitute favorably."
+    ],
+    [
+     "2026-07-28",
+     "Placed on Senate Legislative Calendar under General Orders. Calendar No. 526."
+    ],
+    [
+     "2026-08-04",
+     "Passed Senate with an amendment by Unanimous Consent."
+    ],
+    [
+     "2026-08-10",
+     "Received in the House."
+    ]
+   ],
+   "summary": {
+    "version": "Passed Senate",
+    "date": "2026-08-04",
+    "text": "Requires the Department of Health and Human Services to review and update federal work on epilepsy research, prevention, diagnosis and treatment, with input from other agencies and outside groups, and to report its findings and recommendations."
+   },
+   "related": [
+    "H.R. 1189"
+   ],
+   "update_date": "2026-11-25"
+  },
+  {
+   "number": "H.R. 1669",
+   "title": "SOAR to Health and Wellness Training Program extension",
+   "title_is_ours": true,
+   "official_title": "To amend the Public Health Service Act to reauthorize the Stop, Observe, Ask, and Respond to Health and Wellness Training Program.",
+   "introduced": "2025-02-27",
+   "sponsor": {
+    "name": "Rep. Cohen, Steve [D-TN-9]",
+    "bioguide": "C001068"
+   },
+   "cosponsors": {
+    "total": 1,
+    "D": 0,
+    "R": 1,
+    "I": 0
+   },
+   "committees": [
+    "House Committee on Energy and Commerce"
+   ],
+   "policy_area": "Health",
+   "latest_action": {
+    "date": "2025-11-18",
+    "text": "Placed on the Union Calendar, Calendar No. 331."
+   },
+   "actions": [
+    [
+     "2025-02-27",
+     "Introduced in House"
+    ],
+    [
+     "2025-04-29",
+     "Ordered to be Reported by Voice Vote."
+    ],
+    [
+     "2025-11-18",
+     "Reported by the Committee on Energy and Commerce. H. Rept. 119-381."
+    ],
+    [
+     "2025-11-18",
+     "Placed on the Union Calendar, Calendar No. 331."
+    ]
+   ],
+   "summary": {
+    "version": "Reported to House",
+    "date": "2025-11-18",
+    "text": "Extends through fiscal year 2028 the Stop, Observe, Ask, and Respond (SOAR) to Health and Wellness Training Program at the Department of Health and Human Services, which trains health care and social service workers to recognize and help people who have been trafficked or are at risk."
+   },
+   "related": [],
+   "update_date": "2026-11-25"
+  },
+  {
+   "number": "H.R. 1520",
+   "title": "Charlotte Woodward Organ Transplant Discrimination Prevention Act",
+   "introduced": "2025-02-24",
+   "sponsor": {
+    "name": "Rep. Cammack, Kat [R-FL-3]",
+    "bioguide": "C001039"
+   },
+   "cosponsors": {
+    "total": 28,
+    "D": 13,
+    "R": 15,
+    "I": 0
+   },
+   "committees": [
+    "House Committee on Energy and Commerce",
+    "Senate Committee on Health, Education, Labor, and Pensions"
+   ],
+   "policy_area": "Health",
+   "latest_action": {
+    "date": "2026-11-20",
+    "text": "Message on Senate action sent to the House."
+   },
+   "actions": [
+    [
+     "2025-02-24",
+     "Introduced in House"
+    ],
+    [
+     "2025-04-29",
+     "Ordered to be Reported by the Yeas and Nays: 46 - 1."
+    ],
+    [
+     "2025-06-12",
+     "Reported by the Committee on Energy and Commerce. H. Rept. 119-159."
+    ],
+    [
+     "2025-06-23",
+     "On motion to suspend the rules and pass the bill Agreed to by voice vote."
+    ],
+    [
+     "2025-06-24",
+     "Received in the Senate and Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+    ],
+    [
+     "2026-11-19",
+     "Passed Senate with an amendment by Unanimous Consent."
+    ],
+    [
+     "2026-11-20",
+     "Message on Senate action sent to the House."
+    ]
+   ],
+   "summary": {
+    "version": "Passed Senate",
+    "date": "2026-11-19",
+    "text": "Bars organ transplant providers that get federal money, and state and local government programs, from denying or limiting a person's access to an organ transplant because of a disability, except in limited cases. Any weighing of a disability must be based on an individual assessment and follow the Americans with Disabilities Act."
+   },
+   "related": [
+    "S. 1782"
+   ],
+   "update_date": "2026-11-25"
+  },
+  {
+   "number": "S. 645",
+   "title": "North Platte Canteen Congressional Gold Medal Act",
+   "introduced": "2025-02-20",
+   "sponsor": {
+    "name": "Sen. Fischer, Deb [R-NE]",
+    "bioguide": "F000463"
+   },
+   "cosponsors": {
+    "total": 76,
+    "D": 27,
+    "R": 48,
+    "I": 1
+   },
+   "committees": [
+    "Senate Committee on Banking, Housing, and Urban Affairs"
+   ],
+   "policy_area": "Armed Forces and National Security",
+   "latest_action": {
+    "date": "2026-06-09",
+    "text": "Held at the desk."
+   },
+   "actions": [
+    [
+     "2025-02-20",
+     "Introduced in Senate"
+    ],
+    [
+     "2026-06-08",
+     "Passed Senate without amendment by Unanimous Consent."
+    ],
+    [
+     "2026-06-09",
+     "Received in the House."
+    ]
+   ],
+   "summary": {
+    "version": "Introduced in Senate",
+    "date": "2025-02-20",
+    "text": "Awards a Congressional Gold Medal to honor the people and communities who gave money and other support to the North Platte Canteen in North Platte, Nebraska, during World War II."
+   },
+   "related": [
+    "H.R. 1502"
+   ],
+   "update_date": "2026-06-10"
+  },
+  {
+   "number": "H.R. 4382",
+   "title": "America's Olympic and Paralympic Games Commemorative Coins Act",
+   "introduced": "2025-07-14",
+   "sponsor": {
+    "name": "Rep. Sherman, Brad [D-CA-32]",
+    "bioguide": "S000344"
+   },
+   "cosponsors": {
+    "total": 313,
+    "D": 152,
+    "R": 161,
+    "I": 0
+   },
+   "committees": [
+    "House Committee on Financial Services"
+   ],
+   "policy_area": "Finance and Financial Sector",
+   "latest_action": {
+    "date": "2025-07-14",
+    "text": "Referred to the House Committee on Financial Services."
+   },
+   "actions": [
+    [
+     "2025-07-14",
+     "Introduced in House"
+    ],
+    [
+     "2025-07-14",
+     "Referred to the House Committee on Financial Services."
+    ]
+   ],
+   "summary": {
+    "version": "Introduced in House",
+    "date": "2025-07-14",
+    "text": "Requires the Treasury to mint coins marking the 2028 Olympic and Paralympic Games in Los Angeles and the 2034 Winter Games in Salt Lake City. Extra charges on the coins go to the Olympic groups named in the bill, to help host the games and for programs that last after them."
+   },
+   "related": [
+    "S. 2265"
+   ],
+   "update_date": "2026-11-25"
+  },
+  {
+   "number": "H.R. 1628",
+   "title": "761st Tank Battalion Congressional Gold Medal Act",
+   "introduced": "2025-02-26",
+   "sponsor": {
+    "name": "Rep. Palmer, Gary J. [R-AL-6]",
+    "bioguide": "P000609"
+   },
+   "cosponsors": {
+    "total": 290,
+    "D": 98,
+    "R": 191,
+    "I": 1
+   },
+   "committees": [
+    "House Committee on Financial Services",
+    "House Committee on House Administration"
+   ],
+   "policy_area": "Finance and Financial Sector",
+   "latest_action": {
+    "date": "2025-02-26",
+    "text": "Referred to the Committee on Financial Services, and in addition to the Committee on House Administration, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+   },
+   "actions": [
+    [
+     "2025-02-26",
+     "Introduced in House"
+    ]
+   ],
+   "summary": {
+    "version": "Introduced in House",
+    "date": "2025-02-26",
+    "text": "Awards a Congressional Gold Medal to the 761st Tank Battalion for its part in the Allied success in Europe in World War II and as the first Black soldiers to go to war in an American armored unit. The medal then goes to the National Museum of African American History and Culture."
+   },
+   "related": [],
+   "update_date": "2026-10-20"
+  },
+  {
+   "number": "H.R. 4449",
+   "title": "Advocating for Small Business Act",
+   "introduced": "2025-07-16",
+   "sponsor": {
+    "name": "Rep. Gonzalez, Vicente [D-TX-34]",
+    "bioguide": "G000581"
+   },
+   "cosponsors": {
+    "total": 2,
+    "D": 0,
+    "R": 2,
+    "I": 0
+   },
+   "committees": [
+    "House Committee on Financial Services"
+   ],
+   "policy_area": "Finance and Financial Sector",
+   "latest_action": {
+    "date": "2025-09-08",
+    "text": "Placed on the Union Calendar, Calendar No. 207."
+   },
+   "actions": [
+    [
+     "2025-07-16",
+     "Introduced in House"
+    ],
+    [
+     "2025-07-22",
+     "Ordered to be Reported by the Yeas and Nays: 50 - 4."
+    ],
+    [
+     "2025-09-08",
+     "Reported by the Committee on Financial Services. H. Rept. 119-250."
+    ],
+    [
+     "2025-09-08",
+     "Placed on the Union Calendar, Calendar No. 207."
+    ]
+   ],
+   "summary": {
+    "version": "Reported to House",
+    "date": "2025-09-08",
+    "text": "Requires the Securities and Exchange Commission to set up an Office of Small Business in three of its divisions (Corporation Finance, Investment Management, and Trading and Markets), working with the agency's small business advocate on rules about raising money."
+   },
+   "related": [],
+   "update_date": "2026-11-25"
+  },
+  {
+   "number": "S. 4631",
+   "title": "Expanding Whistleblower Protections for Contractors Act of 2026",
+   "introduced": "2026-05-21",
+   "sponsor": {
+    "name": "Sen. Peters, Gary C. [D-MI]",
+    "bioguide": "P000595"
+   },
+   "cosponsors": {
+    "total": 1,
+    "D": 0,
+    "R": 1,
+    "I": 0
+   },
+   "committees": [],
+   "policy_area": "Government Operations and Politics",
+   "latest_action": {
+    "date": "2026-05-21",
+    "text": "Held at the desk."
+   },
+   "actions": [
+    [
+     "2026-05-21",
+     "Introduced in the Senate, read twice, considered, read the third time, and passed without amendment by Unanimous Consent."
+    ],
+    [
+     "2026-05-21",
+     "Received in the House."
+    ]
+   ],
+   "summary": {
+    "version": "Passed Senate",
+    "date": "2026-05-22",
+    "text": "Protects workers of federal contractors and grant recipients from being fired, demoted or punished for refusing an order that would make them break a law, rule or regulation about a federal contract or grant, and applies these protections to more government workers."
+   },
+   "related": [
+    "H.R. 5578",
+    "S. 874"
+   ],
+   "update_date": "2026-11-25"
+  },
+  {
+   "number": "H.R. 11142",
+   "title": "Stop Insider Trading Act",
+   "introduced": "2026-11-24",
+   "sponsor": {
+    "name": "Rep. Steil, Bryan [R-WI-1]",
+    "bioguide": "S001213"
+   },
+   "cosponsors": {
+    "total": 0,
+    "D": 0,
+    "R": 0,
+    "I": 0
+   },
+   "committees": [
+    "House Committee on House Administration"
+   ],
+   "policy_area": "Congress",
+   "latest_action": {
+    "date": "2026-11-24",
+    "text": "Referred to the House Committee on House Administration."
+   },
+   "actions": [
+    [
+     "2026-11-24",
+     "Introduced in House"
+    ],
+    [
+     "2026-11-24",
+     "Referred to the House Committee on House Administration."
+    ]
+   ],
+   "summary": {
+    "version": "Introduced in House",
+    "date": "2026-11-24",
+    "text": "Bars members of Congress, their spouses and dependent children from buying stocks, and requires a member to post public notice 7 to 14 days before the member, spouse or dependent child sells a stock. The Clerk of the House or the Secretary of the Senate puts the notices online. Some investments, such as widely held funds and some trusts, are exempt."
+   },
+   "related": [
+    "H.R. 7008",
+    "S. 4134"
+   ],
+   "update_date": "2026-11-25"
+  },
+  {
+   "number": "H.R. 2347",
+   "title": "Bipartisan American Affordability and Jobs Act of 2026",
+   "vehicle_note": "The Senate used this House bill to carry the permitting reform bill, the Bipartisan American Affordability and Jobs Act of 2026 (BAAJA, first filed as S. 5653). On November 18 the Senate voted 65 to 31 to end debate, and on November 19 it passed the bill with its changes, 62 to 33. Because the Senate changed a House bill, the House now votes on the Senate version. If the House agrees without changes, the bill goes to the President.",
+   "introduced": "2025-03-25",
+   "sponsor": {
+    "name": "Rep. Smucker, Lloyd [R-PA-11]",
+    "bioguide": "S001199"
+   },
+   "cosponsors": {
+    "total": 3,
+    "D": 2,
+    "R": 1,
+    "I": 0
+   },
+   "committees": [
+    "House Committee on Ways and Means"
+   ],
+   "policy_area": "Environmental Protection",
+   "latest_action": {
+    "date": "2026-11-24",
+    "text": "Message on Senate action sent to the House."
+   },
+   "actions": [
+    [
+     "2026-04-27",
+     "Passed House: motion to suspend the rules and pass the bill, as amended, agreed to by voice vote."
+    ],
+    [
+     "2026-04-28",
+     "Received in the Senate."
+    ],
+    [
+     "2026-07-14",
+     "Read the second time. Placed on Senate Legislative Calendar under General Orders. Calendar No. 453."
+    ],
+    [
+     "2026-09-30",
+     "Motion to proceed to consideration of measure made in Senate."
+    ],
+    [
+     "2026-11-09",
+     "Cloture on the motion to proceed invoked in Senate by Yea-Nay Vote, 73 - 25. Record Vote Number: 257."
+    ],
+    [
+     "2026-11-10",
+     "Motion to proceed to consideration agreed to in Senate by Yea-Nay Vote, 62 - 21. Record Vote Number: 258."
+    ],
+    [
+     "2026-11-10",
+     "Motion by Senator Thune to commit to Senate Committee on Finance with instructions to report back forthwith, with amendment SA 6888."
+    ],
+    [
+     "2026-11-11",
+     "Cloture motion on the measure presented in Senate. (CR S5568)"
+    ],
+    [
+     "2026-11-18",
+     "Cloture on the measure invoked in Senate by Yea-Nay Vote. 65 - 31. Record Vote Number: 268. (CR S5736)"
+    ],
+    [
+     "2026-11-19",
+     "Passed Senate with an amendment by Yea-Nay Vote. 62 - 33. Record Vote Number: 270."
+    ],
+    [
+     "2026-11-24",
+     "Message on Senate action sent to the House."
+    ]
+   ],
+   "summary": {
+    "version": "Passed Senate",
+    "date": "2026-11-20",
+    "text": "As the Senate passed it, the bill changes federal permitting rules to speed up a wide range of projects, including by narrowing reviews under the National Environmental Policy Act. It also keeps the original House bill, which keeps certain damages from lawsuits about sexual acts from being taxed as income. The plain-words summary of the permitting part (S. 5653) is below."
+   },
+   "baaja_summary": {
+    "version": "Introduced in Senate",
+    "date": "2026-09-30",
+    "text": "S. 5653 changes federal permitting to speed up projects. It narrows environmental reviews under the National Environmental Policy Act, limits some Clean Water Act reviews and permit terms, and shortens some Endangered Species Act consultation timelines. On energy, it gives the Federal Energy Regulatory Commission more power to permit some interstate power lines, tells it to set protections for ratepayers from very large power users such as data centers, drops permit requirements for onshore oil and gas drilling on nonfederal land, and speeds up renewable, geothermal, hydropower and offshore projects. It also limits the scope of National Historic Preservation Act reviews.",
+    "sponsor": "Sen. Capito, Shelley Moore [R-WV]",
+    "cosponsors": "Lee (R-UT), Whitehouse (D-RI), Heinrich (D-NM)"
+   },
+   "rollcalls": [
+    [
+     "257",
+     "2026-11-09"
+    ],
+    [
+     "258",
+     "2026-11-10"
+    ],
+    [
+     "268",
+     "2026-11-18"
+    ],
+    [
+     "270",
+     "2026-11-19"
+    ]
+   ],
+   "related": [
+    "S. 5395 (identical bill)",
+    "S. 5653 (the permitting text)"
+   ],
+   "update_date": "2026-11-25",
+   "chamber": "senate",
+   "title_note": "The House first passed H.R. 2347 as the Survivor Justice Tax Prevention Act. The Senate used it to carry the permitting bill and changed its name.",
+   "senate_committees": [
+    "Senate Committee on Finance",
+    "Senate Committee on Energy and Natural Resources"
+   ],
+   "senate_committees_note": "Senator Thune moved to send H.R. 2347 to the Finance Committee with instructions (Nov 10), and S. 5653 was referred to the Energy and Natural Resources Committee (Sep 30).",
+   "contact_issue": "permitting-baaja"
+  },
+  {
+   "number": "H.R. 3495",
+   "title": "Direct Seller and Real Estate Agent Harmonization Act",
+   "official_title": "To amend the Fair Labor Standards Act of 1938 to clarify the definition of employee as it relates to direct sellers and real estate agents, and for other purposes.",
+   "introduced": "2025-05-19",
+   "sponsor": {
+    "name": "Rep. Kiley, Kevin [R-CA-3]",
+    "bioguide": "K000401"
+   },
+   "cosponsors": {
+    "total": 31,
+    "D": 11,
+    "R": 20,
+    "I": 0
+   },
+   "committees": [
+    "House Committee on Education and Workforce"
+   ],
+   "policy_area": "Labor and Employment",
+   "latest_action": {
+    "date": "2026-11-17",
+    "text": "Rules Committee Resolution H. Res. 1665 Reported to House. Rule provides for consideration of H.R. 3495 and H.R. 5267 under a closed rule with one hour of debate and one motion to recommit on each bill."
+   },
+   "actions": [
+    [
+     "2025-05-19",
+     "Introduced in House"
+    ],
+    [
+     "2025-05-19",
+     "Referred to the House Committee on Education and Workforce."
+    ],
+    [
+     "2025-09-17",
+     "Ordered to be Reported (Amended) by the Yeas and Nays: 19 - 16."
+    ],
+    [
+     "2026-02-11",
+     "Reported (Amended) by the Committee on Education and Workforce. H. Rept. 119-494."
+    ],
+    [
+     "2026-02-11",
+     "Placed on the Union Calendar, Calendar No. 420."
+    ],
+    [
+     "2026-09-08",
+     "Supplemental report filed by the Committee on Education and Workforce, H. Rept. 119-494, Part II."
+    ],
+    [
+     "2026-11-17",
+     "Rules Committee Resolution H. Res. 1665 Reported to House. Rule provides for consideration of H.R. 3495 and H.R. 5267 under a closed rule with one hour of debate and one motion to recommit on each bill."
+    ]
+   ],
+   "summary": {
+    "version": "Reported to House",
+    "date": "2026-02-11",
+    "text": "Takes real estate agents and direct sellers of consumer products out of the definition of \"employee\" in the Fair Labor Standards Act, the federal minimum wage and overtime law. Workers who are still employees under that law must get the minimum wage and generally get overtime pay for hours over 40 in a week."
+   },
+   "related": [
+    "S. 5646"
+   ],
+   "update_date": "2026-11-18"
+  },
+  {
+   "number": "H.R. 5267",
+   "title": "American Franchise Act",
+   "introduced": "2025-09-10",
+   "sponsor": {
+    "name": "Rep. Hern, Kevin [R-OK-1]",
+    "bioguide": "H001082"
+   },
+   "cosponsors": null,
+   "committees": [
+    "House Committee on Education and Workforce"
+   ],
+   "policy_area": null,
+   "latest_action": {
+    "date": "2026-11-17",
+    "text": "Rules Committee Resolution H. Res. 1665 Reported to House. Rule provides for consideration of H.R. 3495 and H.R. 5267 under a closed rule with one hour of debate and one motion to recommit on each bill."
+   },
+   "actions": [
+    [
+     "2025-09-10",
+     "Introduced in House"
+    ],
+    [
+     "2025-09-10",
+     "Referred to the House Committee on Education and Workforce."
+    ],
+    [
+     "2026-07-21",
+     "Committee Consideration and Mark-up Session Held"
+    ],
+    [
+     "2026-07-21",
+     "Ordered to be Reported (Amended) by the Yeas and Nays: 18 - 15."
+    ],
+    [
+     "2026-09-08",
+     "Reported (Amended) by the Committee on Education and Workforce. H. Rept. 119-802."
+    ],
+    [
+     "2026-09-08",
+     "Placed on the Union Calendar, Calendar No. 702."
+    ],
+    [
+     "2026-11-17",
+     "Rules Committee Resolution H. Res. 1665 Reported to House. Rule provides for consideration of H.R. 3495 and H.R. 5267 under a closed rule with one hour of debate and one motion to recommit on each bill."
+    ]
+   ],
+   "summary": {
+    "version": "Reported to House",
+    "date": "2026-09-08",
+    "text": "For the National Labor Relations Act and the Fair Labor Standards Act (the federal minimum wage and overtime law), a franchise company counts as a joint employer of a franchise owner's workers only if it regularly uses direct and immediate control over their pay and working conditions, such as regularly hiring or firing them. The bill writes a 2020 National Labor Relations Board joint-employer rule into law and uses the same test for wage and overtime law. One example it gives: a franchise company setting a store's opening hours does not by itself show that control."
+   },
+   "related": [
+    "S. 3525"
+   ],
+   "update_date": "2026-11-18"
+  },
+  {
+   "number": "H.R. 8469",
+   "title": "Military Construction, Veterans Affairs, and Related Agencies Appropriations Act, 2027",
+   "official_title": "Making appropriations for military construction, the Department of Veterans Affairs, and related agencies for the fiscal year ending September 30, 2027, and for other purposes.",
+   "introduced": "2026-04-23",
+   "sponsor": {
+    "name": "Rep. Carter, John R. [R-TX-31]",
+    "bioguide": "C001051"
+   },
+   "cosponsors": {
+    "total": 0,
+    "D": 0,
+    "R": 0,
+    "I": 0
+   },
+   "committees": [
+    "House Committee on Appropriations"
+   ],
+   "policy_area": "Economics and Public Finance",
+   "latest_action": {
+    "date": "2026-11-20",
+    "text": "Motion to proceed to consideration of measure made in Senate. (consideration: CR S5847)"
+   },
+   "actions": [
+    [
+     "2026-04-23",
+     "The House Committee on Appropriations reported an original measure, H. Rept. 119-622."
+    ],
+    [
+     "2026-05-15",
+     "On passage Passed by the Yeas and Nays: 400 - 15 (Roll no. 175)."
+    ],
+    [
+     "2026-05-20",
+     "Received in the Senate."
+    ],
+    [
+     "2026-07-14",
+     "Read the second time. Placed on Senate Legislative Calendar under General Orders. Calendar No. 455."
+    ],
+    [
+     "2026-11-20",
+     "Motion to proceed to consideration of measure made in Senate. (consideration: CR S5847)"
+    ]
+   ],
+   "summary": {
+    "version": "Introduced in House",
+    "date": "2026-04-23",
+    "text": "Provides money for fiscal year 2027 for military construction (Army, Navy and Marine Corps, Air Force, defense agencies, the National Guard and the Reserves, military family housing, and NATO's security investment program) and for the Department of Veterans Affairs, including veterans benefits and veterans health care."
+   },
+   "related": [],
+   "update_date": "2026-11-24"
+  },
+  {
+   "number": "H.R. 9237",
+   "title": "Take Care of America's Veterans Act",
+   "title_source": "bill text on GovInfo and news reports; the Library of Congress record we read was cut off before its title",
+   "introduced": "2026-06-10",
+   "sponsor": {
+    "name": "Rep. Bost, Mike [R-IL-12]",
+    "bioguide": "B001295"
+   },
+   "cosponsors": null,
+   "committees": [
+    "House Committee on Veterans' Affairs",
+    "House Committee on Armed Services"
+   ],
+   "policy_area": null,
+   "latest_action": {
+    "date": "2026-11-18",
+    "text": "Received in the Senate."
+   },
+   "actions": [
+    [
+     "2026-06-10",
+     "Introduced in House; referred to the Committee on Veterans' Affairs and, in addition, the Committee on Armed Services."
+    ],
+    [
+     "2026-07-13",
+     "Rules Committee Resolution H. Res. 1423 reported to House."
+    ],
+    [
+     "2026-07-16",
+     "Motion to recommit failed by the Yeas and Nays: 210 - 211 (Roll no. 249)."
+    ],
+    [
+     "2026-11-11",
+     "Passed House by voice vote."
+    ],
+    [
+     "2026-11-18",
+     "Received in the Senate."
+    ]
+   ],
+   "summary": {
+    "version": "The Way, from the bill text and news reports",
+    "date": "2026-11-15",
+    "text": "H.R. 9237 bundles more than 60 veterans measures. It adds a benefit for combat-injured military retirees (the Major Richard Star Act). To help pay for it, Section 108 lowers disability ratings for sleep apnea and tinnitus on future claims. The bill says ratings already in effect are protected. The House passed it by voice vote on November 11, 2026, so there is no list of how each member voted. The Senate version is S. 4744."
+   },
+   "extra_sources": [
+    [
+     "Bill text, H.R. 9237 (GovInfo), introduced June 10, 2026",
+     "https://www.govinfo.gov/content/pkg/BILLS-119hr9237ih/xhtml/BILLS-119hr9237ih.html"
+    ],
+    [
+     "Military Times, November 12, 2026",
+     "https://www.militarytimes.com/news/2026/11/12/house-passes-sweeping-veterans-benefits-bill-with-polarizing-tactic/"
+    ],
+    [
+     "Stars and Stripes, November 12, 2026",
+     "https://www.stripes.com/veterans/2026-11-12/house-sweeping-veterans-bill-vfw-23444750.html"
+    ]
+   ],
+   "related": [
+    "S. 4744 (Senate version)"
+   ],
+   "update_date": "2026-11-19",
+   "chamber": "senate",
+   "contact_issue": "veterans-hr9237"
+  },
   {
    "number": "H.R. 7954",
    "title": "Don Young Doug LaMalfa Indian Buffalo Management Act",
@@ -887,298 +2229,9 @@
    },
    "related": [],
    "update_date": "2026-11-12"
-  },
-  {
-   "number": "H.R. 5267",
-   "title": "American Franchise Act",
-   "introduced": "2025-09-10",
-   "sponsor": {
-    "name": "Rep. Hern, Kevin [R-OK-1]",
-    "bioguide": "H001082"
-   },
-   "cosponsors": null,
-   "committees": [
-    "House Committee on Education and Workforce"
-   ],
-   "policy_area": null,
-   "latest_action": {
-    "date": "2026-09-08",
-    "text": "Placed on the Union Calendar, Calendar No. 702."
-   },
-   "actions": [
-    [
-     "2025-09-10",
-     "Introduced in House"
-    ],
-    [
-     "2025-09-10",
-     "Referred to the House Committee on Education and Workforce."
-    ],
-    [
-     "2026-07-21",
-     "Committee Consideration and Mark-up Session Held"
-    ],
-    [
-     "2026-07-21",
-     "Ordered to be Reported (Amended) by the Yeas and Nays: 18 - 15."
-    ],
-    [
-     "2026-09-08",
-     "Reported (Amended) by the Committee on Education and Workforce. H. Rept. 119-802."
-    ],
-    [
-     "2026-09-08",
-     "Placed on the Union Calendar, Calendar No. 702."
-    ]
-   ],
-   "summary": {
-    "version": "Reported to House",
-    "date": "2026-09-08",
-    "text": "For the National Labor Relations Act and the Fair Labor Standards Act (the federal minimum wage and overtime law), a franchise company counts as a joint employer of a franchise owner's workers only if it regularly uses direct and immediate control over their pay and working conditions, such as regularly hiring or firing them. The bill writes a 2020 National Labor Relations Board joint-employer rule into law and uses the same test for wage and overtime law. One example it gives: a franchise company setting a store's opening hours does not by itself show that control."
-   },
-   "related": [
-    "S. 3525"
-   ],
-   "update_date": "2026-10-31"
-  },
-  {
-   "number": "H.R. 3495",
-   "title": "Direct Seller and Real Estate Agent Harmonization Act",
-   "official_title": "To amend the Fair Labor Standards Act of 1938 to clarify the definition of employee as it relates to direct sellers and real estate agents, and for other purposes.",
-   "introduced": "2025-05-19",
-   "sponsor": {
-    "name": "Rep. Kiley, Kevin [R-CA-3]",
-    "bioguide": "K000401"
-   },
-   "cosponsors": {
-    "total": 31,
-    "D": 11,
-    "R": 20,
-    "I": 0
-   },
-   "committees": [
-    "House Committee on Education and Workforce"
-   ],
-   "policy_area": "Labor and Employment",
-   "latest_action": {
-    "date": "2026-09-08",
-    "text": "Supplemental report filed by the Committee on Education and Workforce, H. Rept. 119-494, Part II."
-   },
-   "actions": [
-    [
-     "2025-05-19",
-     "Introduced in House"
-    ],
-    [
-     "2025-05-19",
-     "Referred to the House Committee on Education and Workforce."
-    ],
-    [
-     "2025-09-17",
-     "Ordered to be Reported (Amended) by the Yeas and Nays: 19 - 16."
-    ],
-    [
-     "2026-02-11",
-     "Reported (Amended) by the Committee on Education and Workforce. H. Rept. 119-494."
-    ],
-    [
-     "2026-02-11",
-     "Placed on the Union Calendar, Calendar No. 420."
-    ],
-    [
-     "2026-09-08",
-     "Supplemental report filed by the Committee on Education and Workforce, H. Rept. 119-494, Part II."
-    ]
-   ],
-   "summary": {
-    "version": "Reported to House",
-    "date": "2026-02-11",
-    "text": "Takes real estate agents and direct sellers of consumer products out of the definition of \"employee\" in the Fair Labor Standards Act, the federal minimum wage and overtime law. Workers who are still employees under that law must get the minimum wage and generally get overtime pay for hours over 40 in a week."
-   },
-   "related": [
-    "S. 5646"
-   ],
-   "update_date": "2026-10-15"
-  },
-  {
-   "number": "H.R. 2347",
-   "title": "Survivor Justice Tax Prevention Act",
-   "vehicle_note": "In the Senate this House bill is the vehicle for the permitting reform bill, the Bipartisan American Affordability and Jobs Act of 2026 (BAAJA, S. 5653). On November 10, Senator Thune moved to send it to the Senate Finance Committee with instructions to report it back at once with amendment SA 6888. The Senate Democrats' floor page calls H.R. 2347 the \"legislative vehicle for the Bipartisan American Affordability and Jobs Act.\"",
-   "introduced": "2025-03-25",
-   "sponsor": {
-    "name": "Rep. Smucker, Lloyd [R-PA-11]",
-    "bioguide": "S001199"
-   },
-   "cosponsors": {
-    "total": 3,
-    "D": 2,
-    "R": 1,
-    "I": 0
-   },
-   "committees": [
-    "House Committee on Ways and Means"
-   ],
-   "policy_area": "Taxation",
-   "latest_action": {
-    "date": "2026-11-11",
-    "text": "Cloture motion on the measure presented in Senate. (CR S5568)"
-   },
-   "actions": [
-    [
-     "2026-04-27",
-     "Passed House: motion to suspend the rules and pass the bill, as amended, agreed to by voice vote."
-    ],
-    [
-     "2026-04-28",
-     "Received in the Senate."
-    ],
-    [
-     "2026-07-14",
-     "Read the second time. Placed on Senate Legislative Calendar under General Orders. Calendar No. 453."
-    ],
-    [
-     "2026-09-30",
-     "Motion to proceed to consideration of measure made in Senate."
-    ],
-    [
-     "2026-11-09",
-     "Cloture on the motion to proceed invoked in Senate by Yea-Nay Vote, 73 - 25. Record Vote Number: 257."
-    ],
-    [
-     "2026-11-10",
-     "Motion to proceed to consideration agreed to in Senate by Yea-Nay Vote, 62 - 21. Record Vote Number: 258."
-    ],
-    [
-     "2026-11-10",
-     "Motion by Senator Thune to commit to Senate Committee on Finance with instructions to report back forthwith, with amendment SA 6888."
-    ],
-    [
-     "2026-11-11",
-     "Cloture motion on the measure presented in Senate. (CR S5568)"
-    ]
-   ],
-   "summary": {
-    "version": "Reported to House",
-    "date": "2026-04-09",
-    "text": "As the House passed it, the bill keeps damages received because of a sexual act or sexual contact (other than punitive damages) from being taxed as income, even without medical records or visible injuries. Today the tax law generally leaves out only damages for physical injury or sickness. If a court ruling or settlement says the damages come from such conduct, the IRS carries the burden of proof in tax court. The IRS must also tell the public about this rule. This summary describes the House bill, not the permitting text the Senate may put in it."
-   },
-   "baaja_summary": {
-    "version": "Introduced in Senate",
-    "date": "2026-09-30",
-    "text": "S. 5653 changes federal permitting to speed up projects. It narrows environmental reviews under the National Environmental Policy Act, limits some Clean Water Act reviews and permit terms, and shortens some Endangered Species Act consultation timelines. On energy, it gives the Federal Energy Regulatory Commission more power to permit some interstate power lines, tells it to set protections for ratepayers from very large power users such as data centers, drops permit requirements for onshore oil and gas drilling on nonfederal land, and speeds up renewable, geothermal, hydropower and offshore projects. It also limits the scope of National Historic Preservation Act reviews.",
-    "sponsor": "Sen. Capito, Shelley Moore [R-WV]",
-    "cosponsors": "Lee (R-UT), Whitehouse (D-RI), Heinrich (D-NM)"
-   },
-   "rollcalls": [
-    [
-     "257",
-     "2026-11-09"
-    ],
-    [
-     "258",
-     "2026-11-10"
-    ]
-   ],
-   "related": [
-    "S. 5395 (identical bill)",
-    "S. 5653 (the permitting text)"
-   ],
-   "update_date": "2026-11-12",
-   "chamber": "senate",
-   "title_note": "In the Senate this House bill now carries the permitting reform bill (BAAJA). See below.",
-   "senate_committees": [
-    "Senate Committee on Finance",
-    "Senate Committee on Energy and Natural Resources"
-   ],
-   "senate_committees_note": "Senator Thune moved to send H.R. 2347 to the Finance Committee with instructions (Nov 10), and S. 5653 was referred to the Energy and Natural Resources Committee (Sep 30).",
-   "contact_issue": "permitting-baaja"
-  },
-  {
-   "number": "H.R. 9237",
-   "title": "Take Care of America's Veterans Act",
-   "title_source": "bill text on GovInfo and news reports; the Library of Congress record we read was cut off before its title",
-   "introduced": "2026-06-10",
-   "sponsor": {
-    "name": "Rep. Bost, Mike [R-IL-12]",
-    "bioguide": "B001295"
-   },
-   "cosponsors": null,
-   "committees": [
-    "House Committee on Veterans' Affairs",
-    "House Committee on Armed Services"
-   ],
-   "policy_area": null,
-   "latest_action": {
-    "date": "2026-11-11",
-    "text": "Motion to reconsider laid on the table Agreed to without objection."
-   },
-   "actions": [
-    [
-     "2026-06-10",
-     "Introduced in House; referred to the Committee on Veterans' Affairs and, in addition, the Committee on Armed Services."
-    ],
-    [
-     "2026-07-13",
-     "Rules Committee Resolution H. Res. 1423 reported to House."
-    ],
-    [
-     "2026-07-16",
-     "Motion to recommit failed by the Yeas and Nays: 210 - 211 (Roll no. 249)."
-    ],
-    [
-     "2026-11-11",
-     "Passed House by voice vote."
-    ]
-   ],
-   "summary": {
-    "version": "The Way, from the bill text and news reports",
-    "date": "2026-11-15",
-    "text": "H.R. 9237 bundles more than 60 veterans measures. It adds a benefit for combat-injured military retirees (the Major Richard Star Act). To help pay for it, Section 108 lowers disability ratings for sleep apnea and tinnitus on future claims. The bill says ratings already in effect are protected. The House passed it by voice vote on November 11, 2026, so there is no list of how each member voted. The Senate version is S. 4744."
-   },
-   "extra_sources": [
-    [
-     "Bill text, H.R. 9237 (GovInfo), introduced June 10, 2026",
-     "https://www.govinfo.gov/content/pkg/BILLS-119hr9237ih/xhtml/BILLS-119hr9237ih.html"
-    ],
-    [
-     "Military Times, November 12, 2026",
-     "https://www.militarytimes.com/news/2026/11/12/house-passes-sweeping-veterans-benefits-bill-with-polarizing-tactic/"
-    ],
-    [
-     "Stars and Stripes, November 12, 2026",
-     "https://www.stripes.com/veterans/2026-11-12/house-sweeping-veterans-bill-vfw-23444750.html"
-    ]
-   ],
-   "related": [
-    "S. 4744 (Senate version)"
-   ],
-   "update_date": "2026-11-12",
-   "chamber": "senate",
-   "contact_issue": "veterans-hr9237"
   }
  ],
  "dates": [
-  {
-   "at": "2026-11-18T00:00:00-05:00",
-   "day": true,
-   "label": "Wednesday, November 18, 2026",
-   "what": "House Democrats vote on their leader for the next Congress in a closed caucus vote. Hakeem Jeffries is running for Speaker, and no one has said they will run against him. The full House elects the Speaker on January 3, 2027.",
-   "note": "This is a party vote, not a House vote, so it is not on any official record. Source is news reporting.",
-   "src": [
-    [
-     "Punchbowl News, November 4, 2026",
-     "https://punchbowl.news/article/house/jeffries-speaker/"
-    ],
-    [
-     "Newsweek, November 2026",
-     "https://www.newsweek.com/jeffries-path-to-house-speaker-raises-specter-of-mccarthy-style-revolt-12697313"
-    ]
-   ],
-   "link": [
-    "/get-involved/contact-your-representative/?issue=jeffries-speaker",
-    "Write to your House member about it"
-   ]
-  },
   {
    "at": "2026-12-01T00:00:00-05:00",
    "day": true,
@@ -1246,6 +2299,49 @@
  ],
  "events": [
   {
+   "slug": "senate-judges-2026-11-30",
+   "short": "Judges",
+   "title": "Senate votes on federal judges, November 30",
+   "eyebrow": "Senate vote coming up · Nominations",
+   "at": "2026-11-30T17:30:00-05:00",
+   "at_label": "Vote starts",
+   "date_label": "Monday, November 30, 2026, 5:30 p.m. Eastern",
+   "what": [
+    "At 5:30 p.m. on Monday, November 30, the Senate votes on confirming Kyle Frederick Reardon, of Alaska, to be a U.S. District Judge for the District of Alaska. On November 20 it voted 55 to 31 to end debate on his nomination.",
+    "On November 20 the Senate also voted to end debate on four more district judge nominations: Daniel Lewis Ballou (Eastern District of Kentucky), Robert E. Long, Jr. (Middle District of Florida), Peter M. Mansfield (Eastern District of Louisiana) and Jesus A. Osete (Western District of Missouri). Their confirmation votes come at times the Majority Leader sets with the Democratic Leader, no earlier than November 30.",
+    "The president nominates federal judges, the Senate Judiciary Committee holds hearings and votes on them, and then the full Senate votes to confirm. Judges serve for life."
+   ],
+   "src": [
+    [
+     "Congressional Record, November 20, 2026, page S5847 (Senate orders)",
+     "https://www.govinfo.gov/content/pkg/CREC-2026-11-20/html/CREC-2026-11-20-pt1-PgS5847-3.htm"
+    ],
+    [
+     "Congressional Record, Daily Digest, November 20, 2026",
+     "https://www.govinfo.gov/content/pkg/CREC-2026-11-20/html/CREC-2026-11-20-pt1-PgD1054.htm"
+    ],
+    [
+     "U.S. Senate floor schedule",
+     "https://www.senate.gov/legislative/schedule/floor_schedule.htm"
+    ],
+    [
+     "Senate Judiciary Committee, nominations",
+     "https://www.judiciary.senate.gov/nominations"
+    ]
+   ],
+   "committees": [
+    "Senate Committee on the Judiciary"
+   ],
+   "voters": "senate",
+   "voters_text": "All 100 senators. Cloture on a nomination needs a simple majority.",
+   "after": "After the vote, the result is on the senate.gov roll call list.",
+   "after_src": [
+    "U.S. Senate roll call votes",
+    "https://www.senate.gov/legislative/votes_new.htm"
+   ],
+   "lobby": "Lobbying reports are mostly about bills and agency rules. Groups that support or oppose judges often spend through outside groups instead, which report to the FEC, not the lobbying database."
+  },
+  {
    "slug": "senate-judges-2026-11-16",
    "short": "Judges",
    "title": "Senate votes on federal judges, November 16",
@@ -1278,10 +2374,10 @@
    ],
    "voters": "senate",
    "voters_text": "All 100 senators. Cloture on a nomination needs a simple majority.",
-   "after": "After the vote, the result is on the senate.gov roll call list.",
+   "after": "What happened: the Senate confirmed Daniel Desmond Domenico 51 to 46 on November 16 (roll call 263), Anna St. John 52 to 46 on November 17 (roll call 265), and Richard Wesley Bennett 49 to 43 and Courtney Leigh Coker 49 to 41 on November 20 (roll calls 272 and 274). On November 20 it also voted to end debate on Kyle Frederick Reardon and Daniel Lewis Ballou; their confirmation votes come on or after November 30.",
    "after_src": [
-    "U.S. Senate roll call votes",
-    "https://www.senate.gov/legislative/votes_new.htm"
+    "U.S. Senate roll call votes, 119th Congress, 2nd session",
+    "https://www.senate.gov/legislative/LIS/roll_call_lists/vote_menu_119_2.htm"
    ],
    "lobby": "Lobbying reports are mostly about bills and agency rules. Groups that support or oppose judges often spend through outside groups instead, which report to the FEC, not the lobbying database."
   },
@@ -1745,6 +2841,139 @@
    "voters": "senate_term_ends",
    "voters_text": "Senators whose current term ends January 3, 2027 (from our member pages).",
    "lobby": "Not a vote, so there are no lobbying reports for it."
+  }
+ ],
+ "done_label": "Results from the week of November 16",
+ "done": [
+  {
+   "bill": "H.R. 7954",
+   "chamber": "house",
+   "date": "2026-11-17",
+   "result": "Passed the House by voice vote on November 17, 2026. A voice vote has no record of how each member voted.",
+   "src": [
+    "House floor proceedings, November 17, 2026 (Office of the Clerk)",
+    "https://clerk.house.gov/floor/20261117.xml"
+   ]
+  },
+  {
+   "bill": "H.R. 8195",
+   "chamber": "house",
+   "date": "2026-11-17",
+   "result": "Passed the House by voice vote on November 17, 2026, as amended. A voice vote has no record of how each member voted.",
+   "src": [
+    "House floor proceedings, November 17, 2026 (Office of the Clerk)",
+    "https://clerk.house.gov/floor/20261117.xml"
+   ]
+  },
+  {
+   "bill": "H.R. 8483",
+   "chamber": "house",
+   "date": "2026-11-17",
+   "result": "Passed the House 398 to 0 on November 17, 2026, as amended (House roll call 324).",
+   "src": [
+    "House roll call 324 of 2026 (Office of the Clerk)",
+    "https://clerk.house.gov/evs/2026/roll324.xml"
+   ]
+  },
+  {
+   "bill": "H.R. 9600",
+   "chamber": "house",
+   "date": "2026-11-17",
+   "result": "Passed the House 365 to 36 on November 17, 2026 (House roll call 325).",
+   "src": [
+    "House roll call 325 of 2026 (Office of the Clerk)",
+    "https://clerk.house.gov/evs/2026/roll325.xml"
+   ]
+  },
+  {
+   "bill": "H.R. 10136",
+   "chamber": "house",
+   "date": "2026-11-17",
+   "result": "Passed the House by voice vote on November 17, 2026, as amended. A voice vote has no record of how each member voted.",
+   "src": [
+    "House floor proceedings, November 17, 2026 (Office of the Clerk)",
+    "https://clerk.house.gov/floor/20261117.xml"
+   ]
+  },
+  {
+   "bill": "H.R. 9640",
+   "chamber": "house",
+   "date": "2026-11-18",
+   "result": "Passed the House 396 to 14 on November 18, 2026, as amended (House roll call 326).",
+   "src": [
+    "House roll call 326 of 2026 (Office of the Clerk)",
+    "https://clerk.house.gov/evs/2026/roll326.xml"
+   ]
+  },
+  {
+   "bill": "H.R. 9785",
+   "chamber": "house",
+   "date": "2026-11-17",
+   "result": "Passed the House by voice vote on November 17, 2026, as amended. A voice vote has no record of how each member voted.",
+   "src": [
+    "House floor proceedings, November 17, 2026 (Office of the Clerk)",
+    "https://clerk.house.gov/floor/20261117.xml"
+   ]
+  },
+  {
+   "bill": "H.R. 9269",
+   "chamber": "house",
+   "date": "2026-11-17",
+   "result": "Passed the House by voice vote on November 17, 2026, as amended. A voice vote has no record of how each member voted.",
+   "src": [
+    "House floor proceedings, November 17, 2026 (Office of the Clerk)",
+    "https://clerk.house.gov/floor/20261117.xml"
+   ]
+  },
+  {
+   "bill": "H.R. 2400",
+   "chamber": "house",
+   "date": "2026-11-17",
+   "result": "The House agreed to the Senate's changes by voice vote on November 17, 2026, so the bill has passed both chambers in the same form. A voice vote has no record of how each member voted.",
+   "src": [
+    "House floor proceedings, November 17, 2026 (Office of the Clerk)",
+    "https://clerk.house.gov/floor/20261117.xml"
+   ]
+  },
+  {
+   "bill": "H.R. 7254",
+   "chamber": "house",
+   "date": "2026-11-17",
+   "result": "It was on the schedule for the week of November 16, but the House floor record for November 17 to 20 shows no action on it, and it is not on the list for the week of November 30.",
+   "src": [
+    "House floor proceedings, November 17, 2026 (Office of the Clerk)",
+    "https://clerk.house.gov/floor/20261117.xml"
+   ]
+  },
+  {
+   "bill": "H.R. 5490",
+   "chamber": "house",
+   "date": "2026-11-18",
+   "result": "Passed the House by voice vote on November 18, 2026, as amended. A voice vote has no record of how each member voted.",
+   "src": [
+    "House floor proceedings, November 18, 2026 (Office of the Clerk)",
+    "https://clerk.house.gov/floor/20261118.xml"
+   ]
+  },
+  {
+   "bill": "H.R. 4464",
+   "chamber": "house",
+   "date": "2026-11-19",
+   "result": "Passed the House 401 to 0 on November 19, 2026 (House roll call 327).",
+   "src": [
+    "House roll call 327 of 2026 (Office of the Clerk)",
+    "https://clerk.house.gov/evs/2026/roll327.xml"
+   ]
+  },
+  {
+   "bill": "H.R. 7934",
+   "chamber": "house",
+   "date": "2026-11-18",
+   "result": "Passed the House by voice vote on November 18, 2026. A voice vote has no record of how each member voted.",
+   "src": [
+    "House floor proceedings, November 18, 2026 (Office of the Clerk)",
+    "https://clerk.house.gov/floor/20261118.xml"
+   ]
   }
  ]
 }
