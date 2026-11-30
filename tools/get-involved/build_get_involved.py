@@ -217,6 +217,9 @@ def find_schedule(data, number):
     for it in data['senate'].get('pending', []):
         if it['bill'] == number:
             return 'senate', None, it
+    for it in data.get('done', []):
+        if it['bill'] == number:
+            return 'done', None, it
     return None, None, None
 
 
@@ -394,10 +397,13 @@ def bill_page(b, data, by_bio):
     num = b['number']
     slug = slug_of(num)
     chamber, day, it = find_schedule(data, num)
+    done = chamber == 'done'
+    if done:
+        chamber = it.get('chamber', 'house')
     checked = nice_date(data['checked'])
     title = b['title']
     out = []
-    eyebrow = ('Senate' if chamber == 'senate' else 'House') + ' vote coming up · ' + num + ' · 119th Congress'
+    eyebrow = ('Senate' if chamber == 'senate' else 'House') + (' vote held · ' if done else ' vote coming up · ') + num + ' · 119th Congress'
     out.append('<header class="gv-hero"><p class="gw-eyebrow">%s</p><h1>%s</h1>' % (e(eyebrow), e(title)))
     if b.get('title_is_ours'):
         out.append('<p class="gv-lede">This bill has no short title, so the name above is ours. Its official title: "%s"</p>' % e(b['official_title']))
@@ -408,14 +414,21 @@ def bill_page(b, data, by_bio):
     out.append('</header>')
 
     # when is the vote
-    out.append('<section class="gv-sec gi-when"><h2>When the vote is</h2>')
-    if chamber == 'house':
+    if done:
+        out.append('<section class="gv-sec gi-when"><h2>What happened</h2>')
+        out.append('<p class="gv-note"><strong>%s</strong></p>' % e(it['result']))
+        out.append('<p class="gw-status">From the official House record, checked %s. %s</p>' % (e(checked), src_link(it['src'][0], it['src'][1])))
+    else:
+        out.append('<section class="gv-sec gi-when"><h2>When the vote is</h2>')
+    if done:
+        pass
+    elif chamber == 'house':
         how_t, how_d = HOW[it['how']]
         what = 'The Senate\'s changes to this bill are' if it.get('senate_amendment') else 'This bill is'
         out.append('<p class="gv-note"><strong>%s listed for a House vote: %s, 2026.</strong> %s %s</p>' % (e(what), e(day['label']), e(day['note']), countdown(day['at'], day['at_label'])))
         out.append('<p><strong>%s.</strong> %s <a href="%s">What these words mean (Congress.gov glossary) ↗</a></p>' % (e(how_t), e(how_d), GLOSSARY))
         if it.get('senate_amendment'):
-            out.append('<p>The House already passed this bill. The Senate passed it with changes, so the House now votes on the Senate\'s changes. The schedule calls it the "Pit River Land Transfer Act of 2026." The Library of Congress record we read (updated August 6, 2026) does not show the Senate vote yet.</p>')
+            out.append('<p>%s</p>' % e(it.get('note') or 'The House already passed this bill. The Senate passed it with changes, so the House now votes on the Senate\'s changes.'))
         elif it.get('amended'):
             out.append('<p>The schedule says the House will vote on it "as amended," which means a changed version, usually the one the committee approved. The bill text the House will vote on is on the House floor documents page below.</p>')
         out.append('<p class="gw-status">From the House Majority Leader\'s weekly schedule and the House floor documents page, checked %s. Schedules change. %s</p>' % (
@@ -526,6 +539,14 @@ def bills_index(data, bills, by_bio):
             sp = b['sponsor']['name']
             out.append('<li><a href="%s.html"><span class="gi-num">%s</span> <strong>%s</strong></a><span class="gi-meta">%s · Sponsor: %s</span></li>' % (
                 e(slug_of(b['number'])), e(b['number']), e(b['title']), e(tag), e(sp)))
+        out.append('</ul>')
+    done = [x for x in data.get('done', []) if x.get('chamber', 'house') == 'house']
+    if done:
+        out.append('<h3>%s</h3><ul class="gi-bills">' % e(data.get('done_label', 'Recent results')))
+        for it in done:
+            b = by[it['bill']]
+            out.append('<li><a href="%s.html"><span class="gi-num">%s</span> <strong>%s</strong></a><span class="gi-meta">%s <a href="%s">%s ↗</a></span></li>' % (
+                e(slug_of(b['number'])), e(b['number']), e(b['title']), e(it['result']), e(it['src'][1]), e(it['src'][0])))
         out.append('</ul>')
     out.append('<p>%s</p><p class="gv-links">%s</p></section>' % (e(h.get('more', '')), ' '.join('<a href="%s">%s ↗</a>' % (e(u), e(l)) for l, u in h['sources'])))
 
