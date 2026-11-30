@@ -117,7 +117,9 @@
     if (q.length < 2) return;
     const ps = R.people.filter(p => (p[0] + ' ' + p[1] + ' ' + p[2].join(' ') + ' ' + p[3].join(' ')).toLowerCase().includes(q));
     ps.slice(0, 40).forEach(p => list.append(person(p)));
-    list.prepend(el('p', 'bud-small lob-dim', ps.length ? n(ps.length) + ' match' + (ps.length === 1 ? '' : 'es') + (ps.length > 40 ? ', the 40 on the most clients shown' : '') + '.' : 'Nothing matches. Only the ' + n(R.people.length) + ' lobbyists on the most clients are here; LDA.gov can search every report.'));
+    list.prepend(el('p', 'bud-small lob-dim', ps.length ? n(ps.length) + ' match' + (ps.length === 1 ? '' : 'es') + (ps.length > 40 ? ', the 40 on the most clients shown' : '') + '.' : 'Nothing matches. This list has only the ' + n(R.people.length) + ' lobbyists with a past government job who are on the most clients.'));
+    // D305: every lobbyist, with or without a past government job, is on the Lobbyist search tab.
+    if (window.TW_OPEN_LOBBYIST_SEARCH) { const b = el('button', 'tracker-web lob-more', 'Search every lobbyist by name'); b.type = 'button'; b.addEventListener('click', () => window.TW_OPEN_LOBBYIST_SEARCH(pq)); list.append(b); }
   }
   function stat(label, big, note, cls) { const s = el('div', 'lob-stat ' + (cls || '')); s.append(el('span', 'lob-box-label', label), el('b', 'lob-stat-n', big)); if (note) s.append(el('small', 'lob-box-note', note)); return s; }
   function bars(rows, unit) {
