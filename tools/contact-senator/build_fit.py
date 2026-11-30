@@ -170,6 +170,25 @@ def states_in(text):
     return out
 
 
+def bill_item(b, k, ch, when, label, how, byname):
+    sp = b.get('sponsor') or {}
+    text = ' '.join([b.get('title', ''), (b.get('summary') or {}).get('text', '')])
+    item = {'id': 'bill-' + k, 'kind': 'bill', 'ch': ch, 'bill': k, 'number': b['number'], 'title': b['title'],
+            'when': when, 'whenLabel': label, 'how': how,
+            'sponsor': {'id': sp.get('bioguide', ''), 'name': sp.get('name', '')},
+            'cosponsors': b.get('cosponsors'),
+            'committees': [byname[c.lower()] for c in b.get('committees', []) if c.lower() in byname],
+            'policy': b.get('policy_area') or '',
+            'summary': (b.get('summary') or {}).get('text', ''),
+            'summaryOf': (b.get('summary') or {}).get('version', ''),
+            'latest': b.get('latest_action'),
+            'page': '/get-involved/bills/' + re.sub(r'^([a-z]+)(\d+)$', r'\1-\2', k) + '.html',
+            'states': states_in(text)}
+    if not (ROOT / ('site' + item['page'])).exists():
+        del item['page']
+    return item
+
+
 def upcoming(U, byname):
     bills = {bill_key(b['number']): b for b in U.get('bills', [])}
     items = []
@@ -182,26 +201,21 @@ def upcoming(U, byname):
                     b = bills.get(k)
                     if not b:
                         continue
-                    sp = b.get('sponsor') or {}
-                    text = ' '.join([b.get('title', ''), (b.get('summary') or {}).get('text', '')])
-                    item = {'id': 'bill-' + k, 'kind': 'bill', 'ch': ch, 'bill': k, 'number': b['number'], 'title': b['title'],
-                            'when': when, 'whenLabel': day.get('label', ''), 'how': it.get('how', ''),
-                            'sponsor': {'id': sp.get('bioguide', ''), 'name': sp.get('name', '')},
-                            'cosponsors': b.get('cosponsors'),
-                            'committees': [byname[c.lower()] for c in b.get('committees', []) if c.lower() in byname],
-                            'policy': b.get('policy_area') or '',
-                            'summary': (b.get('summary') or {}).get('text', ''),
-                            'summaryOf': (b.get('summary') or {}).get('version', ''),
-                            'latest': b.get('latest_action'),
-                            'page': '/get-involved/bills/' + re.sub(r'^([a-z]+)(\d+)$', r'\1-\2', k) + '.html',
-                            'states': states_in(text)}
-                    if not (ROOT / ('site' + item['page'])).exists():
-                        del item['page']
+                    item = bill_item(b, k, ch, when, day.get('label', ''), it.get('how', ''), byname)
+                    if it.get('senate_amendment'):
+                        item['sa'] = it.get('note') or 'The Senate passed this bill with changes, so the House votes on the Senate version.'
                     items.append(item)
                 elif it.get('kind') == 'nomination':
                     items.append({'id': 'nom-' + re.sub(r'[^a-z0-9]+', '-', it['what'].lower())[:60].strip('-'), 'kind': 'nomination', 'ch': ch,
                                   'title': it['what'], 'when': when, 'whenLabel': day.get('label', ''), 'detail': it.get('when', ''),
                                   'src': it.get('src') or [], 'states': states_in(it['what']), 'committees': ['SSJU'] if 'Judge' in it['what'] else []})
+    # Bills that were on an earlier week's schedule, with what happened (a voice vote has no record of each member's vote).
+    for d in U.get('done', []):
+        k = bill_key(d['bill'])
+        if k in bills:
+            item = bill_item(bills[k], k, d.get('chamber', 'house'), d['date'], '', '', byname)
+            item.update(result=d['result'], resultSrc=d['src'])
+            items.append(item)
     for d in U.get('dates', []):
         items.append({'id': 'date-' + d['at'][:10], 'kind': 'date', 'ch': 'both', 'title': d['what'], 'when': d['at'][:10],
                       'whenLabel': d.get('label', ''), 'note': d.get('note', ''), 'src': d.get('src') or [], 'states': []})

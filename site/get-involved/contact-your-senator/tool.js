@@ -91,7 +91,7 @@ function make(ctx) {
       ['own', 'Say it your way'],
       ['soon', 'Coming up'],
       ['issue', 'Issues we researched, both sides'],
-      ['recent', 'Set for a vote, no recorded vote found yet'],
+      ['recent', 'Recent bills with no record of each member\'s vote'],
       ['vote', 'Previous votes: thank them or say you disagree']];
     const groupOf = (i) => (i.own && !i.kind ? 'own' : i.kind === 'vote' ? 'vote' : i.recent ? 'recent' : i.kind === 'bill' || i.kind === 'date' ? 'soon' : 'issue');
     const tagLine = (i) => tagsOf(i).filter((t) => t.k !== 'soon').map((t) => t.text).join(' · ');
