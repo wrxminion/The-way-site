@@ -15,6 +15,9 @@ const RECEIPT_KEY = 'theway.thread.receipts';   // old key: receipts used to be 
 const SESSION_KEY = 'theway.thread.session';    // this tab only (sessionStorage): gone when the browser is closed; nothing is stored on the server
 const MAX_TEXT = 1500;                          // the longest text the server takes
 const ART = '/members/art/pat/';
+// D296: a page can open this one with ?ask=<question> (for example a judge page's "Ask us to look into this"). It only fills the box;
+// nothing is sent until the visitor presses the button. textarea.value is plain text, never HTML.
+let PREFILL = (() => { const m = /[?&]ask=([^&]{1,4000})/.exec(location.search); try { return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')).slice(0, 1500) : ''; } catch { return ''; } })();
 const WAIT_MS = 35000;                       // after this long, offer a follow-up
 const MODES = [
   { id: 'question', label: 'Ask a question', icon: 'pat-ask-question.svg' },
@@ -518,7 +521,7 @@ function modeField(form) {
   const f = h('div', { class: 'pt-field' });
   if (mode === 'question' || mode === 'text') {
     f.append(h('label', { for: 'pt-question', text: mode === 'text' ? 'Paste the text you want checked' : 'What thread do you want to pull?' }),
-      h('textarea', { id: 'pt-question', name: 'question', maxlength: '1500', rows: mode === 'text' ? '8' : '4', placeholder: mode === 'text' ? 'Paste a conversation, a message or a passage…' : 'Ask a question or paste an article or post link...' }),
+      (() => { const t = h('textarea', { id: 'pt-question', name: 'question', maxlength: '1500', rows: mode === 'text' ? '8' : '4', placeholder: mode === 'text' ? 'Paste a conversation, a message or a passage…' : 'Ask a question or paste an article or post link...' }); if (PREFILL && mode === 'question') { t.value = PREFILL; PREFILL = ''; } return t; })(),
       h('p', { class: 'pt-help', text: mode === 'text' ? 'Up to 1,500 characters. Remove names and private details first.' : 'A question in your own words, or a link to an article or a social media post.' }));
   } else if (mode === 'url') {
     f.append(h('label', { for: 'pt-url', text: 'Link to an article or a social media post' }),

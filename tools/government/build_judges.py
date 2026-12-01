@@ -19,6 +19,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_congress import ROOT, SITE_URL, e, long_date, page, slugify  # noqa: E402
+from judge_record_html import record_sections  # noqa: E402  D296: public court record + help fill this in
 
 OUT = os.path.join(ROOT, 'site', 'government', 'courts')
 FJC = 'https://www.fjc.gov/history/judges'
@@ -318,11 +319,12 @@ def judge_page(j, file_date, keep_justice_title=None):
             '<a class="gw-source" href="https://www.archives.gov/founding-docs/constitution-transcript">Source: Constitution, Article III ↗</a></p>'
             '<p class="gw-status">%s</p></section>'
             '<section class="gv-sec"><h2>Go deeper</h2>%s%s%s%s%s'
-            '<p><a class="gw-source" href="https://www.fjc.gov/node/%s">This judge in the Federal Judicial Center directory ↗</a></p></section>'
+            '<p><a class="gw-source" href="https://www.fjc.gov/node/%s">This judge in the Federal Judicial Center directory ↗</a></p></section>%s'
             '<nav class="gv-next" aria-label="Keep exploring"><a href="../court/%s.html">← All judges on this court</a> · '
             '<a href="../#judges">Every federal judge</a> · <a href="../">The federal courts</a></nav>') % (
         e(court_short(court) if not is_sc else 'Supreme Court of the United States'), e(j['name']), e(role), e(court), badge_html,
-        tile_html, e(SOURCE_NOTE), path_html, earlier_html, edu_html, career_html, other_html, e(r['nid'].strip()), cslug)
+        tile_html, e(SOURCE_NOTE), path_html, earlier_html, edu_html, career_html, other_html, e(r['nid'].strip()),
+        record_sections(r['nid'].strip(), j['name'], is_sc, (first if first != '9999' else j['commission'] or '')[:4]), cslug)
     desc = '%s, %s on the %s. Appointment, Senate confirmation, education and career, from the Federal Judicial Center.' % (j['name'], role, court)
     crumbs = [('The Way', '/'), ('Government', '/how-government-works.html'), ('Federal courts', '../'),
               (court_short(court) if not is_sc else 'Supreme Court', '../court/%s.html' % cslug), (j['name'], None)]
