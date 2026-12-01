@@ -1,0 +1,7 @@
+/* D304 (Nov 2026): Local spending tracker tab (local-tracker.js). Builds on the lob- and bud- styles. */
+.loc-row .loc-amt{color:#eefaf6;font-size:15px}
+.loc-depts{display:flex;flex-direction:column;gap:8px;margin:6px 0}
+.loc-dept{display:flex;flex-direction:column;gap:3px;min-width:0}
+.loc-dept-top{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:#c6dadd;min-width:0}
+.loc-dept-top span{min-width:0;overflow-wrap:anywhere}
+.loc-dept-top b{color:#eefaf6;white-space:nowrap}

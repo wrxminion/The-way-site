@@ -563,36 +563,37 @@
     id: 'permitting-baaja',
     menu: 'Permitting reform bill (BAAJA, S. 5653)',
     title: 'The permitting reform bill (BAAJA)',
-    status: 'The Senate voted [73 to 25](' + ours(2, 257) + ') on November 9 and [62 to 21](' + ours(2, 258) + ') on November 10, 2026 to take up the bill. No final vote as of November 12.',
+    status: 'The Senate passed the bill with its own changes, [62 to 33](' + rc(2, 270) + '), on November 19, 2026. The House lists the Senate version for a vote the week of November 30, 2026. If the House agrees to it without changes, it goes to the President.',
     summary: [
       'The Bipartisan American Affordability and Jobs Act of 2026 (S. 5653) changes how federal permits are reviewed for energy and building projects, including power lines, pipelines, and wind and solar. It sets deadlines for reviews and limits court challenges. Sponsors: Senators Capito (R-W.Va.), Lee (R-Utah), Whitehouse (D-R.I.) and Heinrich (D-N.M.).',
-      'On November 9 the Senate voted [73 to 25](' + ours(2, 257) + ') to end debate on taking up the bill, using a House bill (H.R. 2347) as the vehicle, and on November 10 it voted [62 to 21](' + ours(2, 258) + ') to take it up. Those were first steps, not final passage. The Senate vote list through November 12 shows no final vote yet.'
+      'On November 9 the Senate voted [73 to 25](' + ours(2, 257) + ') to end debate on taking up the bill, using a House bill (H.R. 2347) as the vehicle, and on November 10 it voted [62 to 21](' + ours(2, 258) + ') to take it up. On November 18 it voted [65 to 31](' + rc(2, 268) + ') to end debate on the bill, and on November 19 it passed it [62 to 33](' + rc(2, 270) + ').',
+      'Because the Senate changed a House bill, the House has to agree to the Senate version before it can become law. The House floor list for the week of November 30 has it as "Senate amendment to H.R. 2347", to be taken up under a rule (docs.house.gov).'
     ],
-    searched: SEARCHED + 'Searched November 11 to 15, 2026, including the bill text, the sponsors, industry groups, environmental groups and tribal groups.',
+    searched: SEARCHED + 'Searched November 11 to 15, 2026, including the bill text, the sponsors, industry groups, environmental groups and tribal groups. The votes and the House schedule were updated November 27, 2026 from senate.gov, congress.gov data on govinfo.gov and docs.house.gov.',
     voters: 'all',
     question: 'Are you for or against the permitting reform bill (BAAJA)?',
     labels: { for: 'For the bill', against: 'Against the bill' },
     short: 'the permitting reform bill (BAAJA, S. 5653)',
     stand: { for: 'I support the permitting reform bill, BAAJA (S. 5653).', against: 'I oppose the permitting reform bill, BAAJA (S. 5653).' },
-    also: { for: 'Please vote yes on the permitting reform bill, BAAJA (S. 5653).', against: 'Please vote no on the permitting reform bill, BAAJA (S. 5653).' },
+    also: { for: 'I support the permitting reform bill, BAAJA (H.R. 2347).', against: 'I oppose the permitting reform bill, BAAJA (H.R. 2347), as it is written now.' },
     topic: ['the permitting reform bill (BAAJA)', 'the Bipartisan American Affordability and Jobs Act', 'S. 5653, the permitting bill'],
     asks: {
-      for: ['Please vote yes on the permitting reform bill, the Bipartisan American Affordability and Jobs Act (S. 5653).',
-        'I ask you to support BAAJA, the permitting reform bill, when it comes up for a final vote.',
-        'When the permitting bill comes up for final passage, I hope you will vote yes.',
-        'I am writing to ask you to pass the Bipartisan American Affordability and Jobs Act.'],
-      forShort: ['Please vote yes on BAAJA.', 'Pass the permitting bill.'],
-      against: ['Please vote no on the permitting reform bill, the Bipartisan American Affordability and Jobs Act (S. 5653), as it is written now.',
-        'I ask you to oppose BAAJA, the permitting reform bill, when it comes up for a final vote.',
-        'When the permitting bill comes up for final passage, I hope you will vote no.',
-        'I am writing to ask you not to pass the Bipartisan American Affordability and Jobs Act in its current form.'],
-      againstShort: ['Please vote no on BAAJA.', 'Do not pass the permitting bill as written.']
+      for: ['I support the permitting reform bill, the Bipartisan American Affordability and Jobs Act (H.R. 2347, first filed as S. 5653).',
+        'If BAAJA, the permitting reform bill, comes back to the Senate, I ask you to support it.',
+        'If the House changes the permitting bill and it returns to the Senate, I hope you will vote yes.',
+        'I am writing to tell you that I support the Bipartisan American Affordability and Jobs Act.'],
+      forShort: ['I support BAAJA.', 'Support the permitting bill if it comes back.'],
+      against: ['I oppose the permitting reform bill, the Bipartisan American Affordability and Jobs Act (H.R. 2347, first filed as S. 5653), as it is written now.',
+        'If BAAJA, the permitting reform bill, comes back to the Senate, I ask you to oppose it.',
+        'If the House changes the permitting bill and it returns to the Senate, I hope you will vote no.',
+        'I am writing to tell you that I oppose the Bipartisan American Affordability and Jobs Act in its current form.'],
+      againstShort: ['I oppose BAAJA as written.', 'Oppose the permitting bill if it comes back.']
     },
     subjects: {
-      for: ['Please vote yes on BAAJA (S. 5653)', 'Support the permitting reform bill', 'From a constituent in {state}: pass BAAJA', 'My view on the permitting bill'],
-      against: ['Please vote no on BAAJA (S. 5653)', 'Oppose the permitting bill as written', 'From a constituent in {state}: vote no on BAAJA', 'My view on the permitting bill']
+      for: ['I support BAAJA (H.R. 2347)', 'Support the permitting reform bill', 'From a constituent in {state}: I support BAAJA', 'My view on the permitting bill'],
+      against: ['I oppose BAAJA (H.R. 2347)', 'Oppose the permitting bill as written', 'From a constituent in {state}: I oppose BAAJA', 'My view on the permitting bill']
     },
-    call: { for: 'I would like Senator {last} to vote yes on the permitting reform bill, BAAJA, S. 5653.', against: 'I would like Senator {last} to vote no on the permitting reform bill, BAAJA, S. 5653.' },
+    call: { for: 'I would like Senator {last} to know that I support the permitting reform bill, BAAJA, H.R. 2347, which the Senate passed on November 19.', against: 'I would like Senator {last} to know that I oppose the permitting reform bill, BAAJA, H.R. 2347, which the Senate passed on November 19.' },
     facts: {
       for: [
         { id: 'deadlines', on: true, cite: [BILL_S5653],
@@ -634,32 +635,32 @@
       against: ['Who speaks up for a community once a permit cannot be stopped?', 'Why move a bill this big without full public hearings?', 'What happens to tribal consultation under these rules?']
     },
     otherSide: { for: 'I know some groups worry about the limits on lawsuits, and I take that seriously.', against: 'I agree that permits take too long and that we need more power lines.' },
-    civic: ['This bill changes rules that will last for years, so I want my view on the record with your office before the final vote.', 'Big changes to how projects are approved affect everyone, and this letter is my way to take part.'],
+    civic: ['This bill changes rules that will last for years, so I want my view on the record with your office.', 'Big changes to how projects are approved affect everyone, and this letter is my way to take part.'],
     record: {
       type: 'rollcall',
-      date: 'November 9, 2026',
-      short: 'to move ahead with the bill',
-      what: 'moving ahead with the permitting bill (cloture on the motion to proceed to H.R. 2347)',
-      url: rc(2, 257),
-      ours: 'rc-119-2-257',
-      yea: 'Blumenthal,Coons,Cortez Masto,Fetterman,Gallego,Gillibrand,Heinrich,Hickenlooper,Kim,King,Klobuchar,Ossoff,Peters,Reed,Rosen,Schatz,Schumer,Shaheen,Slotkin,Warner,Warnock,Whitehouse',
-      nay: 'Alsobrooks,Baldwin,Bennet,Blunt Rochester,Booker,Cantwell,Duckworth,Durbin,Hassan,Hirono,Kaine,Kelly,Luján,Markey,Merkley,Murray,Padilla,Schiff,Smith,Van Hollen,Warren,Welch,Wyden,Sanders,Rounds',
-      nv: 'Murphy,Sheehy',
+      date: 'November 19, 2026',
+      short: 'to pass the bill',
+      what: 'passing the permitting bill (H.R. 2347, with the Senate changes)',
+      url: rc(2, 270),
+      yea: '',
+      nay: 'Alsobrooks,Baldwin,Bennet,Blumenthal,Blunt Rochester,Booker,Cantwell,Cortez Masto,Duckworth,Durbin,Gillibrand,Hassan,Hawley,Hirono,Kaine,Kelly,Kim,Luján,Markey,Merkley,Murray,Ossoff,Padilla,Rounds,Sanders,Schiff,Shaheen,Smith,Van Hollen,Warnock,Warren,Welch,Wyden',
+      nv: 'Cassidy,Cornyn,McConnell,Murphy,Tuberville',
       rest: 'Yea',
-      check: { yea: 73, nay: 25, nv: 2 },
+      check: { yea: 62, nay: 33, nv: 5 },
       lines: {
         for: {
-          Yea: ['Thank you for voting yes on {what} on {date}. Please vote yes again on final passage.', 'You voted yes to move ahead with it on {date}. I hope you will finish the job.'],
-          Nay: ['I saw that you voted no on {what} on {date}. I hope you will take another look before the final vote.', 'You voted no on moving ahead with it on {date}. I respectfully ask you to reconsider.']
+          Yea: ['Thank you for voting yes on {what} on {date}.', 'You voted yes to pass it on {date}. Thank you.'],
+          Nay: ['I saw that you voted no on {what} on {date}. I disagree, and I hope you will support it if it comes back to the Senate.', 'You voted no on passing it on {date}. I respectfully ask you to reconsider if it returns.']
         },
         against: {
-          Yea: ['I saw that you voted yes on {what} on {date}. Moving ahead is not the same as passing it, and I ask you to vote no on the final bill.', 'You voted yes to move ahead with it on {date}. I hope you will vote no on final passage.'],
-          Nay: ['Thank you for voting no on {what} on {date}. Please hold that line on the final vote.', 'You voted no on moving ahead with it on {date}. Thank you. Please vote no again.']
+          Yea: ['I saw that you voted yes on {what} on {date}. I disagree, and I hope you will vote no if it comes back to the Senate.', 'You voted yes to pass it on {date}. I respectfully ask you to reconsider if it returns.'],
+          Nay: ['Thank you for voting no on {what} on {date}.', 'You voted no on passing it on {date}. Thank you.']
         },
         nv: 'The Senate record shows you did not vote on {what} on {date}.'
       }
     },
-    sources: [vote(2, 257, 'November 9, 2026'), vote(2, 258, 'November 10, 2026'), BILL_S5653, SPONSORS, ICN, ABQ, CD, NARF,
+    sources: [vote(2, 257, 'November 9, 2026'), vote(2, 258, 'November 10, 2026'), vote(2, 268, 'November 18, 2026'), vote(2, 270, 'November 19, 2026'),
+      c('House floor list, week of November 30, 2026', 'November 25, 2026', 'https://docs.house.gov/floor/Default.aspx?date=2026-11-30'), BILL_S5653, SPONSORS, ICN, ABQ, CD, NARF,
       c('Senate floor log', 'November 10, 2026', 'https://www.dailypress.senate.gov/tuesday-november-10-2026/')]
   },
 
