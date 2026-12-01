@@ -31,7 +31,7 @@ from photos import figure_html  # D230: building photos (tools/government/photos
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 OUT = os.path.join(ROOT, 'site', 'government', 'congress')
 SITE_URL = 'https://michiinstitute.com'
-CSS_V = '8'  # D229: 6 adds the 3 by 3 justice cards and their Money web links. D230: 7 adds building photos. D243: 8 drops the building diagrams
+CSS_V = '9'  # D296: 9 adds the judge record charts and help box. D229: 6 adds the 3 by 3 justice cards and their Money web links. D230: 7 adds building photos. D243: 8 drops the building diagrams
 JS_V = '2'
 
 STATES = {
