@@ -16,25 +16,38 @@
   const PAGE = 20;
   let L = null, loading = false, failed = false, built = false, q = '', where = 'all', shown = PAGE, people = [];
 
+  // lobbyists.js holds the federal list and the names of the state files (lobbyists-s1.js and so on), which load together.
+  const parts = [];
+  window.TW_LOBBYISTS_PART = x => parts.push(x);
+  const addScript = (src, ok, bad) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = bad; document.head.appendChild(s); };
   function load(done) {
-    if (L) { done(); return; }
-    if (window.TW_LOBBYISTS) { prep(); done(); return; }
+    if (L || failed) { done(); return; }
     if (loading) return;
     loading = true;
-    const s = document.createElement('script'); s.src = 'lobbyists.js?v=d305';
-    s.onload = () => { loading = false; if (window.TW_LOBBYISTS) { prep(); done(); } else { failed = true; done(); } };
-    s.onerror = () => { loading = false; failed = true; done(); };
-    document.head.appendChild(s);
+    const fail = () => { loading = false; failed = true; done(); };
+    addScript('lobbyists.js?v=d305', () => {
+      const M = window.TW_LOBBYISTS && window.TW_LOBBYISTS.meta;
+      if (!M) { fail(); return; }
+      let left = M.parts.length;
+      const one = () => { if (--left === 0) { loading = false; prep(); done(); } };
+      if (!left) { left = 1; one(); return; }
+      M.parts.forEach(f => addScript(f + '?v=d305', one, fail));
+    }, fail);
   }
-  // One flat list of people: [where, name, plain name words, firms, clients, row].
+  // One flat list of people: where, name, plain name words, firms, clients and the rest of the row.
   function prep() {
     L = window.TW_LOBBYISTS;
     const S = L.S;
+    L.states = [];
+    parts.forEach(x => x.states.forEach(st => { st.rows.forEach(r => { r[1] = r[1].map(i => x.S[i]); }); L.states.push(st); }));
+    const order = new Map(L.meta.states.map((s, i) => [s[0], i]));
+    L.states.sort((a, b) => order.get(a.st) - order.get(b.st));
     L.fed.forEach(r => people.push({ w: 'US', nm: r[0], k: plain(r[0]), f: r[1].map(i => S[i]), fn: r[2], c: r[3].map(i => S[i]), cn: r[4], r: r[5], g: r[6], y: r[7], j: r[8] }));
-    L.states.forEach(st => st.rows.forEach(r => people.push({ w: st.st, nm: r[0], k: plain(r[0]), c: r[1].map(i => S[i]), cn: r[1].length, s: r[2], t: r[3], id: r[4], f: [], fn: 0 })));
+    L.states.forEach(st => st.rows.forEach(r => people.push({ w: st.st, nm: r[0], k: plain(r[0]), c: r[1], cn: r[1].length, s: r[2], t: r[3], id: r[4], f: [], fn: 0 })));
     people.forEach(p => { p.kw = p.k.split(' '); p.o = plain(p.f.join(' ') + ' ' + p.c.join(' ')); });
+    STMAP = new Map(L.states.map(s => [s.st, s]));
   }
-  const STATES = () => new Map(L.states.map(s => [s.st, s]));
+  let STMAP = new Map();
   // A name matches when every word typed starts a word of the name, in any order: "carol bush" finds "BUSH, CAROL" and
   // "Carol A. Bush". Otherwise a client or firm name that holds the words typed, in order, also matches.
   function find() {
@@ -43,7 +56,7 @@
     const words = t.split(' ');
     const out = [];
     for (const p of people) {
-      if (where !== 'all' && p.w !== where) continue;
+      if (where === 'US' ? p.w !== 'US' : where === 'ST' ? p.w === 'US' : where !== 'all' && p.w !== where) continue;
       if (words.every(w => p.kw.some(x => x.startsWith(w)))) out.push([2, p]);
       else if (t.length >= 3 && p.o.includes(t)) out.push([1, p]);
     }
@@ -53,7 +66,7 @@
   function line(label, text) { const li = el('li'); li.append(el('b', null, label), document.createTextNode(text)); return li; }
   function card([how, p]) {
     const k = el('article', 'tracker-card lob-card lobs-card');
-    const st = p.w === 'US' ? null : STATES().get(p.w);
+    const st = p.w === 'US' ? null : STMAP.get(p.w);
     const head = el('div', 'lob-head');
     head.append(el('span', 'lob-kind' + (st ? ' self' : ''), st ? st.name + ' lobbyist list' : 'Federal lobbying reports'), el('h4', 'lob-name', p.nm));
     k.append(head);
@@ -93,7 +106,7 @@
     rs.slice(0, shown).forEach(r => list.append(card(r)));
     more.hidden = shown >= rs.length;
   }
-  const count = () => where === 'all' ? people.length : people.filter(p => p.w === where).length;
+  const count = () => people.filter(p => where === 'all' || (where === 'ST' ? p.w !== 'US' : p.w === where)).length;
   function stat(label, big, note, cls) { const s = el('div', 'lob-stat ' + (cls || '')); s.append(el('span', 'lob-box-label', label), el('b', 'lob-stat-n', big)); if (note) s.append(el('small', 'lob-box-note', note)); return s; }
   function section(title, id) { const s = el('section', 'lob-sec'); if (id) s.id = id; s.append(el('h4', 'lob-h', title)); return s; }
   function render() {
@@ -106,8 +119,9 @@
     const tools = el('div', 'lob-tools');
     const lab = el('label', 'tracker-search'), inp = el('input'); inp.type = 'search'; inp.autocomplete = 'off'; inp.placeholder = 'First and last name, or a client…'; inp.value = q;
     inp.addEventListener('input', () => { q = inp.value; shown = PAGE; draw(); }); lab.append(el('span', null, 'Name'), inp);
-    const chips = el('div', 'lob-chips lobs-chips'); chips.setAttribute('role', 'group'); chips.setAttribute('aria-label', 'Which list');
-    tools.append(lab, chips);
+    const pick = el('label', 'tracker-search lobs-pick'), sel = el('select'); pick.append(el('span', null, 'Which list'), sel);
+    sel.addEventListener('change', () => { where = sel.value; shown = PAGE; draw(); });
+    tools.append(lab, pick);
     const more = el('button', 'lobs-more lob-more tracker-web', 'Show ' + PAGE + ' more'); more.type = 'button'; more.addEventListener('click', () => { shown += PAGE; draw(); });
     ss.append(tools, el('div', 'lobs-results lob-cards'), more);
     area.append(ss);
@@ -118,15 +132,16 @@
       const M = L.meta;
       stats.append(stat('Federal lobbyists', n(M.tot.fed), 'Every person named in a 2025-2026 federal report or registration.', 'lob-stat-people'),
         stat('List a past government job', n(M.tot.fedJob), 'Their past jobs are on the Revolving door tracker.'));
-      L.states.forEach(s => stats.append(stat(s.name + ' lobbyists', n(s.rows.length), s.years + '. ' + s.agency + '.', 'lob-stat-people')));
-      [['all', 'Every list'], ['US', 'Federal']].concat(L.states.map(s => [s.st, s.name])).forEach(([v, t]) => {
-        const c = el('button', 'lob-chip' + (v === where ? ' on' : ''), t); c.type = 'button'; c.setAttribute('aria-pressed', v === where ? 'true' : 'false');
-        c.addEventListener('click', () => { where = v; shown = PAGE; chips.querySelectorAll('.lob-chip').forEach(x => { const on = x === c; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); }); draw(); });
-        chips.append(c);
+      const stN = L.states.reduce((a, s) => a + s.rows.length, 0);
+      stats.append(stat('State lobbyists', n(stN), (dc => 'From ' + (L.states.length - dc) + ' state list' + (L.states.length - dc === 1 ? '' : 's') + (dc ? ' and the District of Columbia' : '') + '. Pick one under Which list.')(L.states.some(s => s.st === 'DC') ? 1 : 0), 'lob-stat-people'));
+      const states = L.states.slice().sort((a, b) => a.name.localeCompare(b.name));
+      [['all', 'Every list'], ['US', 'Federal only'], ['ST', 'Every state list']].concat(states.map(s => [s.st, s.name + ' (' + n(s.rows.length) + ')'])).forEach(([v, t]) => {
+        const o = el('option', null, t); o.value = v; if (v === where) o.selected = true; sel.append(o);
       });
       const rule = el('div', 'lob-rule'); rule.append(el('strong', null, 'How this is counted: '), document.createTextNode(M.rule)); area.insertBefore(rule, stats);
       const lim = section('Limits');
       M.limits.forEach(t => lim.append(el('p', 'bud-small', t)));
+      if (M.missing && M.missing.length) lim.append(el('p', 'bud-small', 'Not in this search yet: ' + M.missing.map(m => m[0]).join(', ') + '. Their sites block automated downloads with a bot check, a captcha or a refusal, which we do not get past, so these lists are being downloaded by hand.'));
       L.states.forEach(s => { if (s.note) lim.append(el('p', 'bud-small', s.name + ': ' + s.note)); });
       const src = el('p', 'bud-note'); src.append(document.createTextNode('Checked ' + M.built + '. Sources: '));
       M.sources.concat(L.states.map(s => [s.name + ' (' + s.agency + ')', s.page])).forEach(([t, u], i) => { if (i) src.append(document.createTextNode(' · ')); src.append(ext(t, u)); });

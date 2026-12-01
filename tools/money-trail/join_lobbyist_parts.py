@@ -38,7 +38,12 @@ for st, xs in parts.items():
     head['who'], head['whos'] = {'WA': ('Employer', 'Employers'), 'OK': ('Principal', 'Principals')}.get(st, ('Client', 'Clients'))
     head['note'] = {'WA': 'A firm and the people who lobby for it are listed apart. A person who lobbies for a firm is shown with the firm\'s employers.',
                     'CO': 'Fiscal years run July to June. A firm and its own lobbyists can both be listed.',
-                    'AR': 'Status is shown for each year. A firm\'s record link may open its page on the individual lobbyist tab.'}.get(st, '')
+                    'AR': 'Status is shown for each year. A firm\'s record link may open its page on the individual lobbyist tab.',
+                    'NY': 'The list names lobbying firms and organizations with their clients, and the people on each filing. A person is shown with the firm or organization they lobby for.',
+                    'MI': 'Names only: the list does not say which clients each one lobbies for. In Michigan a "Lobbyist" is the organization that pays, and a "Lobbyist Agent" is the person or firm who lobbies.',
+                    'NM': 'Names only: the list gives how many clients each lobbyist has, not their names.',
+                    'GA': '2026 registrations only. The older records site gave an error for 2025.',
+                    'IL': 'A person who lobbies only for one organization is shown with that organization\'s clients, up to 10.'}.get(st, '')
     if '{guid}' in head['link']:  # Arkansas: the id is "entityID|guid" and the record link takes the guid
         head['link'] = head['link'].replace('{guid}', '{id}')
         rows = [r[:4] + [str(r[4]).split('|')[-1]] for r in rows]
