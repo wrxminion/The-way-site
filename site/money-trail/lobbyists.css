@@ -1,0 +1,9 @@
+/* D305 (Nov 2026): Lobbyist search tab (lobbyists-tracker.js). Uses the lob- styles from lobbying.css. */
+.lobs-card{gap:8px}
+.lobs-card .lob-name{font-size:18px}
+.lobs-link{background:none;border:0;padding:0;color:var(--mint);font:inherit;text-decoration:underline;cursor:pointer;text-align:left}
+.lobs-link:hover,.lobs-link:focus-visible{color:#eefaf6}
+.lobs-pick{flex:0 1 240px}
+.lobs-pick select{background:#071722;border:1px solid var(--edge);border-radius:10px;color:var(--text);padding:10px 12px;font-size:15px;max-width:100%}
+.lobs-pick select:focus{outline:none;border-color:var(--mint)}
+#lobs-find .tracker-search{max-width:520px}

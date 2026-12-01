@@ -148,6 +148,8 @@
     cards.slice(0, qq ? 60 : shown).forEach(c => list.append(card(c)));
     if (rows.length) { list.append(el('p', 'bud-small lob-dim', 'Smaller clients (totals only):')); rows.slice(0, 40).forEach(r => list.append(row(r))); }
     if (!cards.length && !rows.length) list.append(el('div', 'empty', 'Nothing matches in the ' + n(L.clients.length + L.more.length) + ' clients that spent the most. Try fewer letters, or search every report on LDA.gov.'));
+    // D305: this list is clients. A person's name is found on the Lobbyist search tab.
+    if (qq.length >= 2 && window.TW_OPEN_LOBBYIST_SEARCH) { const b = el('button', 'tracker-web lob-more', 'Looking for a person? Search every lobbyist by name'); b.type = 'button'; b.addEventListener('click', () => window.TW_OPEN_LOBBYIST_SEARCH(query.trim())); list.append(b); }
     const more = box.querySelector('.lob-more');
     more.hidden = !!qq || shown >= cards.length;
     $('#feed-sub').textContent = qq ? (cards.length + rows.length) + ' clients match' : 'Top ' + Math.min(shown, cards.length) + ' of ' + n(T.clients) + ' clients';
