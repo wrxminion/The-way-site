@@ -27,6 +27,9 @@ No keys, tokens or passwords anywhere.
    (one request every 2 seconds, no key). Then `python tools/contact-senator/build_fit.py committees-current.yaml committee-membership-current.yaml`
    (the two committee files from github.com/unitedstates/congress-legislators; needs PyYAML) rebuilds `site/get-involved/contact-your-senator/fit.js`.
    Run build_fit.py again whenever `upcoming.json` or `tools/contact-senator/topics.json` changes, so the bills coming up stay current.
+   Every day on a home computer, `tools/contact-senator/fit_auto.py` runs both steps (it downloads the two yaml files itself)
+   and publishes fit.js and recent_votes/ to main: scheduled task "TheWay Contact Fit", set up once with
+   `tools/contact-senator/install-fit-task.ps1` (needs PyYAML: `python -m pip install --user pyyaml`).
 5. Send the change through the push queue.
 
 ## Groups on all sides
