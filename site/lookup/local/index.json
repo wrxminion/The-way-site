@@ -1,10 +1,15 @@
 {
  "schema": "theway-local/1",
- "updated_at": "2026-11-28T22:44:03.193070+00:00",
+ "updated_at": "2026-12-01T20:43:42.460530+00:00",
  "states": {
   "CO": {
    "counties": 37,
    "links": 80,
+   "elections": 1
+  },
+  "FL": {
+   "counties": 4,
+   "links": 9,
    "elections": 1
   },
   "NC": {
@@ -18,8 +23,8 @@
    "elections": 0
   },
   "SC": {
-   "counties": 1,
-   "links": 5,
+   "counties": 14,
+   "links": 38,
    "elections": 0
   }
  }
