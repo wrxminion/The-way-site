@@ -1,0 +1,13 @@
+/* D303 (Nov 2026): Promises vs votes tab (promises-tracker.js). Builds on the lob- styles from lobbying.css. */
+.prm-out{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border:1px solid #2c5a66;border-radius:10px;max-width:240px;font-size:13px;line-height:1.35}
+.prm-out b{color:#eefaf6}
+.prm-out.kept{border-color:#2f7a63}.prm-out.changed{border-color:#4f6f9a}.prm-out.differed{border-color:#7a6a3a}
+.prm-head{margin:8px 0 4px;font-size:14px;line-height:1.5;color:#eefaf6}
+.prm-h{margin:10px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mint)}
+.prm-quotes,.prm-votes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.prm-quote,.prm-votes li{display:flex;flex-direction:column;gap:2px;padding:6px 8px;border:1px solid #234757;border-radius:8px;font-size:13px;line-height:1.5;color:#c6dadd;min-width:0;overflow-wrap:anywhere}
+.prm-quote.own{border-color:#2f6a73}
+.prm-date{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#9fc1c6}
+.prm-words{color:#eefaf6}
+q.prm-words{font-style:italic}
+.prm-how{color:#eefaf6}
