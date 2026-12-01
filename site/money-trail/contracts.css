@@ -1,0 +1,6 @@
+/* D301 (Nov 2026): Contracts tracker tab (contracts-tracker.js). Builds on the lob- styles from lobbying.css. */
+.con-awards{margin:6px 0 0;padding:0 0 0 16px;display:flex;flex-direction:column;gap:8px}
+.con-award{display:flex;flex-direction:column;gap:2px;min-width:0;overflow-wrap:anywhere}
+.con-award-n{color:var(--mint);font-variant-numeric:tabular-nums}
+.con-award-list .con-award{font-size:12px;line-height:1.5}
+#con-federal .lob-chips{margin:0 0 10px}
