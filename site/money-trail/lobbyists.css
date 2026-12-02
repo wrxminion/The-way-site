@@ -7,3 +7,8 @@
 .lobs-pick select{background:#071722;border:1px solid var(--edge);border-radius:10px;color:var(--text);padding:10px 12px;font-size:15px;max-width:100%}
 .lobs-pick select:focus{outline:none;border-color:var(--mint)}
 #lobs-find .tracker-search{max-width:520px}
+/* D306: the Money part of each card and its Money web button. */
+.lobs-money{border-top:1px solid var(--edge);padding-top:8px;display:grid;gap:6px}
+.lobs-money-h{margin:0;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mint)}
+.lobs-money .lob-list{margin:0}
+.lobs-web{justify-self:start;font-weight:600}
