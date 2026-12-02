@@ -209,6 +209,38 @@
     { const y = yoyPair(F.cpi[0].index); ix.append(el('p', 'bud-small', 'Latest month: ' + month(M.latest_month) + '. ' + (y && y.ym !== M.latest_month ? 'One-year changes compare ' + month(yearBack(y.ym)) + ' with ' + month(y.ym) + '. ' : '') + M.gap_note)); }
     area.append(ix);
 
+    // ---- D313: all-items CPI from BLS beside two economic calendars that traders watch.
+    if (F.cpi_feed && F.cpi_feed.months.length) {
+      const CF = F.cpi_feed, cs = section('All-items CPI: the official number and two market calendars', 'food-cpi-calendars');
+      cs.append(el('p', 'bud-small', 'Traders follow each CPI release on economic calendars. Here are two of them, the MQL5 economic calendar and a second calendar, beside the official BLS number. This is the price of everything people buy, not only food. The calendars can disagree with each other and with BLS, and their numbers usually show up 2 to 7 days after BLS publishes. The official number is the one from BLS.'));
+      if (CF.index_match[1]) cs.append(el('p', 'bud-small', 'Check: the MQL5 calendar’s index (not seasonally adjusted) matched the BLS index exactly in ' + n(CF.index_match[0]) + ' of ' + n(CF.index_match[1]) + ' months.'));
+      if (CF.next) {
+        const x = CF.next, f = x.mql5.mm_forecast, p = el('p', 'food-next');
+        p.append(el('b', null, 'Next release: ' + day(x.mql5.date || x.calendar2.date) + ', ' + month(x.month) + ' prices. '));
+        if (f != null) p.append(document.createTextNode('MQL5 calendar forecast: ' + signed(f) + ' from the month before (seasonally adjusted).'));
+        cs.append(p);
+      }
+      const ul = el('ul', 'food-cpi-rows');
+      const cell = (label, v, rel) => { const d = el('div', 'food-cpi-cell'); d.append(el('span', 'lob-box-label', label), el('b', 'food-cpi-n' + (v == null ? ' none' : ''), v == null ? 'not recorded' : signed(v)));
+        if (v != null && rel != null) d.append(el('small', 'lob-dim', Math.abs(v - rel) < 0.05 ? 'same as BLS' : (v > rel ? 'higher' : 'lower') + ' than BLS by ' + Math.abs(v - rel).toFixed(1) + ' points'));
+        return d; };
+      CF.months.forEach(o => {
+        const li = el('li', 'food-cpi-row');
+        li.append(el('span', 'food-cpi-month', month(o.month) + ' prices'));
+        const bl = el('div', 'food-cpi-cell bls'); bl.append(el('span', 'lob-box-label', 'BLS, official'), el('b', 'food-cpi-n', o.bls_yoy == null ? 'n/a' : signed(o.bls_yoy)));
+        if (o.bls_yoy == null) bl.append(el('small', 'lob-dim', o.bls_index != null ? 'no price from a year before to compare with' : 'not read from BLS here yet'));
+        li.append(bl, cell('MQL5 calendar', o.mql5.yoy, o.bls_yoy), cell('Second calendar', o.calendar2.yoy, o.bls_yoy));
+        const md = o.mql5.date, cd = o.calendar2.date;
+        const rel = md && cd && md !== cd ? 'Release date: MQL5 calendar ' + day(md) + ', second calendar ' + day(cd) + '.' : 'Released ' + day(md || cd) + '.';
+        const core = [o.mql5.core_yoy != null ? 'MQL5 ' + signed(o.mql5.core_yoy) : '', o.calendar2.core_yoy != null ? 'second calendar ' + signed(o.calendar2.core_yoy) : ''].filter(Boolean).join(', ');
+        li.append(el('small', 'food-cpi-note', 'Change from a year before. ' + rel + (core ? ' Without food and energy (core): ' + core + '.' : '')));
+        ul.append(li);
+      });
+      cs.append(ul);
+      cs.append(el('p', 'bud-small', 'BLS change worked out here from the BLS index for all items, U.S. city average, not seasonally adjusted, rounded to one decimal. BLS works it out from unrounded numbers, so it can differ by 0.1. The calendars are read every hour and copied here when a number changes; the page shows the newest copy.'));
+      area.append(cs);
+    }
+
     // ---- Big Mac index.
     if (F.bigmac && F.bigmac.us.length) {
       const bm = section('The Big Mac index', 'food-bigmac');
