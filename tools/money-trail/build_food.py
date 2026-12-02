@@ -9,6 +9,11 @@ Two steps:
   python3 tools/money-trail/build_food.py site
       Reads food_basket.json + food_safety.json (hand-checked) + the three files above, writes site/money-trail/food.js.
 
+D313: a second and third copy of the headline CPI, from two economic calendars (the MQL5 calendar and a second
+calendar), is read from the export folder that pull_cpi_feed.py copies:
+  python3 tools/money-trail/build_food.py import-cpi-feed EXPORT_DIR
+which checks each file against its manifest SHA-256, keeps the newest row per (date, event), and writes food_cpi_feed.json.
+
 A second copy of the CPI (CSV with columns series_id,month,value; month as YYYY-MM) can be checked against BLS with
   python3 tools/money-trail/build_food.py check-cpi FILE.csv
 which writes the result into food_basket.json ("cpi_check") so the page can say the two copies match.
@@ -211,6 +216,74 @@ def import_raw(raw, bigmac=None):
         print('Big Mac:', us[-1], len(same), 'other places')
 
 
+FEED_EVENTS = {'CPI Report': 'yoy', 'Core CPI Report': 'core_yoy',  # the second calendar
+               'CPI y/y': 'yoy', 'Core CPI y/y': 'core_yoy', 'CPI n.s.a.': 'index_nsa', 'CPI m/m': 'mm'}  # MQL5
+
+
+def import_cpi_feed(d):
+    import hashlib
+    man = json.load(open(os.path.join(d, 'manifest.json'), encoding='utf-8'))
+    best = {}
+    for f in man['files']:
+        p = os.path.join(d, *f['path'].split('/'))
+        b = open(p, 'rb').read()
+        if hashlib.sha256(b).hexdigest() != f['sha256']:
+            sys.exit('SHA-256 does not match the manifest: ' + f['path'])
+        import gzip
+        for line in gzip.decompress(b).decode('utf-8').splitlines():
+            r = json.loads(line)
+            if r.get('currency') != 'USD' or r['event_name'] not in FEED_EVENTS:
+                continue
+            k = (r['date'], r['event_name'])
+            if k not in best or r['scraped_at'] > best[k]['scraped_at']:
+                best[k] = r
+    rows = [{'date': r['date'], 'event': r['event_name'], 'source': 'mql5' if r['source'].startswith('mql5') else 'calendar2',
+             'actual': r['actual'], 'forecast': r['forecast'], 'previous': r['previous'], 'seen': r['scraped_at'][:16]}
+            for _, r in sorted(best.items())]
+    last = max((f['written_utc'] for f in man['files']), default='')
+    dump('food_cpi_feed.json', {'export_written_utc': last, 'files': len(man['files']), 'rows': rows})
+    print('CPI feed:', len(rows), 'rows from', len(man['files']), 'files, newest file', last)
+
+
+def cpi_feed(ser, today):
+    """Per month of prices: the BLS number (all items, not seasonally adjusted, 12-month change worked out from the
+    index) beside what each calendar reported for that month's release. A release in month M is about month M-1."""
+    f = load('food_cpi_feed.json')
+    if not f:
+        return None
+    bls = dict(map(tuple, ser.get('CUUR0000SA0', [])))
+    pct = lambda s: float(s.rstrip('%')) if s not in (None, '') else None
+    months = {}
+    for r in f['rows']:
+        y, m = int(r['date'][:4]), int(r['date'][5:7])
+        data = '%d-%02d' % ((y, m - 1) if m > 1 else (y - 1, 12))
+        o = months.setdefault(data, {'month': data, 'mql5': {}, 'calendar2': {}})
+        side = o[r['source']]
+        side['date'] = r['date']
+        k = FEED_EVENTS[r['event']]
+        v = r['actual'] if k == 'index_nsa' else pct(r['actual'])
+        side[k] = float(v) if k == 'index_nsa' and v else v
+        if r['forecast'] not in (None, '') and k in ('yoy', 'mm', 'core_yoy'):
+            side[k + '_forecast'] = pct(r['forecast'])
+    out, same, diff = [], 0, 0
+    for data in sorted(months, reverse=True):
+        o = months[data]
+        v, p = bls.get(data), bls.get('%d%s' % (int(data[:4]) - 1, data[4:]))
+        o['bls_index'] = v
+        o['bls_yoy'] = round((v / p - 1) * 100, 1) if v and p else None
+        i = o['mql5'].get('index_nsa')
+        if i is not None and v is not None:
+            if abs(i - v) < 0.0015:
+                same += 1
+            else:
+                diff += 1
+        out.append(o)
+    nxt = [o for o in out if not any(o[s].get('yoy') is not None or o[s].get('index_nsa') is not None for s in ('mql5', 'calendar2'))
+           and max(o[s].get('date', '') for s in ('mql5', 'calendar2')) >= today]
+    return {'months': [o for o in out if o not in nxt], 'next': nxt[-1] if nxt else None, 'pulled': f['export_written_utc'],
+            'index_match': [same, same + diff]}
+
+
 def check_cpi(fn):
     """Compare a second copy of CPI values with the BLS values. Writes a short plain sentence for the page."""
     bls = load('food_bls.json', {}).get('series', {})
@@ -284,6 +357,10 @@ def site():
                                 ['The Economist Big Mac index (CC BY 4.0)', 'https://github.com/TheEconomist/big-mac-data']]},
            'items': items, 'cpi': cpi, 'events': sorted(S['events'], key=lambda e: e['date'], reverse=True), 'pet_recent': S['pet_recent'],
            'outlook': S['outlook'], 'shrink': S['shrink'], 'limits': S['limits']}
+    import datetime
+    cf = cpi_feed(bls['series'], datetime.date.today().isoformat())
+    if cf:
+        out['cpi_feed'] = cf
     if bm:
         out['bigmac'] = {'us': bm['us'], 'countries': bm['countries'], 'cheaper': bm['cheaper'], 'source': 'https://github.com/TheEconomist/big-mac-data'}
     if rec:
@@ -336,6 +413,8 @@ if __name__ == '__main__':
     a = sys.argv[1:]
     if a[:1] == ['import'] and len(a) >= 2:
         import_raw(a[1], a[2] if len(a) > 2 else None)
+    elif a[:1] == ['import-cpi-feed'] and len(a) == 2:
+        import_cpi_feed(a[1])
     elif a[:1] == ['check-cpi'] and len(a) == 2:
         check_cpi(a[1])
     elif a[:1] == ['site']:
