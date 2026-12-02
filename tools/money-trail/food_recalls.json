@@ -1,0 +1,901 @@
+{
+ "fda_animal": {
+  "first": "2019-01-31",
+  "rows": [
+   {
+    "brand": "Tzed",
+    "company": "Dechra Veterinary Products, LLC",
+    "date": "2026-12-01",
+    "hazard": "object",
+    "kind": "drug",
+    "product": "Tiletamine and zolazepam for injection, 100mg/mL, 5 mL vials",
+    "reason": "Due to a Potential Presence of Particulate Matter"
+   },
+   {
+    "brand": "Laub’s Feeding & Cubing",
+    "company": "Laub’s Feeding & Cubing",
+    "date": "2026-11-27",
+    "hazard": "germ",
+    "kind": "livestock",
+    "product": "Grade A Mini Hay Cubes",
+    "reason": "Potential to be contaminated with Clostridium Botulinum"
+   },
+   {
+    "brand": "OC Raw",
+    "company": "OCPP, LLC",
+    "date": "2026-11-27",
+    "hazard": "germ",
+    "kind": "dog_cat",
+    "product": "Freeze Dried Chicken Hearts",
+    "reason": "Potential to be contaminated with Salmonella"
+   },
+   {
+    "brand": "Crystalyx",
+    "company": "Ridley Block Operations",
+    "date": "2026-11-20",
+    "hazard": "nutrient",
+    "kind": "livestock",
+    "product": "Crystalyx HE-20%",
+    "reason": "Levels of non-protein nitrogen (NPN) from urea that are high enough to cause adverse health effects in cattle, including death."
+   },
+   {
+    "brand": "Laub’s Feeding & Cubing",
+    "company": "Laub’s Feeding & Cubing",
+    "date": "2026-11-10",
+    "hazard": "germ",
+    "kind": "livestock",
+    "product": "Grade A Mini Hay Cubes",
+    "reason": "Potential to be contaminated with Clostridium Botulinum"
+   },
+   {
+    "brand": "No Brand Name",
+    "company": "Wedgewood Pharmacy, LLC.",
+    "date": "2026-10-21",
+    "hazard": "other",
+    "kind": "drug",
+    "product": "Compounded veterinary medications",
+    "reason": "Potential Potency Issues"
+   },
+   {
+    "brand": "FI",
+    "company": "Fi Barking Labs Corp",
+    "date": "2026-09-08",
+    "hazard": "germ",
+    "kind": "dog_cat",
+    "product": "Supplements",
+    "reason": "Potential to be contaminated with Salmonella"
+   },
+   {
+    "brand": "Northwest Naturals",
+    "company": "Northwest Naturals",
+    "date": "2026-08-28",
+    "hazard": "germ",
+    "kind": "dog_cat",
+    "product": "Chicken Recipe",
+    "reason": "Potential contamination with Salmonella and/or Listeria monocytogenes"
+   },
+   {
+    "brand": "Shelter’s Choice, Breeder’s Edge",
+    "company": "Revival Animal Health",
+    "date": "2026-08-26",
+    "hazard": "nutrient",
+    "kind": "dog_cat",
+    "product": "Feline Milk Replacers",
+    "reason": "Low levels of potassium, copper, folic acid, choline and/or pyridoxine (vitamin B6)"
+   },
+   {
+    "brand": "Fromm",
+    "company": "Fromm Family Foods LLC",
+    "date": "2026-08-21",
+    "hazard": "object",
+    "kind": "dog_cat",
+    "product": "Fromm wet canned dog food",
+    "reason": "Potential metal contamination"
+   },
+   {
+    "brand": "Oma’s Pride",
+    "company": "Miller Foods, Inc.",
+    "date": "2026-08-17",
+    "hazard": "germ",
+    "kind": "dog_cat",
+    "product": "Canine Food",
+    "reason": "Contaminated with Salmonella"
+   },
+   {
+    "brand": "Pedigree",
+    "company": "Mars Petcare US, Inc.",
+    "date": "2026-07-02",
+    "hazard": "object",
+    "kind": "dog_cat",
+    "product": "High Protein Chopped Chicken & Duck Flavor Wet Dog Food",
+    "reason": "Potential foreign plastic contamination"
+   },
+   {
+    "brand": "Breeder’s Edge, Shelter’s Choice",
+    "company": "Revival Animal Health",
+    "date": "2026-06-25",
+    "hazard": "nutrient",
+    "kind": "dog_cat",
+    "product": "Canine milk replacer",
+    "reason": "Variable levels of Vitamin D"
+   },
+   {
+    "brand": "Steve’s Real Food",
+    "company": "Go Raw, LLC.",
+    "date": "2026-06-08",
+    "hazard": "nutrient",
+    "kind": "dog_cat",
+    "product": "Freeze Dried Chicken Recipe Cat and Dog Food",
+    "reason": "May contain low levels of thiamine (Vitamin B1)"
+   },
+   {
+    "brand": "Raaw Energy",
+    "company": "Raaw Energy",
+    "date": "2026-05-22",
+    "hazard": "germ",
+    "kind": "dog_cat",
+    "product": "Dog Food",
+    "reason": "Due to possible Listeria contamination"
+   },
+   {
+    "brand": "Albright’s",
+    "company": "Albright’s Raw Pet Food",
+    "date": "2026-05-07",
+    "hazard": "germ",
+    "kind": "dog_cat",
+    "product": "Chicken Recipe for Dogs",
+    "reason": "Potential to be contaminated with Salmonella"
+   },
+   {
+    "brand": "Breeder’s Edge, Shelter’s Choice",
+    "company": "Revival Animal Health",
+    "date": "2026-04-17",
+    "hazard": "nutrient",
+    "kind": "dog_cat",
+    "product": "Canine milk replacer",
+    "reason": "Variable levels of Vitamin D"
+   },
+   {
+    "brand": "Quest",
+    "company": "Go Raw LLC.",
+    "date": "2026-02-26",
+    "hazard": "nutrient",
+    "kind": "dog_cat",
+    "product": "Cat Food Chicken Recipe Frozen",
+    "reason": "May contain low levels of thiamine (Vitamin B1)"
+   },
+   {
+    "brand": "Elite Treats",
+    "company": "Elite Treats, LLC.",
+    "date": "2026-02-24",
+    "hazard": "germ",
+    "kind": "dog_cat",
+    "product": "Chicken dog treats",
+    "reason": "May be contaminated with Salmonella"
+   },
+   {
+    "brand": "Quest",
+    "company": "Go Raw LLC",
+    "date": "2026-02-17",
+    "hazard": "nutrient",
+    "kind": "dog_cat",
+    "product": "Quest Cat Food Chicken Recipe Freeze Dried Nuggets, 10oz bag",
+    "reason": "May contain low levels of thiamine (Vitamin B1)"
+   },
+   {
+    "brand": "Neogen",
+    "company": "Neogen Corporation",
+    "date": "2026-01-29",
+    "hazard": "germ",
+    "kind": "drug",
+    "product": "Vet HYCOAT® Hyaluronate Sodium Sterile Solution",
+    "reason": "Microbial Contamination"
+   },
+   {
+    "brand": "Multiple brand names",
+    "company": "Gold Star Distribution, Inc.",
+    "date": "2025-12-26",
+    "hazard": "germ",
+    "kind": "mixed",
+    "product": "All FDA-regulated products held at facility including drugs, medical devices, cosmetics, dietary supplements, human food, and pet food",
+    "reason": "Potential Salmonella contamination, presence of rodent and avian contamination and insanitary conditions during the storage process."
+   },
+   {
+    "brand": "Country Vet, Heartland Harvest",
+    "company": "Consumers Supply Distributing, LLC",
+    "date": "2025-12-24",
+    "hazard": "germ",
+    "kind": "dog_cat",
+    "product": "Dog Biscuits",
+    "reason": "Potential to be contaminated with Salmonella"
+   },
+   {
+    "brand": "Nutrena® Country Feeds®",
+    "company": "Cargill Animal Nutrition & Health",
+    "date": "2025-12-10",
+    "hazard": "toxin",
+    "kind": "livestock",
+    "product": "Nutrena® Country Feeds® Cracked Corn for livestock, 50 lb. bag",
+    "reason": "Product may contain aflatoxin levels that exceed the Food and Drug Administration (FDA) action level for immature animals, wildlife, equines, small ruminants, and dairy animals."
+   },
+   {
+    "brand": "Bonnihill Farms",
+    "company": "Fromm Family Foods",
+    "date": "2025-12-03",
+    "hazard": "object",
+    "kind": "dog_cat",
+    "product": "BeefiBowls Beef Recipe gently cooked frozen dog food, 16 oz. chubs",
+    "reason": "Potential foreign plastic contamination"
+   },
+   {
+    "brand": "Vetoquinol",
+    "company": "Vetoquinol USA",
+    "date": "2025-12-02",
+    "hazard": "object",
+    "kind": "drug",
+    "product": "FOLLTROPIN Injectable Kits for Cattle",
+    "reason": "Presence of particulate matter"
+   },
+   {
+    "brand": "Raw Bistro",
+    "company": "Raw Bistro Pet Fare",
+    "date": "2025-10-10",
+    "hazard": "germ",
+    "kind": "dog_cat",
+    "product": "Frozen Beef Dog Food",
+    "reason": "Potential Foodborne Illness - Salmonella"
+   },
+   {
+    "brand": "Foodynamics",
+    "company": "Foodynamics",
+    "date": "2025-10-09",
+    "hazard": "germ",
+    "kind": "dog_cat",
+    "product": "Freeze Dried Pet Treats",
+    "reason": "Potential Foodborne Illness: Salmonella"
+   },
+   {
+    "brand": "Nature’s Own",
+    "company": "Best Buy Bones, Inc.",
+    "date": "2025-10-03",
+    "hazard": "germ",
+    "kind": "dog_cat",
+    "product": "Pet Chews Bully Bites Treats",
+    "reason": "Potential Foodborne illness - Salmonella"
+   },
+   {
+    "brand": "Viva",
+    "company": "Viva Raw LLC.",
+    "date": "2025-08-25",
+    "hazard": "germ",
+    "kind": "dog_cat",
+    "product": "Ground Beef for Dogs and Ground Chicken for Dogs and Cats",
+    "reason": "Salmonella and Listeria monocytogenes contamination"
+   },
+   {
+    "brand": "Payback®",
+    "company": "CHS, Inc.",
+    "date": "2025-07-09",
+    "hazard": "nutrient",
+    "kind": "livestock",
+    "product": "Champion Lamb Text B30 with Power Booster",
+    "reason": "Elevated levels of copper"
+   },
+   {
+    "brand": "Tetra",
+    "company": "Spectrum Brands Pet LLC",
+    "date": "2025-05-23",
+    "hazard": "germ",
+    "kind": "other_pet",
+    "product": "ReptoMin 3-In-1 SELECT-A-FOOD reptile food",
+    "reason": "Salmonella contamination"
+   },
+   {
+    "brand": "Dexased™ and Dexmedvet™",
+    "company": "Cronus Pharma LLC",
+    "date": "2025-04-24",
+    "hazard": "object",
+    "kind": "drug",
+    "product": "Dexmedetomidine Hydrochloride Injection 0.5 mg/mL",
+    "reason": "Presence of particulate matter"
+   },
+   {
+    "brand": "Blue Ridge Beef",
+    "company": "Blue Ridge Beef",
+    "date": "2025-04-11",
+    "hazard": "germ",
+    "kind": "dog_cat",
+    "product": "Puppy Mix and Kitten Mix",
+    "reason": "Salmonella & Listeria contamination."
+   },
+   {
+    "brand": "Supercan",
+    "company": "Supercan Bulk",
+    "date": "2025-04-02",
+    "hazard": "germ",
+    "kind": "dog_cat",
+    "product": "Pig ear slivers",
+    "reason": "Potential Foodborne Illness - Salmonella"
+   },
+   {
+    "brand": "Savage Pet",
+    "company": "Savage Pet",
+    "date": "2025-03-15",
+    "hazard": "virus",
+    "kind": "dog_cat",
+    "product": "Cat Food Chicken",
+    "reason": "Possible Bird Flu Health Risk"
+   },
+   {
+    "brand": "Blue Ridge Beef",
+    "company": "Blue Ridge Beef",
+    "date": "2025-01-31",
+    "hazard": "germ",
+    "kind": "dog_cat",
+    "product": "Natural Mix",
+    "reason": "Salmonella contamination"
+   },
+   {
+    "brand": "Blue Ridge Beef",
+    "company": "Blue Ridge Beef",
+    "date": "2025-01-03",
+    "hazard": "germ",
+    "kind": "dog_cat",
+    "product": "Kitten mix pet food",
+    "reason": "Potential to be contaminated with Salmonella"
+   },
+   {
+    "brand": "Blue Ridge Beef",
+    "company": "Blue Ridge Beef",
+    "date": "2024-12-04",
+    "hazard": "germ",
+    "kind": "dog_cat",
+    "product": "Puppy Mix",
+    "reason": "Potential Foodborne Illness - Salmonella"
+   },
+   {
+    "brand": "Hollywood Feed",
+    "company": "Carolina Prime Pet",
+    "date": "2024-11-23",
+    "hazard": "germ",
+    "kind": "dog_cat",
+    "product": "Carolina Made Chicken Chips Dog Treats",
+    "reason": "Potentially contaminated with Salmonella"
+   },
+   {
+    "brand": "Gaines Family Farmstead",
+    "company": "Gaines Pet Treats LLC",
+    "date": "2024-11-22",
+    "hazard": "germ",
+    "kind": "dog_cat",
+    "product": "Chicken Chips Dog Treats",
+    "reason": "Potential Salmonella Contamination"
+   },
+   {
+    "brand": "ANSWERS",
+    "company": "Lystn, LLC. d.b.a. ANSWERS",
+    "date": "2024-09-23",
+    "hazard": "germ",
+    "kind": "dog_cat",
+    "product": "Beef and Chicken Dog Foods",
+    "reason": "Due to Potential Salmonella and Listeria"
+   },
+   {
+    "brand": "Sunseed Vita Prima",
+    "company": "Vitakraft Sun Seed Inc.",
+    "date": "2024-07-01",
+    "hazard": "germ",
+    "kind": "other_pet",
+    "product": "Hedgehog Food",
+    "reason": "Due to potential Salmonella contamination"
+   },
+   {
+    "brand": "Viva",
+    "company": "Viva Raw, LLC",
+    "date": "2024-07-01",
+    "hazard": "germ",
+    "kind": "dog_cat",
+    "product": "Raw dog and cat food",
+    "reason": "Listeria monocytogenes"
+   },
+   {
+    "brand": "Sunseed Vita Prima",
+    "company": "Vitakraft Sun Seed Inc.",
+    "date": "2024-06-22",
+    "hazard": "germ",
+    "kind": "other_pet",
+    "product": "Hedgehog Food",
+    "reason": "Due to potential Salmonella contamination"
+   },
+   {
+    "brand": "BARKWORTHIES and BEST BULLY STICKS",
+    "company": "TDBBS LLC",
+    "date": "2024-06-21",
+    "hazard": "object",
+    "kind": "dog_cat",
+    "product": "Green Tripe Dog Treats",
+    "reason": "May Contain Metal Objects"
+   },
+   {
+    "brand": "Grostrong, MoorMan's, MaxLean, Roughage Buster, Pen Pals, Patriot, Goat Power, Juniorglo, Rack Plus, Seniorglo",
+    "company": "ADM Animal Nutrition",
+    "date": "2024-06-11",
+    "hazard": "nutrient",
+    "kind": "livestock",
+    "product": "Animal Feed Products",
+    "reason": "Specific lots may contain elevated levels of magnesium, sodium, calcium and/or phosphorus"
+   },
+   {
+    "brand": "Sagent",
+    "company": "Sagent Pharmaceuticals",
+    "date": "2024-05-29",
+    "hazard": "object",
+    "kind": "drug",
+    "product": "Docetaxel Injection, USP",
+    "reason": "Potential presence of particulate matter"
+   },
+   {
+    "brand": "Hospira",
+    "company": "Hospira Inc.",
+    "date": "2024-05-22",
+    "hazard": "other",
+    "kind": "drug",
+    "product": "Buprenorphine Hydrochloride Injection Carpuject Units and Labetalol Hydrochloride Injection, USP Carpuject Units",
+    "reason": "Device & Drug Safety: Potential Packaging Defect"
+   },
+   {
+    "brand": "Pedigree",
+    "company": "Mars Petcare US, Inc.",
+    "date": "2024-05-18",
+    "hazard": "object",
+    "kind": "dog_cat",
+    "product": "Adult Complete Nutrition Grilled Steak & Vegetable Flavor Dry Dog Food",
+    "reason": "Potential Presence of Loose Metal Pieces"
+   },
+   {
+    "brand": "Nutrena Country Feeds",
+    "company": "Cargill",
+    "date": "2024-04-13",
+    "hazard": "nutrient",
+    "kind": "livestock",
+    "product": "Meat bird 22% Crumble (RV)",
+    "reason": "Non-inclusion of Vitamin D"
+   },
+   {
+    "brand": "Pen Pals, MaxLean, ShowTec,  MoorMan's",
+    "company": "ADM Animal Nutrition",
+    "date": "2024-04-11",
+    "hazard": "nutrient",
+    "kind": "livestock",
+    "product": "Chicken, Swine and Rabbit Feed Products",
+    "reason": "Specific lots may contain elevated levels of magnesium, sodium, calcium and/or phosphorus"
+   },
+   {
+    "brand": "Multiple Brand Names",
+    "company": "ADM Animal Nutrition",
+    "date": "2024-04-01",
+    "hazard": "nutrient",
+    "kind": "livestock",
+    "product": "Chicken Feed, Swine Feed, Cattle Feed, Horse Feed",
+    "reason": "Specific lots may contain elevated levels of calcium, phosphorus, magnesium, sodium and/or chloride and may harm chickens, swine, beef cattle and equine."
+   },
+   {
+    "brand": "3-D Pet Products",
+    "company": "D&D Commodities, Ltd.",
+    "date": "2024-01-05",
+    "hazard": "germ",
+    "kind": "other_pet",
+    "product": "Parrot Food",
+    "reason": "Due to potential Salmonella contamination"
+   },
+   {
+    "brand": "Blue Ridge Beef",
+    "company": "Blue Ridge Beef",
+    "date": "2024-01-03",
+    "hazard": "germ",
+    "kind": "dog_cat",
+    "product": "Kitten Grind, Kitten Mix, and Puppy Mix",
+    "reason": "Potential contamination of Salmonella and Listeria monocytogenes"
+   },
+   {
+    "brand": "Merck Animal Health",
+    "company": "Merck Animal Health",
+    "date": "2023-09-01",
+    "hazard": "object",
+    "kind": "drug",
+    "product": "Banamine; Banamine-S",
+    "reason": "Potential presence of particulate matter"
+   },
+   {
+    "brand": "Ozona, Go Healthy",
+    "company": "Ozona Organics, LLC",
+    "date": "2023-08-01",
+    "hazard": "germ",
+    "kind": "mixed",
+    "product": "Liquid Probiotics for adults and toddlers; Probiotics for cats, dogs, swine, and equine",
+    "reason": "Potential Foodborne Illness"
+   },
+   {
+    "brand": "Kaytee",
+    "company": "Kaytee Products Inc.",
+    "date": "2023-03-20",
+    "hazard": "toxin",
+    "kind": "other_pet",
+    "product": "Wild Bird Food Birders’ Blend",
+    "reason": "Potential Elevated Levels of Aflatoxin"
+   },
+   {
+    "brand": "Bindle Bottle LLC",
+    "company": "Bindle Bottle LLC",
+    "date": "2023-02-23",
+    "hazard": "toxin",
+    "kind": "mixed",
+    "product": "Bottles",
+    "reason": "Adulterated by lead"
+   },
+   {
+    "brand": "Numerous brand names",
+    "company": "Family Dollar, Inc.",
+    "date": "2022-02-18",
+    "hazard": "germ",
+    "kind": "mixed",
+    "product": "Numerous human food, animal (pet) food, medical devices, and drug products",
+    "reason": "Potential Salmonella contamination and presence of rodent activity at the distribution center"
+   },
+   {
+    "brand": "Chef Toby",
+    "company": "Dog Goods USA LLC",
+    "date": "2019-08-16",
+    "hazard": "germ",
+    "kind": "dog_cat",
+    "product": "Pig ears",
+    "reason": "Potential to be contaminated with Salmonella"
+   },
+   {
+    "brand": "Texas Tripe",
+    "company": "Texas Tripe Inc.",
+    "date": "2019-08-15",
+    "hazard": "germ",
+    "kind": "dog_cat",
+    "product": "Raw frozen pet food",
+    "reason": "Potential to be contaminated with Salmonella and Listeria monocytogenes"
+   },
+   {
+    "brand": "PSP",
+    "company": "Pet Supplies Plus",
+    "date": "2019-07-03",
+    "hazard": "germ",
+    "kind": "dog_cat",
+    "product": "Pig ears",
+    "reason": "Potential Salmonella contamination"
+   },
+   {
+    "brand": "Hill’s",
+    "company": "Hill’s Pet Nutrition",
+    "date": "2019-05-21",
+    "hazard": "nutrient",
+    "kind": "dog_cat",
+    "product": "Canned Dog Food",
+    "reason": "Potentially Elevated Levels of Vitamin D"
+   },
+   {
+    "brand": "Hill's Science Diet",
+    "company": "Hill's Pet Nutrition",
+    "date": "2019-01-31",
+    "hazard": "nutrient",
+    "kind": "dog_cat",
+    "product": "Canned Dog Food",
+    "reason": "Potentially Elevated Levels of Vitamin D"
+   }
+  ],
+  "table_first": "2017-10-19"
+ },
+ "fda_by_year": [
+  [
+   2017,
+   3203,
+   1151
+  ],
+  [
+   2018,
+   1958,
+   618
+  ],
+  [
+   2019,
+   1863,
+   646
+  ],
+  [
+   2020,
+   1286,
+   534
+  ],
+  [
+   2021,
+   1181,
+   408
+  ],
+  [
+   2022,
+   1652,
+   917
+  ],
+  [
+   2023,
+   2155,
+   1224
+  ],
+  [
+   2024,
+   1409,
+   496
+  ],
+  [
+   2025,
+   1617,
+   773
+  ],
+  [
+   2026,
+   1196,
+   437
+  ]
+ ],
+ "fda_through": "2026-11-25",
+ "fsis_by_year": [
+  [
+   2017,
+   135,
+   104
+  ],
+  [
+   2018,
+   128,
+   100
+  ],
+  [
+   2019,
+   126,
+   100
+  ],
+  [
+   2020,
+   32,
+   28
+  ],
+  [
+   2021,
+   47,
+   38
+  ],
+  [
+   2022,
+   46,
+   41
+  ],
+  [
+   2023,
+   65,
+   58
+  ],
+  [
+   2024,
+   36,
+   34
+  ],
+  [
+   2025,
+   43,
+   39
+  ],
+  [
+   2026,
+   28,
+   27
+  ]
+ ],
+ "fsis_hazards": [
+  [
+   "Undeclared allergens",
+   188
+  ],
+  [
+   "Foreign matter (metal, plastic, bone, rubber)",
+   137
+  ],
+  [
+   "Made without USDA inspection",
+   91
+  ],
+  [
+   "Listeria",
+   73
+  ],
+  [
+   "E. coli",
+   38
+  ],
+  [
+   "Salmonella",
+   28
+  ]
+ ],
+ "fsis_kinds": {
+  "Active Recall": 9,
+  "Closed Recall": 1065,
+  "Public Health Alert": 172
+ },
+ "fsis_reasons": [
+  [
+   "Product Contamination",
+   278
+  ],
+  [
+   "Misbranding",
+   193
+  ],
+  [
+   "Unreported Allergens",
+   174
+  ],
+  [
+   "Produced Without Benefit of Inspection",
+   106
+  ],
+  [
+   "Import Violation",
+   54
+  ],
+  [
+   "Processing Defect",
+   21
+  ],
+  [
+   "Mislabeling",
+   15
+  ],
+  [
+   "Unfit for Human Consumption",
+   10
+  ],
+  [
+   "Insanitary Conditions",
+   1
+  ]
+ ],
+ "hazards_by_year": {
+  "aflatoxin": {
+   "2017": 1,
+   "2018": 1,
+   "2020": 1,
+   "2021": 1,
+   "2023": 4,
+   "2026": 1
+  },
+  "allergen": {
+   "2017": 1173,
+   "2018": 289,
+   "2019": 225,
+   "2020": 250,
+   "2021": 272,
+   "2022": 434,
+   "2023": 504,
+   "2024": 322,
+   "2025": 365,
+   "2026": 383
+  },
+  "arsenic": {
+   "2017": 12,
+   "2018": 1,
+   "2019": 3,
+   "2021": 4,
+   "2024": 3,
+   "2025": 2
+  },
+  "botulism": {
+   "2017": 18,
+   "2018": 10,
+   "2019": 12,
+   "2021": 2,
+   "2022": 99,
+   "2024": 6,
+   "2025": 27,
+   "2026": 50
+  },
+  "cadmium": {
+   "2021": 1,
+   "2024": 1,
+   "2025": 2
+  },
+  "ecoli": {
+   "2017": 77,
+   "2018": 2,
+   "2019": 60,
+   "2020": 10,
+   "2021": 2,
+   "2022": 3,
+   "2023": 13,
+   "2024": 25,
+   "2025": 15,
+   "2026": 36
+  },
+  "foreign": {
+   "2017": 112,
+   "2018": 131,
+   "2019": 224,
+   "2020": 115,
+   "2021": 240,
+   "2022": 126,
+   "2023": 150,
+   "2024": 121,
+   "2025": 165,
+   "2026": 115
+  },
+  "lead": {
+   "2017": 26,
+   "2018": 16,
+   "2019": 11,
+   "2020": 2,
+   "2021": 15,
+   "2022": 29,
+   "2023": 9,
+   "2024": 22,
+   "2025": 31,
+   "2026": 31
+  },
+  "listeria": {
+   "2017": 660,
+   "2018": 455,
+   "2019": 371,
+   "2020": 203,
+   "2021": 246,
+   "2022": 313,
+   "2023": 644,
+   "2024": 372,
+   "2025": 373,
+   "2026": 74
+  },
+  "mercury": {
+   "2017": 10
+  },
+  "mold": {
+   "2017": 5,
+   "2018": 12,
+   "2019": 15,
+   "2020": 17,
+   "2021": 7,
+   "2022": 6,
+   "2023": 14,
+   "2024": 13,
+   "2025": 2,
+   "2026": 3
+  },
+  "pfas": {
+   "2017": 60,
+   "2022": 2
+  },
+  "salmonella": {
+   "2017": 359,
+   "2018": 377,
+   "2019": 153,
+   "2020": 263,
+   "2021": 150,
+   "2022": 271,
+   "2023": 357,
+   "2024": 194,
+   "2025": 307,
+   "2026": 194
+  },
+  "vitamin_d": {
+   "2017": 1,
+   "2018": 1,
+   "2019": 1,
+   "2020": 1,
+   "2021": 1,
+   "2022": 1,
+   "2024": 2,
+   "2026": 2
+  }
+ }
+}
