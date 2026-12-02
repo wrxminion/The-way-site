@@ -88,6 +88,10 @@ def committees(cpath, mpath):
     return out, member, byname
 
 
+# Senate roll call names with no senator in senators.js (reported at the end, never fatal).
+UNMATCHED = set()
+
+
 def parse_votes(path, chamber, senate_ids):
     lines = [l for l in path.read_text(encoding='utf-8').split('\n') if l and not l.startswith('#')]
     roster = {}
@@ -133,7 +137,10 @@ def parse_votes(path, chamber, senate_ids):
                 continue
             bid = who if chamber == 'house' else senate_ids.get(who)
             if not bid:
-                raise SystemExit('No senator matches %s in senators.js' % who)
+                # A senator who has left (Armstrong-OK after Hern took the seat on Nov 30, 2026), or one sworn in
+                # after senators.js was last built. Only current senators get a cast, so skip and say so.
+                UNMATCHED.add(who)
+                continue
             cast[bid] = c
         v = {'id': vid, 'ch': chamber, 'n': int(n), 'date': d.strftime('%Y-%m-%d'),
              'q': q, 'res': res, 'title': title.strip(), 'doc': doc.strip(), 'bill': bill_key(doc) if not doc.startswith('PN') else '',
@@ -231,6 +238,16 @@ def main(cpath, mpath):
     sv = parse_votes(HERE / 'recent_votes/senate-119-2.txt', 'senate', senate_ids)
     horder = [m['id'] for m in reps]
     sorder = [s['id'] for s in sens]
+    # A member who moved chambers (Hern, House to Senate on Nov 30, 2026) can still have the old chamber's committees in
+    # the congress-legislators file for a while. Show only committees of the chamber they sit in now.
+    sids = set(sorder)
+    for b in list(member):
+        ch = 'senate' if b in sids else 'house'
+        keep = [x for x in member[b] if comm.get(x if isinstance(x, str) else x[0], {}).get('ch') == ch]
+        if keep:
+            member[b] = keep
+        else:
+            del member[b]
     pack_casts(hv, horder)
     pack_casts(sv, sorder)
     U = json.loads((ROOT / 'tools/get-involved/upcoming.json').read_text(encoding='utf-8'))
@@ -267,6 +284,10 @@ def main(cpath, mpath):
     }
     body = json.dumps(data, ensure_ascii=False, separators=(',', ':'))
     OUT.write_text('/* Built by tools/contact-senator/build_fit.py. Do not edit by hand. */\nwindow.CS_FIT=' + body + ';\n', encoding='utf-8')
+    # Printed before the 'wrote' line, which fit_auto.py keeps as the last line in its log.
+    if UNMATCHED:
+        print('note: no senator in senators.js for %s (former senators are expected; for a new senator, rebuild senators.js '
+              'with build_senators.py)' % ', '.join(sorted(UNMATCHED)))
     print('wrote %s: %d committees, %d members with committees, %d House votes, %d Senate votes, %d upcoming items, %d KB'
           % (OUT.relative_to(ROOT), len(comm), len(member), len(hv), len(sv), len(up), len(body) // 1024))
 
