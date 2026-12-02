@@ -63,7 +63,7 @@ VOTES = [
 # The senate.gov file for roll call 128 gives first_name Lindsey for Graham (SC); from roll call 203 on it is Darline.
 FORMER = {('Graham', 'SC'): 'Lindsey Graham'}
 # Party of the former senators on these roll calls, as the senate.gov files list them.
-FORMER_PARTY = {('Graham', 'SC'): 'R', ('Rubio', 'FL'): 'R', ('Mullin', 'OK'): 'R'}
+FORMER_PARTY = {('Graham', 'SC'): 'R', ('Rubio', 'FL'): 'R', ('Mullin', 'OK'): 'R', ('Armstrong', 'OK'): 'R'}
 GROUPS = (('dem', 'Democratic caucus'), ('rep', 'Republicans'))
 SHORT_CAST = {'Yea': 'YES', 'Nay': 'NO', 'Not Voting': 'DID NOT VOTE', 'Present': 'PRESENT'}
 CAST = {'Yea': 'Yes', 'Nay': 'No', 'Not Voting': 'Did not vote', 'Present': 'Present'}
