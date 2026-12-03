@@ -1,0 +1,693 @@
+{
+  "checked": "2026-12-02",
+  "title": "Trump Family Money Tracker",
+  "lead": "Money and gifts that went to President Trump, his family, their businesses or his projects, and the government decisions that later touched the people who gave them. Each entry lists what was given, what the government did, the dates, and what each side says.",
+  "rule": "Same rules for every President and every family. Every entry has at least one primary record (a government document, court filing or company letter) and at least two news reports, each named and linked. Every dollar figure names who gives it. The page shows dates side by side; it does not say that one thing caused another. Where an official or company says there is no link, that is shown in the entry.",
+  "word": "Why this page says \"money and decisions\" and not a stronger word: words like bribery and corruption are legal findings. No court or ethics office has made such a finding in these entries. Where a member of Congress or an outside group uses those words, the page quotes them by name.",
+  "kinds": {
+    "ballroom": "Gift to the White House ballroom",
+    "business": "Money into a family business",
+    "crypto": "Crypto bought from a family business",
+    "gift": "Gift from a foreign government",
+    "settlement": "Settlement paid to Trump",
+    "library": "Gift to the presidential library"
+  },
+  "ballroom": {
+    "text": "The ballroom is paid for by private gifts through the Trust for the National Mall, a 501(c)(3) nonprofit. In October 2025 the White House released a list of 37 donors without amounts. A fuller donor spreadsheet obtained by The Washington Post, published in October 2026, lists 67 gifts of $10,000 or more through the end of September, totaling $333 million, with about $77 million from donors kept anonymous.",
+    "who": "White House donor list (as reported by Fortune); Washington Post spreadsheet (as reported by The Next Web)",
+    "url": "https://fortune.com/2025/10/26/37-white-house-ballroom-donors-funding-300-million-build-tech-ceos-trump/",
+    "url2": "https://thenextweb.com/news/nvidia-apple-25m-trump-ballroom-donors",
+    "says": {
+      "who": "White House (Press Secretary Karoline Leavitt, October 2025)",
+      "text": "\"The same critics who are wrongly claiming there are conflicts of interests, would complain if taxpayers were footing the bill.\"",
+      "url": "https://www.cbsnews.com/news/trump-ballroom-donors-white-house-stand-to-gain"
+    }
+  },
+  "entries": [
+    {
+      "slug": "nvidia",
+      "kind": "ballroom",
+      "title": "Nvidia: a ballroom gift and chip sales to China",
+      "giver": "Nvidia (CEO Jensen Huang)",
+      "web_name": "NVIDIA CORPORATION (TRUMP FAMILY MONEY TRACKER)",
+      "to": "ballroom",
+      "summary": "Nvidia gave $25 million toward the White House ballroom. In December 2025 the President allowed Nvidia to sell its H200 AI chips to China, with 25 percent of those sales going to the U.S. government. On December 1, 2026, Huang told House investigators the White House had asked Nvidia for the gift, according to Democratic members who were in the room.",
+      "money": [
+        {
+          "label": "Gift to the White House ballroom, through the Trust for the National Mall",
+          "amount": 25000000,
+          "asof": "2025-10",
+          "who": "Washington Post fundraising documents, as reported by IBTimes and The Next Web. Nvidia's own letter of December 16, 2025 confirms a gift to the Trust but gives no amount.",
+          "url": "https://www.ibtimes.co.uk/trump-nvidia-huang-reinstatement-congressional-scrutiny-1834540",
+          "url2": "https://thenextweb.com/news/nvidia-apple-25m-trump-ballroom-donors"
+        },
+        {
+          "label": "Gift to the 2025 inaugural fund",
+          "amount": 1000000,
+          "asof": "2025-01",
+          "who": "IBTimes, citing a letter from Sen. Ron Wyden and Rep. Richard Neal. Not yet checked against the inaugural committee's FEC report.",
+          "url": "https://www.ibtimes.co.uk/democrats-investigate-nvidia-china-chip-approval-trump-donations-1832039",
+          "to": "inaugural"
+        }
+      ],
+      "cuts": [
+        {
+          "label": "H20 chips to China",
+          "pct": 15,
+          "text": "Share of Nvidia's H20 sales to China paid to the U.S. government, agreed in August 2025. The President said he first asked for 20 percent.",
+          "url": "https://pbs.org/newshour/politics/under-new-unusual-agreement-u-s-will-get-a-15-cut-of-nvidia-and-amd-chip-sales-to-china"
+        },
+        {
+          "label": "H200 chips to China",
+          "pct": 25,
+          "text": "Share of H200 sales to China going to the U.S. government, announced December 8, 2025. Rep. Gregory Meeks says Huang testified the President first pressed for 50 percent.",
+          "url": "https://www.theregister.com/2025/12/09/trump_gpu_export_ban_reversal",
+          "url2": "https://newrepublic.com/post/218508/nvidia-ceo-jensen-huang-ballroom-donation-timing-trump"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025-08-11",
+          "kind": "decision",
+          "text": "Nvidia and AMD agree to pay the U.S. government 15 percent of their revenue from H20 and MI308 chip sales to China, as part of getting export licenses.",
+          "url": "https://pbs.org/newshour/politics/under-new-unusual-agreement-u-s-will-get-a-15-cut-of-nvidia-and-amd-chip-sales-to-china"
+        },
+        {
+          "date": "2025-10-25",
+          "kind": "money",
+          "text": "CBS News reports Nvidia among the ballroom donors, citing sources, and that Nvidia representatives were invited to the President's thank-you dinner for donors. The amount was not public then.",
+          "url": "https://www.cbsnews.com/news/trump-ballroom-donors-white-house-stand-to-gain"
+        },
+        {
+          "date": "2025-12-08",
+          "kind": "decision",
+          "text": "The President writes on Truth Social that Nvidia may sell H200 chips to approved customers in China and that 25 percent will be paid to the United States. Newer Blackwell and Rubin chips are not included.",
+          "url": "https://www.theregister.com/2025/12/09/trump_gpu_export_ban_reversal",
+          "url2": "https://www.axios.com/2025/12/09/trump-nvidia-ai-h200-china"
+        },
+        {
+          "date": "2025-12-09",
+          "kind": "said",
+          "text": "Rep. Gregory Meeks, top Democrat on the House Foreign Affairs Committee, criticizes the decision in a committee statement.",
+          "url": "https://democrats-foreignaffairs.house.gov/2025/12/meeks-criticizes-trump-s-decision-to-allow-sale-of-advanced-ai-chips-to-china",
+          "primary": true
+        },
+        {
+          "date": "2025-12-16",
+          "kind": "said",
+          "text": "Nvidia answers Sen. Elizabeth Warren and Rep. Dave Min in writing: its gift to the Trust for the National Mall was \"a purely charitable contribution to a nonpartisan U.S. trust.\" The letter gives no amount and does not mention chip licenses.",
+          "url": "https://www.warren.senate.gov/imo/media/doc/Nvidia%20Response%20to%20Senator%20Warren%20and%20Representative%20Min%20on%20Ballroom%20Donations.pdf",
+          "primary": true
+        },
+        {
+          "date": "2026-01-14",
+          "kind": "decision",
+          "text": "The President signs a Section 232 proclamation putting a 25 percent tariff on certain advanced chips, naming the Nvidia H200 as an example. IBTimes reports this tariff is how the 25 percent on China-bound H200 chips is collected.",
+          "url": "https://www.whitehouse.gov/fact-sheets/2026/01/fact-sheet-president-donald-j-trump-takes-action-on-certain-advanced-computing-chips-to-protect-americas-economic-and-national-security/",
+          "url2": "https://www.ibtimes.co.uk/democrats-investigate-nvidia-china-chip-approval-trump-donations-1832039",
+          "primary": true
+        },
+        {
+          "date": "2026-11-23",
+          "kind": "decision",
+          "text": "Nvidia's board reinstates Huang as CEO, 11 days after he resigned. The Washington Post reported that the President and Vice President JD Vance worked for his return; Nvidia confirmed input from senior U.S. officials without naming them.",
+          "url": "https://www.ibtimes.co.uk/trump-nvidia-huang-reinstatement-congressional-scrutiny-1834540",
+          "url2": "https://www.rawstory.com/donald-trump-nvidia-2678501679/"
+        },
+        {
+          "date": "2026-12-01",
+          "kind": "said",
+          "text": "Huang answers about 11 hours of closed-door questions from two House committees. Rep. Meeks says Huang described the $25 million gift as solicited by the White House, months before the H200 approval, and said the President first pressed for 50 percent of H200 sales. Rep. Ro Khanna says Huang told them Vice President Vance called him and offered to tell Nvidia's board to reinstate him. These are members' accounts of a closed session; no transcript is public.",
+          "url": "https://newrepublic.com/post/218508/nvidia-ceo-jensen-huang-ballroom-donation-timing-trump",
+          "url2": "https://www.aljazeera.com/news/2026/12/2/nvidias-huang-denies-sharing-secrets-key-takeaways-from-congress-hearing"
+        },
+        {
+          "date": "2026-12-02",
+          "kind": "said",
+          "text": "The New Republic reports Rep. Khanna's account of the Vance call. Neither Vance nor Nvidia is quoted in response.",
+          "url": "https://newrepublic.com/post/218513/nvidia-ceo-jensen-huang-jd-vance",
+          "url2": "https://www.ibtimes.co.uk/trump-nvidia-huang-reinstatement-congressional-scrutiny-1834540"
+        }
+      ],
+      "sides": [
+        {
+          "who": "Nvidia",
+          "text": "Its ballroom gift was \"a purely charitable contribution to a nonpartisan U.S. trust\" and \"voluntary\" (letter to Congress, December 16, 2025). Earlier, on the China revenue share: \"We follow rules the U.S. government sets for our participation in worldwide markets.\"",
+          "url": "https://www.warren.senate.gov/imo/media/doc/Nvidia%20Response%20to%20Senator%20Warren%20and%20Representative%20Min%20on%20Ballroom%20Donations.pdf",
+          "url2": "https://pbs.org/newshour/politics/under-new-unusual-agreement-u-s-will-get-a-15-cut-of-nvidia-and-amd-chip-sales-to-china"
+        },
+        {
+          "who": "The President and the White House",
+          "text": "The President said Huang's opening statement to Congress \"sounded to me to be a very truthful statement.\" On the board's decision, White House communications director Steven Cheung said: \"President Trump was totally involved and this is a great decision by the NVIDIA board.\"",
+          "url": "https://www.aljazeera.com/news/2026/12/2/nvidias-huang-denies-sharing-secrets-key-takeaways-from-congress-hearing",
+          "url2": "https://www.rawstory.com/donald-trump-nvidia-2678501679/"
+        },
+        {
+          "who": "Democrats in Congress",
+          "text": "Rep. Meeks (December 2025): \"under this administration, our national security is for sale.\" Rep. Khanna asked whether Vance was \"doing Donald Trump's dirty work.\"",
+          "url": "https://democrats-foreignaffairs.house.gov/2025/12/meeks-criticizes-trump-s-decision-to-allow-sale-of-advanced-ai-chips-to-china",
+          "url2": "https://newrepublic.com/post/218513/nvidia-ceo-jensen-huang-jd-vance"
+        },
+        {
+          "who": "Republicans in Congress",
+          "text": "China committee chair Rep. John Moolenaar, after the December 1 session: \"His national security credibility has taken a serious hit.\" Foreign Affairs chair Rep. Brian Mast accused Huang of \"wilful blindness\" about chips reaching China.",
+          "url": "https://www.aljazeera.com/news/2026/12/2/nvidias-huang-denies-sharing-secrets-key-takeaways-from-congress-hearing"
+        }
+      ],
+      "open": "The date the gift was given and who at the White House asked for it are not public. No transcript of the December 1 session is public. The $1 million inaugural gift has not been checked against the FEC filing yet.",
+      "status": "House Foreign Affairs and the House China committee are investigating. Commerce Secretary Howard Lutnick is due before Senate Banking on December 10, 2026."
+    },
+    {
+      "slug": "uae-world-liberty",
+      "kind": "business",
+      "title": "UAE royal's firm buys 49% of the family crypto company",
+      "giver": "Aryam Investment 1, backed by UAE national security adviser Sheikh Tahnoon bin Zayed Al Nahyan",
+      "web_name": "ARYAM INVESTMENT 1 (SHEIKH TAHNOON, UAE) (TRUMP FAMILY MONEY TRACKER)",
+      "to": "wlf",
+      "summary": "Four days before the 2025 inauguration, an Abu Dhabi firm backed by Sheikh Tahnoon agreed to pay $500 million for 49 percent of World Liberty Financial, the Trump family's crypto company. The deal was not public until The Wall Street Journal reported it in February 2026. In 2025 the administration approved AI chip exports to the UAE, including to G42, a company Tahnoon chairs whose executives also helped manage the buyer.",
+      "money": [
+        {
+          "label": "Price for 49 percent of World Liberty Financial, half paid up front",
+          "amount": 500000000,
+          "asof": "2025-01",
+          "who": "The Wall Street Journal, as reported by The Block and Fortune. World Liberty confirmed to Fortune that the deal happened.",
+          "url": "https://www.theblock.co/news/deals/2026-02-01-uae-sheikh-secretly-acquired-49-of-trumps-world-liberty-financial-days-before-inauguration-wsj-387931",
+          "url2": "https://fortune.com/2026/02/02/world-liberty-financial-spy-sheikh-500-million-trump-family-conflicts-of-interest/"
+        },
+        {
+          "label": "Part that went to Trump family companies",
+          "amount": 187000000,
+          "asof": "2025-01",
+          "who": "The Wall Street Journal, from the ownership at the time, as reported by The Block and ABC News",
+          "url": "https://www.theblock.co/news/deals/2026-02-01-uae-sheikh-secretly-acquired-49-of-trumps-world-liberty-financial-days-before-inauguration-wsj-387931",
+          "url2": "https://www.goodmorningamerica.com/news/story/white-house-faces-questions-uae-royals-investment-trump-129774262",
+          "web": false
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025-01-16",
+          "kind": "money",
+          "text": "Deal signed four days before the inauguration, with Eric Trump signing for World Liberty, according to The Block's account of the Journal report.",
+          "url": "https://www.theblock.co/news/deals/2026-02-01-uae-sheikh-secretly-acquired-49-of-trumps-world-liberty-financial-days-before-inauguration-wsj-387931",
+          "url2": "https://fortune.com/2026/02/02/world-liberty-financial-spy-sheikh-500-million-trump-family-conflicts-of-interest/"
+        },
+        {
+          "date": "2025-05",
+          "kind": "decision",
+          "text": "The U.S. and UAE sign an AI agreement; a preliminary deal would let the UAE import up to 500,000 of Nvidia's most advanced chips a year.",
+          "url": "https://www.thenationalnews.com/future/technology/2025/10/09/us-approves-first-nvidia-chips-to-uae-to-deepen-ai-partnership",
+          "url2": "https://www.theblock.co/news/deals/2026-02-01-uae-sheikh-secretly-acquired-49-of-trumps-world-liberty-financial-days-before-inauguration-wsj-387931"
+        },
+        {
+          "date": "2025-10-09",
+          "kind": "decision",
+          "text": "Commerce issues the first export licenses for Nvidia chips to the UAE under the agreement. The first batch does not include G42.",
+          "url": "https://www.thenationalnews.com/future/technology/2025/10/09/us-approves-first-nvidia-chips-to-uae-to-deepen-ai-partnership"
+        },
+        {
+          "date": "2025-11",
+          "kind": "decision",
+          "text": "Commerce authorizes G42 (UAE) and Humain (Saudi Arabia) to buy the equivalent of up to 35,000 Nvidia Blackwell GB300 chips each, with security conditions. The Commerce statement is undated; The Block dates it November 2025.",
+          "url": "https://www.commerce.gov/node/7216",
+          "url2": "https://www.theblock.co/news/deals/2026-02-01-uae-sheikh-secretly-acquired-49-of-trumps-world-liberty-financial-days-before-inauguration-wsj-387931",
+          "primary": true
+        },
+        {
+          "date": "2026-02-01",
+          "kind": "said",
+          "text": "The Wall Street Journal reports the stake. The White House and World Liberty deny any link to chip decisions.",
+          "url": "https://www.theblock.co/news/deals/2026-02-01-uae-sheikh-secretly-acquired-49-of-trumps-world-liberty-financial-days-before-inauguration-wsj-387931",
+          "url2": "https://www.goodmorningamerica.com/news/story/white-house-faces-questions-uae-royals-investment-trump-129774262"
+        }
+      ],
+      "sides": [
+        {
+          "who": "World Liberty Financial",
+          "text": "\"Any claim that this deal had anything to do with the administration's actions on chips is 100% false.\" Spokesperson David Wachsman told ABC News that \"neither President Trump nor Steve Witkoff had any involvement whatsoever in this transaction.\"",
+          "url": "https://fortune.com/2026/02/02/world-liberty-financial-spy-sheikh-500-million-trump-family-conflicts-of-interest/",
+          "url2": "https://www.goodmorningamerica.com/news/story/white-house-faces-questions-uae-royals-investment-trump-129774262"
+        },
+        {
+          "who": "The White House",
+          "text": "Spokeswoman Anna Kelly: \"President Trump's assets are in a trust managed by his children. There are no conflicts of interest.\" White House counsel David Warrington said the President \"has no involvement in business deals that would implicate his constitutional responsibilities.\"",
+          "url": "https://www.goodmorningamerica.com/news/story/white-house-faces-questions-uae-royals-investment-trump-129774262"
+        },
+        {
+          "who": "Reporting",
+          "text": "ABC News notes that a blind trust would normally have an independent trustee, not family members. Fortune reports that the two Tahnoon aides who signed the deal also hold top posts at G42.",
+          "url": "https://www.goodmorningamerica.com/news/story/white-house-faces-questions-uae-royals-investment-trump-129774262",
+          "url2": "https://fortune.com/2026/02/02/world-liberty-financial-spy-sheikh-500-million-trump-family-conflicts-of-interest/"
+        }
+      ],
+      "open": "The contract itself is not public. The $187 million is the Journal's estimate from ownership at the time. The President's own financial disclosure has not yet been read for this entry.",
+      "status": "No formal investigation by a government body was found for this entry."
+    },
+    {
+      "slug": "binance",
+      "kind": "crypto",
+      "title": "Binance: a $2 billion deal in the family stablecoin, then a pardon",
+      "giver": "MGX (Abu Dhabi) and Binance, founded by Changpeng Zhao",
+      "web_name": "BINANCE AND MGX (USD1 DEAL) (TRUMP FAMILY MONEY TRACKER)",
+      "to": "wlf",
+      "summary": "In May 2025, World Liberty Financial said its USD1 stablecoin would be used to close MGX's $2 billion investment in Binance. In October 2025 the President pardoned Binance founder Changpeng Zhao, who had pleaded guilty in 2023 to failing to keep an anti-money-laundering program. In December 2025 Binance made USD1 part of its core trading.",
+      "money": [
+        {
+          "label": "MGX investment in Binance, closed in World Liberty's USD1 stablecoin",
+          "amount": 2000000000,
+          "asof": "2025-05-01",
+          "who": "World Liberty co-founder Zach Witkoff at Token2049 in Dubai, as reported by The Block; also PBS (AP). This money went to Binance, not to the family; World Liberty earns on USD1 held in reserve.",
+          "url": "https://www.theblock.co/post/352830/world-liberty-financials-usd1-binances-2-billion-investment-mgx-report",
+          "url2": "https://www.pbs.org/newshour/politics/trump-pardons-binance-founder-changpeng-zhao",
+          "web": false
+        },
+        {
+          "label": "Income the President reported from World Liberty Financial for the prior year",
+          "amount": 57000000,
+          "asof": "2025",
+          "who": "The President's most recent financial disclosure, as reported by PBS (AP). Not yet read from the disclosure itself.",
+          "url": "https://www.pbs.org/newshour/politics/trump-pardons-binance-founder-changpeng-zhao",
+          "web": false
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2023-11",
+          "kind": "decision",
+          "text": "Zhao pleads guilty to failing to maintain an effective anti-money-laundering program. He pays a $50 million fine and Binance agrees to pay $4.3 billion. He serves four months in prison in 2024.",
+          "url": "https://www.theblock.co/news/markets/2025-10-23-trump-defends-pardon-binance-changpeng-zhao-never-met-him-376015",
+          "url2": "https://fortune.com/crypto/2025/10/23/binance-changpeng-zhao-cz-pardon-president-donald-trump/"
+        },
+        {
+          "date": "2025-05-01",
+          "kind": "money",
+          "text": "World Liberty says USD1 will be the stablecoin used to close MGX's $2 billion Binance investment. MGX first announced the investment on March 12, 2025.",
+          "url": "https://www.theblock.co/post/352830/world-liberty-financials-usd1-binances-2-billion-investment-mgx-report"
+        },
+        {
+          "date": "2025-10-21",
+          "kind": "decision",
+          "text": "The President signs a full and unconditional pardon for Zhao (United States v. Zhao, 23CR00179RAJ). It is announced October 23. It does not cover Binance itself.",
+          "url": "https://www.justice.gov/pardon/media/1416576/dl",
+          "url2": "https://www.pbs.org/newshour/politics/trump-pardons-binance-founder-changpeng-zhao",
+          "primary": true
+        },
+        {
+          "date": "2025-12-11",
+          "kind": "money",
+          "text": "World Liberty announces USD1 is now part of Binance's core infrastructure, with fee-free conversion into USD1.",
+          "url": "https://decrypt.co/352035/binance-deepens-ties-trump-backed-stablecoin-following-founders-pardon?amp=1&rand=52368"
+        }
+      ],
+      "sides": [
+        {
+          "who": "Binance",
+          "text": "\"There is no connection between World Liberty Financial's announcement and Mr. Zhao.\" \"Any suggestion of a link between Mr. Zhao's pardon and business transactions is false and defamatory.\"",
+          "url": "https://decrypt.co/352035/binance-deepens-ties-trump-backed-stablecoin-following-founders-pardon?amp=1&rand=52368"
+        },
+        {
+          "who": "The President and the White House",
+          "text": "The President: \"I don't know him, I don't believe I've ever met him,\" and the pardon was recommended \"by a lot of people.\" Press Secretary Leavitt said the case had \"no allegations of fraud or identifiable victims.\"",
+          "url": "https://www.theblock.co/news/markets/2025-10-23-trump-defends-pardon-binance-changpeng-zhao-never-met-him-376015",
+          "url2": "https://www.pbs.org/newshour/politics/trump-pardons-binance-founder-changpeng-zhao"
+        },
+        {
+          "who": "Critics",
+          "text": "Sen. Elizabeth Warren: \"If Congress does not stop this kind of corruption in pending market structure legislation, it owns this lawlessness.\"",
+          "url": "https://fortune.com/crypto/2025/10/23/binance-changpeng-zhao-cz-pardon-president-donald-trump/"
+        }
+      ],
+      "open": "How much World Liberty earned from the USD1 used in the MGX deal is not public.",
+      "status": "Pardon granted. No investigation found for this entry."
+    },
+    {
+      "slug": "justin-sun",
+      "kind": "crypto",
+      "title": "Justin Sun: family crypto purchases and an SEC case that was paused, then dropped",
+      "giver": "Justin Sun (Tron founder)",
+      "web_name": "JUSTIN SUN (TRON) (TRUMP FAMILY MONEY TRACKER)",
+      "to": "wlf",
+      "summary": "Justin Sun bought $75 million of World Liberty Financial tokens after the 2024 election. In February 2025 the SEC and Sun asked a court to pause the SEC's 2023 fraud case against him. In March 2026 the SEC dismissed its claims against Sun.",
+      "money": [
+        {
+          "label": "World Liberty Financial tokens bought by Sun ($30 million announced after the election, then $45 million more)",
+          "amount": 75000000,
+          "asof": "2025-01",
+          "who": "The Block and Mother Jones (Popular Information)",
+          "url": "https://www.theblock.co/news/business/2025-02-26-sec-and-justin-sun-look-to-explore-a-potential-resolution-343635",
+          "url2": "https://www.motherjones.com/politics/2025/02/sec-fraud-prosecution-chinese-crypto-entrepreneur-justin-sun-donald-trump-world-liberty-financial-tokens/"
+        },
+        {
+          "label": "$TRUMP memecoin bought by Sun",
+          "amount": 100000000,
+          "asof": "2026-03",
+          "who": "The Block (March 2026)",
+          "url": "https://www.theblock.co/amp/post/392509/sec-dismisses-claims-against-justin-sun-and-tron-foundation-bittorrent-developer-rainberry-agrees-to-pay-10m-fine",
+          "web": false
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2023-03",
+          "kind": "decision",
+          "text": "The SEC sues Sun, the Tron Foundation, BitTorrent Foundation and Rainberry over the sale of Tronix and BitTorrent tokens.",
+          "url": "https://www.theblock.co/news/business/2025-02-26-sec-and-justin-sun-look-to-explore-a-potential-resolution-343635"
+        },
+        {
+          "date": "2024-11",
+          "kind": "money",
+          "text": "Sun announces a $30 million purchase of World Liberty tokens, a few weeks after the election. He later raises it to $75 million.",
+          "url": "https://www.motherjones.com/politics/2025/02/sec-fraud-prosecution-chinese-crypto-entrepreneur-justin-sun-donald-trump-world-liberty-financial-tokens/",
+          "url2": "https://www.theblock.co/news/business/2025-02-26-sec-and-justin-sun-look-to-explore-a-potential-resolution-343635"
+        },
+        {
+          "date": "2025-02-26",
+          "kind": "decision",
+          "text": "The SEC and Sun jointly ask the court to pause the case \"to allow the Parties to explore a potential resolution\" (SEC v. Sun, No. 1:23-cv-02433, S.D.N.Y.). The judge grants it.",
+          "url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.596044/gov.uscourts.nysd.596044.83.0_2.pdf",
+          "url2": "https://www.theblock.co/news/business/2025-02-26-sec-and-justin-sun-look-to-explore-a-potential-resolution-343635",
+          "primary": true
+        },
+        {
+          "date": "2026-01-15",
+          "kind": "said",
+          "text": "Reps. Maxine Waters, Sean Casten and Brad Sherman write to SEC Chairman Paul Atkins about the pause.",
+          "url": "https://www.theblock.co/post/385864/house-democrats-press-sec-justin-sun-case"
+        },
+        {
+          "date": "2026-03-05",
+          "kind": "decision",
+          "text": "The SEC dismisses its claims against Sun, the Tron Foundation and BitTorrent Foundation. Rainberry agrees to a $10 million civil penalty without admitting or denying the claims.",
+          "url": "https://www.theblock.co/amp/post/392509/sec-dismisses-claims-against-justin-sun-and-tron-foundation-bittorrent-developer-rainberry-agrees-to-pay-10m-fine"
+        }
+      ],
+      "sides": [
+        {
+          "who": "Justin Sun",
+          "text": "His spokesperson said Sun \"has not requested special treatment, nor conditioned any commercial activity on regulatory decisions.\" After the dismissal Sun said he was \"very pleased\" the SEC moved to dismiss all claims.",
+          "url": "https://www.theblock.co/post/385864/house-democrats-press-sec-justin-sun-case",
+          "url2": "https://www.theblock.co/amp/post/392509/sec-dismisses-claims-against-justin-sun-and-tron-foundation-bittorrent-developer-rainberry-agrees-to-pay-10m-fine"
+        },
+        {
+          "who": "Democrats in Congress",
+          "text": "The Waters, Casten and Sherman letter says the pattern of dropped crypto cases gives an \"unmistakable inference of a pay-to-play scheme.\" The SEC's reply was not reported.",
+          "url": "https://www.theblock.co/post/385864/house-democrats-press-sec-justin-sun-case"
+        }
+      ],
+      "open": "The SEC has dropped more than a dozen crypto cases since early 2025, so the pause was not unique to Sun. The SEC has not said why it dropped this one. The court's final judgment has not been read for this entry.",
+      "status": "Case dismissed March 2026."
+    },
+    {
+      "slug": "qatar-jet",
+      "kind": "gift",
+      "title": "Qatar: a Boeing 747 for Air Force One",
+      "giver": "Government of Qatar",
+      "web_name": "STATE OF QATAR (TRUMP FAMILY MONEY TRACKER)",
+      "to": "airforce",
+      "summary": "In May 2025 the Defense Department accepted a Boeing 747 from Qatar for the President to use as Air Force One. CBS News valued it at $400 million and reported it will go to the President's future library before he leaves office. In September 2025 the President signed an order pledging U.S. protection for Qatar, three weeks after Israel struck Hamas leaders in Doha. The Justice Department legal memo that cleared the gift is still secret: in November 2026 the department told a court it is withholding the memo under presidential privilege.",
+      "money": [
+        {
+          "label": "Boeing 747 given to the U.S. Air Force",
+          "amount": 400000000,
+          "asof": "2025-05-21",
+          "who": "CBS News estimate. Not a cash payment; the Air Force says contract details are classified.",
+          "url": "https://www.cbsnews.com/news/qatar-jet-trump-boeing-pentagon",
+          "url2": "https://www.pbs.org/newshour/politics/defense-department-accepts-luxury-jet-from-qatar-for-trumps-use"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025-05-21",
+          "kind": "money",
+          "text": "Pentagon spokesman Sean Parnell says Defense Secretary Pete Hegseth accepted the 747 \"in accordance with all federal rules and regulations.\"",
+          "url": "https://www.cbsnews.com/news/qatar-jet-trump-boeing-pentagon",
+          "url2": "https://www.pbs.org/newshour/politics/defense-department-accepts-luxury-jet-from-qatar-for-trumps-use"
+        },
+        {
+          "date": "2025-09-09",
+          "kind": "said",
+          "text": "Israel strikes Hamas leaders in Doha who were discussing a Gaza ceasefire proposal; a Qatari security officer is killed.",
+          "url": "https://www.aljazeera.com/amp/news/2025/10/1/new-trump-executive-order-guarantees-qatar-security-after-israeli-attack"
+        },
+        {
+          "date": "2025-09-29",
+          "kind": "decision",
+          "text": "Executive Order 14353 says any armed attack on Qatar is a threat to U.S. peace and security and the U.S. will take all lawful measures, including military if necessary. The order itself cites \"foreign aggression,\" not the jet.",
+          "url": "https://www.whitehouse.gov/presidential-actions/2025/09/assuring-the-security-of-the-state-of-qatar",
+          "url2": "https://www.aljazeera.com/amp/news/2025/10/1/new-trump-executive-order-guarantees-qatar-security-after-israeli-attack",
+          "primary": true
+        },
+        {
+          "date": "2026",
+          "kind": "decision",
+          "text": "After a taxpayer-funded refit, the 747 enters service as Air Force One, as a temporary replacement for the two jets flying since 1990. CBS reports the refit and security work cost hundreds of millions of dollars; no exact figure is public.",
+          "url": "https://www.cbsnews.com/news/justice-department-memo-qatar-air-force-one/"
+        },
+        {
+          "date": "2026-11-06",
+          "kind": "decision",
+          "text": "The Justice Department tells the Freedom of the Press Foundation it will withhold in full the legal memo that found the President could accept the jet. Four days later it tells the court the memo is covered by presidential communications, attorney-client and deliberative process privileges. ABC News reported in May 2025 that then-Attorney General Pam Bondi wrote the memo. The Foundation sued for it in 2025, represented by American Oversight.",
+          "url": "https://www.cbsnews.com/news/justice-department-memo-qatar-air-force-one/",
+          "url2": "https://americanoversight.org/litigation/freedom-of-the-press-foundation-v-doj-qatars-gifted-jet-to-trump-administration/"
+        }
+      ],
+      "sides": [
+        {
+          "who": "The President and the White House",
+          "text": "The President: \"Only a FOOL would not accept this gift on behalf of our Country.\" Press Secretary Leavitt said the plane is \"not a personal donation or a gift to the president\" but an offer to the U.S. Air Force.",
+          "url": "https://www.cbsnews.com/news/qatar-jet-trump-boeing-pentagon"
+        },
+        {
+          "who": "The White House (December 2026, on withholding the memo)",
+          "text": "An unnamed White House official called it \"standard procedure\" and said \"The Supreme Court has consistently upheld the president's legal right to protect documents.\" The Justice Department had not commented.",
+          "url": "https://www.cbsnews.com/news/justice-department-memo-qatar-air-force-one/"
+        },
+        {
+          "who": "Critics",
+          "text": "Rep. Ritchie Torres asked ethics watchdogs to review the gift under the Constitution's Emoluments Clause. Senate Majority Leader John Thune (R) said there are \"lots of issues associated with that offer.\"",
+          "url": "https://www.cbsnews.com/news/qatar-jet-trump-boeing-pentagon",
+          "url2": "https://www.pbs.org/newshour/politics/defense-department-accepts-luxury-jet-from-qatar-for-trumps-use"
+        },
+        {
+          "who": "Groups suing for the memo",
+          "text": "Lauren Harper of the Freedom of the Press Foundation: \"If the government really believes its legal footing is solid, it should stop fighting disclosure and prove it.\" American Oversight, its lawyers, calls the gift \"a blatant constitutional violation.\"",
+          "url": "https://www.cbsnews.com/news/justice-department-memo-qatar-air-force-one/",
+          "url2": "https://americanoversight.org/litigation/freedom-of-the-press-foundation-v-doj-qatars-gifted-jet-to-trump-administration/"
+        }
+      ],
+      "open": "The legal memo is secret and its reasoning is not public. The library plan is from ABC and CBS reporting; the White House and Eric Trump, who helps lead the library foundation, have said it is not final. The cost of the refit has not been published.",
+      "status": "Plane in service as Air Force One. Lawsuit for the legal memo is still in court. No court or ethics office has ruled on the gift itself."
+    },
+    {
+      "slug": "paramount",
+      "kind": "settlement",
+      "title": "Paramount: a $16 million settlement, then merger approval",
+      "giver": "Paramount Global (CBS)",
+      "web_name": "PARAMOUNT GLOBAL (CBS) (TRUMP FAMILY MONEY TRACKER)",
+      "to": "library",
+      "summary": "In early July 2025 Paramount agreed to pay $16 million to settle the President's lawsuit over a 60 Minutes interview, with the money going to his future presidential library and legal fees. On July 24, 2025 the FCC approved Skydance's purchase of Paramount, 2 to 1.",
+      "money": [
+        {
+          "label": "Settlement of the President's 60 Minutes lawsuit, to his future library foundation and legal fees",
+          "amount": 16000000,
+          "asof": "2025-07",
+          "who": "Paramount, as reported by Fortune, NPR and PBS",
+          "url": "https://fortune.com/2025/07/24/regulators-skydance-paramount-merger/",
+          "url2": "https://www.npr.org/2025/07/24/nx-s1-5477530/paramount-cbs-skydance-sale-fcc-approves"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025-07",
+          "kind": "money",
+          "text": "Paramount agrees to pay $16 million. It says it is not apologizing or expressing regret for the story.",
+          "url": "https://fortune.com/2025/07/24/regulators-skydance-paramount-merger/",
+          "url2": "https://www.pbs.org/newshour/economy/fcc-approves-paramounts-8-billion-deal-with-skydance-capping-months-of-turmoil"
+        },
+        {
+          "date": "2025-07-24",
+          "kind": "decision",
+          "text": "The FCC approves the transfer of Paramount to Skydance (FCC 25-43, MB Docket 24-275), Commissioner Anna Gomez dissenting. Skydance commits to a CBS ombudsman for at least two years and to having no DEI programs. The order calls the President's lawsuit \"now-settled\" and treats it as unrelated to the transaction.",
+          "url": "https://docs.fcc.gov/public/attachments/FCC-25-43A1.txt",
+          "url2": "https://www.npr.org/2025/07/24/nx-s1-5477530/paramount-cbs-skydance-sale-fcc-approves",
+          "primary": true
+        },
+        {
+          "date": "2026-07-15",
+          "kind": "said",
+          "text": "A letter from Sens. Warren and Blumenthal and Rep. Stansbury says the President's financial disclosure lists the CBS settlement at $16 million, with the net proceeds paid to his library foundation.",
+          "url": "https://www.warren.senate.gov/wp-content/uploads/2026/07/Warren-Letter-to-Trump-Library-Foundation-re-Financial-Disclosures.pdf",
+          "primary": true
+        }
+      ],
+      "sides": [
+        {
+          "who": "FCC Chairman Brendan Carr",
+          "text": "\"Americans no longer trust the legacy national news media to report fully, accurately, and fairly. It is time for a change.\"",
+          "url": "https://www.npr.org/2025/07/24/nx-s1-5477530/paramount-cbs-skydance-sale-fcc-approves",
+          "url2": "https://www.pbs.org/newshour/economy/fcc-approves-paramounts-8-billion-deal-with-skydance-capping-months-of-turmoil"
+        },
+        {
+          "who": "Paramount and Skydance",
+          "text": "Paramount said the settlement was not an apology. Skydance and Paramount declined to comment on the approval. NPR notes Skydance has not denied the President's claim that the network will run $20 million in public service announcements.",
+          "url": "https://fortune.com/2025/07/24/regulators-skydance-paramount-merger/",
+          "url2": "https://www.npr.org/2025/07/24/nx-s1-5477530/paramount-cbs-skydance-sale-fcc-approves"
+        },
+        {
+          "who": "Commissioner Anna Gomez (dissent)",
+          "text": "\"After months of cowardly capitulation to this Administration, Paramount finally got what it wanted.\"",
+          "url": "https://www.npr.org/2025/07/24/nx-s1-5477530/paramount-cbs-skydance-sale-fcc-approves",
+          "url2": "https://fortune.com/2025/07/24/regulators-skydance-paramount-merger/"
+        }
+      ],
+      "open": "ABC (Disney) also paid $16 million toward the President's library and legal fees in a separate case; it is not an entry yet.",
+      "status": "Merger approved and closed."
+    },
+    {
+      "slug": "library-donors",
+      "kind": "library",
+      "title": "The presidential library: who paid in 2025",
+      "giver": "Seven donors named in a filing the library foundation gave the state of Florida",
+      "web_name": "TRUMP LIBRARY FOUNDATION DONORS, 2025 (TRUMP FAMILY MONEY TRACKER)",
+      "to": "library",
+      "summary": "The library foundation's federal tax return did not name its donors. A filing the foundation gave the state of Florida, reported by The Washington Post on December 1, 2026, names seven donors who gave $57.75 million in 2025. The largest is listed as the President himself, at $53 million. The filing does not say whether that was his own money or money that companies paid to settle his lawsuits; his own financial disclosure says $56.5 million in settlement money from ABC, CBS and Meta was paid to the foundation. Florida also deeded the foundation land next to Miami's Freedom Tower.",
+      "money": [
+        {
+          "label": "Total given to the library foundation in 2025, by seven donors",
+          "amount": 57750000,
+          "asof": "2025",
+          "who": "Florida filing, as reported by The Washington Post (read through WiseVoter and Joe.My.God., which quote it; the Post blocks automated readers)",
+          "url": "https://wisevoter.com/world/us/2026/12/02/florida-filing-names-trump-library-donors",
+          "url2": "https://www.joemygod.com/2026/12/florida-filing-reveals-some-donors-to-trumps-library/"
+        },
+        {
+          "label": "Listed as given by Donald J. Trump (part of the total)",
+          "amount": 53000000,
+          "asof": "2025",
+          "who": "Florida filing, as reported by The Washington Post. The filing does not say if it was his money or settlement money.",
+          "url": "https://www.joemygod.com/2026/12/florida-filing-reveals-some-donors-to-trumps-library/",
+          "url2": "https://wisevoter.com/world/us/2026/12/02/florida-filing-names-trump-library-donors",
+          "web": false
+        },
+        {
+          "label": "Land deeded by the State of Florida: 2.63 acres next to the Freedom Tower",
+          "amount": 67000000,
+          "asof": "2025-09-30",
+          "who": "Value is the Miami-Dade County property appraiser's 2025 assessment ('more than $67 million'), as reported by AP via WLRN. The state's release gives no value.",
+          "url": "https://www.wlrn.org/government-politics/2025-10-07/lawsuit-challenges-vote-to-gift-prime-miami-real-estate-for-trumps-presidential-library",
+          "url2": "https://myfloridacfo.com/news/newsletter/past-issues/news-details/2025/09/30/in-case-you-missed-it--governor-ron-desantis-and-cabinet-deed-land-for-the-donald-j.-trump-presidential-library",
+          "web": false
+        }
+      ],
+      "list": [
+        {
+          "name": "Donald J. Trump",
+          "amount": 53000000
+        },
+        {
+          "name": "Pratt Holding",
+          "amount": 1500000
+        },
+        {
+          "name": "Elizabeth Trump",
+          "amount": 1000000
+        },
+        {
+          "name": "Ann Marie Pallan",
+          "amount": 1000000
+        },
+        {
+          "name": "Anjani Sinha (named by the President as ambassador to Singapore)",
+          "amount": 1000000
+        },
+        {
+          "name": "Jason Miller",
+          "amount": 150000
+        },
+        {
+          "name": "Plaid",
+          "amount": 100000,
+          "note": "WiseVoter and Joe.My.God. give $100,000; Dispatch Times says $150,000."
+        }
+      ],
+      "list_title": "Donors named in the Florida filing, 2025",
+      "timeline": [
+        {
+          "date": "2025-09-30",
+          "kind": "decision",
+          "text": "Governor Ron DeSantis and the Cabinet, unanimously, deed a 2.63-acre parcel next to the Freedom Tower, now a Miami Dade College parking lot, for the library. AP reports the county appraiser valued it at more than $67 million.",
+          "url": "https://myfloridacfo.com/news/newsletter/past-issues/news-details/2025/09/30/in-case-you-missed-it--governor-ron-desantis-and-cabinet-deed-land-for-the-donald-j.-trump-presidential-library",
+          "url2": "https://www.wlrn.org/government-politics/2025-10-07/lawsuit-challenges-vote-to-gift-prime-miami-real-estate-for-trumps-presidential-library",
+          "primary": true
+        },
+        {
+          "date": "2025-10-06",
+          "kind": "said",
+          "text": "Historian Marvin Dunn sues Miami Dade College's trustees, saying the vote to give up the land broke Florida's Sunshine law on notice of meetings.",
+          "url": "https://www.wlrn.org/government-politics/2025-10-07/lawsuit-challenges-vote-to-gift-prime-miami-real-estate-for-trumps-presidential-library"
+        },
+        {
+          "date": "2026-07-15",
+          "kind": "said",
+          "text": "Sens. Elizabeth Warren and Richard Blumenthal and Rep. Melanie Stansbury write to the foundation. They say the President's financial disclosure lists $56.5 million in net settlement proceeds paid to the foundation: $16 million from ABC, $16 million from CBS and $24.5 million from Meta, and $8 million paid to the President by X without saying where it went.",
+          "url": "https://www.warren.senate.gov/wp-content/uploads/2026/07/Warren-Letter-to-Trump-Library-Foundation-re-Financial-Disclosures.pdf",
+          "primary": true
+        },
+        {
+          "date": "2026-12-01",
+          "kind": "money",
+          "text": "The Washington Post reports the Florida filing naming seven 2025 donors and $57.75 million, with $53 million listed under the President's name.",
+          "url": "https://politicalwire.com/2026/12/01/tax-filing-reveals-donors-behind-trump-library/",
+          "url2": "https://www.joemygod.com/2026/12/florida-filing-reveals-some-donors-to-trumps-library/"
+        }
+      ],
+      "sides": [
+        {
+          "who": "The library foundation",
+          "text": "No response to the donor filing was found. The Post reports foundation officials, including Eric Trump, did not answer its questions on a separate matter (a bid for the American Red Cross headquarters).",
+          "url": "https://dispatchtimes.com/trump-library-donor-list-reveals-familiar-53m-name/"
+        },
+        {
+          "who": "Florida officials",
+          "text": "The Cabinet's vote to deed the land was unanimous; the state presented it as bringing the library to Miami.",
+          "url": "https://myfloridacfo.com/news/newsletter/past-issues/news-details/2025/09/30/in-case-you-missed-it--governor-ron-desantis-and-cabinet-deed-land-for-the-donald-j.-trump-presidential-library"
+        },
+        {
+          "who": "Critics",
+          "text": "The Warren, Blumenthal and Stansbury letter asks the foundation where settlement money went and estimates a gap of at least $14.5 million between what was paid in and what the foundation reported.",
+          "url": "https://www.warren.senate.gov/wp-content/uploads/2026/07/Warren-Letter-to-Trump-Library-Foundation-re-Financial-Disclosures.pdf"
+        }
+      ],
+      "open": "The Florida filing itself and the Post story could not be read here (the Post blocks automated readers), so the donor amounts come from outlets quoting it. Whether the $53 million was the President's own money or settlement money is not stated in the filing.",
+      "status": "Land lawsuit was still in court when last reported. No response from the foundation to the senators' letter was found."
+    }
+  ],
+  "trigger": {
+    "text": "The New Republic, December 2, 2026: Nvidia's CEO on the timing of the ballroom gift, and his account of a call from the Vice President.",
+    "url": "https://newrepublic.com/post/218508/nvidia-ceo-jensen-huang-ballroom-donation-timing-trump",
+    "url2": "https://newrepublic.com/post/218513/nvidia-ceo-jensen-huang-jd-vance"
+  },
+  "recipients": {
+    "ballroom": {
+      "name": "WHITE HOUSE BALLROOM (TRUST FOR THE NATIONAL MALL)",
+      "note": "Private gifts for the new White House ballroom, held by the Trust for the National Mall, a 501(c)(3) nonprofit."
+    },
+    "wlf": {
+      "name": "WORLD LIBERTY FINANCIAL (TRUMP FAMILY CRYPTO COMPANY)",
+      "note": "Crypto company co-founded by the Trump family; issues the USD1 stablecoin and WLFI tokens."
+    },
+    "airforce": {
+      "name": "U.S. AIR FORCE (QATAR 747 FOR AIR FORCE ONE)",
+      "note": "The Boeing 747 from Qatar was accepted by the Defense Department for the U.S. Air Force."
+    },
+    "library": {
+      "name": "DONALD J. TRUMP PRESIDENTIAL LIBRARY FOUNDATION",
+      "note": "The nonprofit building the President's library in Miami, led by Eric Trump. Some settlement money went to it, some to the President's legal fees."
+    },
+    "inaugural": {
+      "name": "TRUMP VANCE INAUGURAL COMMITTEE (2025)",
+      "note": "The committee that raised money for the January 2025 inauguration."
+    }
+  },
+  "web_note": "In the Money web, a money line is drawn only where the money went straight from the giver to the place named. Money that went somewhere else (for example MGX's $2 billion went to Binance), or that is part of a larger figure, is shown on the card but not drawn, so nothing is counted twice."
+}
