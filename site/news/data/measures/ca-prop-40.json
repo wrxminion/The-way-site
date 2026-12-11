@@ -2,6 +2,33 @@
  "schema": "theway-news/1",
  "items": [
   {
+   "id": "a720ff27e3f1c659",
+   "kind": "news",
+   "title": "California Voters Pass Proposition 42, Barring Future Taxes Similar to Proposition 40",
+   "source": "Wisevoter",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNU3hxdTQyeHJQRjloNExnVjhPLVBUQXBfT3ExMG8xVmcwUHc5STBpR1B1SWR4eEp0UHd4Ry1KZDVEV3c3MkJYSllTMVl3enFpV29pbEUzX1B2aTZPM1VnTThabWtLa1R5eFNSa20tODNBOFBLNWxLR1ZLQmE4anJGdUxGNXNnemJ4WDFJODg1eUV6eVB4VXRxY0NHRQ?oc=5",
+   "published_at": "2026-12-09",
+   "first_seen_at": "2026-12-11T17:50:27Z",
+   "states": [
+    "ca"
+   ],
+   "places": [],
+   "topics": [],
+   "measures": [],
+   "snapshot": {
+    "status": "not_snapped"
+   },
+   "status": "Unchecked",
+   "about": [
+    {
+     "id": "ca-prop-40",
+     "kind": "measure",
+     "label": "Proposition 40: Billionaire tax: One-time 5% tax on the wealth of California billionaires, mainly for health care",
+     "page": "guide-ca/measures/prop-40.html"
+    }
+   ]
+  },
+  {
    "id": "bb3c0b17b03e0130",
    "kind": "news",
    "title": "Prop 40 explained",
@@ -3890,5 +3917,5 @@
    ]
   }
  ],
- "generated_at": "2026-11-30T13:58:09Z"
+ "generated_at": "2026-12-11T17:59:41Z"
 }
