@@ -2,6 +2,33 @@
  "schema": "theway-news/1",
  "items": [
   {
+   "id": "0b8fa5c568b213ec",
+   "kind": "news",
+   "title": "Proposition 42 passes, blocking future wealth tax attempts",
+   "source": "Mustang News",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1QWUhKanpNa2ViTllUd01XQ1hBM2UxTVcwZWEzMmtsUUx4Y2RpWTlWc19wY0pXMGZ3VVdNNXhmX0lleDhBRVVtalRUTVcwalpJRDJHbkt5VUxqVlJpc1ZTWjdTbFVWR1dkeGxV?oc=5",
+   "published_at": "2026-12-09",
+   "first_seen_at": "2026-12-11T09:54:28Z",
+   "states": [
+    "ca"
+   ],
+   "places": [],
+   "topics": [],
+   "measures": [],
+   "snapshot": {
+    "status": "not_snapped"
+   },
+   "status": "Unchecked",
+   "about": [
+    {
+     "id": "ca-prop-42",
+     "kind": "measure",
+     "label": "Proposition 42: Ban on new property-ownership taxes: Bans new state taxes on owning financial assets and other personal property, and some retroactive taxes, California",
+     "page": "guide-ca/measures/prop-42.html"
+    }
+   ]
+  },
+  {
    "id": "24bdef82d4dee924",
    "kind": "news",
    "title": "California voters approve Prop. 42, restricting future taxes on personal assets",
@@ -704,5 +731,5 @@
    ]
   }
  ],
- "generated_at": "2026-11-18T08:02:09Z"
+ "generated_at": "2026-12-11T10:02:36Z"
 }
