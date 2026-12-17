@@ -2,6 +2,33 @@
  "schema": "theway-news/1",
  "items": [
   {
+   "id": "11ac63485a93551a",
+   "kind": "news",
+   "title": "Letitia James, NY Attorney General, Opens Nvidia Investigation",
+   "source": "The New York Times",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQUTJGZHR6MXUyS1hINEo1b0ZwREpmSncybldKbjB1LTczMm9iSElaOTB5cVo0SXRhTTFsTEVWczBoNnVQeGFza0xLNDAtdlVsanczUXN0a0M5QzVUQWVHSUx0ZjVGUFVlMzJGTGdOaEJHY3ZwR1BiaWQzdGhNUXhrbWNTdlVrdS16d3NIblNRMGxUblZpaGpDelBZdTJGaTVDbnJQOA?oc=5",
+   "published_at": "2026-12-16",
+   "first_seen_at": "2026-12-17T01:53:49Z",
+   "states": [
+    "ny"
+   ],
+   "places": [],
+   "topics": [],
+   "measures": [],
+   "snapshot": {
+    "status": "not_snapped"
+   },
+   "status": "Unchecked",
+   "about": [
+    {
+     "id": "ny-letitia-a-james",
+     "kind": "candidate",
+     "label": "Letitia A. James, Attorney General, New York",
+     "page": "guide-ny/candidates/letitia-a-james.html"
+    }
+   ]
+  },
+  {
    "id": "6474031db750f473",
    "kind": "news",
    "title": "Letitia James | New York Attorney General, Donald Trump, Andrew Cuomo, & Biography",
@@ -1811,5 +1838,5 @@
    ]
   }
  ],
- "generated_at": "2026-12-15T18:02:08Z"
+ "generated_at": "2026-12-17T01:59:54Z"
 }
