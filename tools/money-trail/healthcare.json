@@ -1,0 +1,168 @@
+{
+ "checked": "2026-12-03",
+ "note": "Hand-checked facts for the Health care tracker (D314). Every number names who gives it, when, and a link. Studies say who wrote them and whether the authors argue for or against Medicare for All, so readers can weigh them. Nothing here is added across sources.",
+ "spending": {
+  "year": 2024, "total": 5300000000000, "growth": 7.2, "per_person": 15474, "gdp_share": 18.0,
+  "parts": [
+   ["Private health insurance", 1644600000000, 31],
+   ["Medicare", 1118000000000, 21],
+   ["Medicaid", 931700000000, 18],
+   ["Paid out of pocket", 556600000000, 11]
+  ],
+  "who": "Centers for Medicare and Medicaid Services (CMS), National Health Expenditure data",
+  "sources": [
+   ["CMS, National Health Expenditure fact sheet", "https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/nhe-fact-sheet", true],
+   ["CMS, 2024 highlights (PDF)", "https://www.cms.gov/files/document/highlights.pdf", true],
+   ["Healthcare Dive, Jan. 14, 2026", "https://www.healthcaredive.com/news/us-healthcare-spending-2024-cms-health-affairs/809578/", false]
+  ]
+ },
+ "uninsured": {
+  "year": 2025, "people": 26700000, "pct": 7.9, "released": "2026-09-15",
+  "text": "People without health insurance for all of 2025, from the Census Bureau's Current Population Survey. Not statistically different from 2024.",
+  "sources": [
+   ["Census Bureau, Health Insurance Coverage in the United States: 2025", "https://www.census.gov/library/publications/2026/demo/p60-291.html", true],
+   ["Fierce Healthcare", "https://www.fiercehealthcare.com/payers/census-bureau-uninsurance-rates-held-steady-2024-2025", false]
+  ]
+ },
+ "law_2025": {
+  "title": "What the 2025 budget law does to coverage, by CBO's count",
+  "text": "The Congressional Budget Office estimates the 2025 budget reconciliation law (H.R. 1, Public Law 119-21) will leave 10 million more people without health insurance in 2034 than under the law before it: about 7.5 million from Medicaid changes, 2.1 million from changes to the ACA marketplaces and 0.4 million from other effects. CBO's year-by-year path: 1.3 million more in 2026, 5.2 million in 2027, 6.8 million in 2028, 8.6 million in 2029.",
+  "more": "That count does not include the end of the larger ACA premium tax credits after 2025. CBO estimated that keeping those credits would have kept about 4.2 million more people insured by 2034; KFF, adding both, counts about 14.2 million more uninsured in 2034.",
+  "sides": [
+   ["The law's supporters", "House Energy and Commerce Chairman Brett Guthrie said of CBO's 10 million that about 5.3 million are adults who could work and choose not to, about 3.7 million have other coverage they could use, and the rest are not U.S. citizens or lawful permanent residents. He said \"the vast majority of these individuals are either choosing to lose coverage or aren't actually eligible for Medicaid.\" House Budget Chairman Jodey Arrington said the only people coming off Medicaid are \"ineligible, illegal, or able-bodied adults refusing to work.\"", [["Chairman Guthrie statement, Aug. 11, 2025", "https://energycommerce.house.gov/posts/chairman-guthrie-issues-statement-regarding-cbo-coverage-update-from-the-one-big-beautiful-bill", true], ["House Budget Committee, June 24, 2025", "https://budget.house.gov/press-release/congressional-budget-office-letter-sets-record-straight-on-obbbas-medicaid-provisions", true]]],
+   ["The law's critics", "Groups that study Medicaid, such as Georgetown's Center for Children and Families and KFF, point to CBO's own count: people lose coverage, whatever the reason, and the number grows each year to 2034. KFF adds the end of the larger premium tax credits to reach about 14.2 million.", [["CBO, coverage data, Aug. 11, 2025", "https://www.cbo.gov/publication/61367", true], ["Georgetown Center for Children and Families, Aug. 14, 2025", "https://ccf.georgetown.edu/2025/08/14/new-cbo-health-coverage-estimates-of-budget-reconciliation-law/", false], ["KFF, Aug. 20, 2025", "https://www.kff.org/medicaid/how-will-the-2025-reconciliation-law-affect-the-uninsured-rate-in-each-state/", false]]]
+  ],
+  "sources": [
+   ["CBO, estimate of the law as enacted", "https://www.cbo.gov/publication/61570", true],
+   ["CBO, coverage data, Aug. 11, 2025", "https://www.cbo.gov/publication/61367", true],
+   ["Georgetown Center for Children and Families, Aug. 14, 2025", "https://ccf.georgetown.edu/2025/08/14/new-cbo-health-coverage-estimates-of-budget-reconciliation-law/", false],
+   ["KFF, Aug. 20, 2025", "https://www.kff.org/medicaid/how-will-the-2025-reconciliation-law-affect-the-uninsured-rate-in-each-state/", false],
+   ["American Hospital Association News, Jul. 21, 2025", "https://www.aha.org/news/headline/2025-07-21-cbo-projects-obbba-increase-uninsured-10-million-federal-deficit-34-trillion", false]
+  ]
+ },
+ "bill_notes": {
+  "hr3069": {"kind": "single", "what": "One federal health plan for everyone. The sponsors say it covers mental health, long-term care, reproductive care, dental, vision and hearing, with no premiums, copays or deductibles. Third Way, which opposes it, says the bill would end today's private coverage.", "said": ["Rep. Jayapal release, Apr. 29, 2025", "https://jayapal.house.gov/2025/04/29/jayapal-sanders-dingell-hundreds-of-health-care-workers-introduce-medicare-for-all"]},
+  "s1506": {"kind": "single", "what": "The Senate Medicare for All Act, led by Sen. Bernie Sanders, with the same promise of no premiums, copays or deductibles.", "said": ["Senate HELP Democrats release, Apr. 29, 2025", "https://www.help.senate.gov/dem/newsroom/press/news-sanders-jayapal-dingell-hundreds-of-health-care-workers-introduce-medicare-for-all"]},
+  "hr4406": {"kind": "state", "what": "Gives states federal money and a waiver to run their own universal plans. A state must plan to cover 95 percent of its residents within five years, with benefits at least as good as federal programs give now. An independent panel reviews each plan.", "said": ["Rep. Khanna release, July 24, 2025", "https://khanna.house.gov/media/press-releases/release-rep-ro-khanna-and-senator-ed-markey-reintroduce-state-based-universal"]},
+  "s2286": {"kind": "state", "what": "The Senate version of the State-Based Universal Health Care Act, led by Sen. Ed Markey.", "said": ["Rep. Khanna release, July 24, 2025", "https://khanna.house.gov/media/press-releases/release-rep-ro-khanna-and-senator-ed-markey-reintroduce-state-based-universal"]},
+  "hr3911": {"kind": "option", "what": "Creates \"Medicare Part E,\" a Medicare plan any person or employer could buy, paid for by its own premiums, next to private plans. Described from the sponsors' release on the 2024 version.", "said": ["Sen. Merkley release on the 2024 version, May 1, 2024", "https://www.merkley.senate.gov/merkley-murphy-gomez-beyer-lead-bicameral-action-to-let-every-american-choose-medicare/"]},
+  "s2032": {"kind": "option", "what": "The Senate version of the Choose Medicare Act.", "said": ["Sen. Merkley release on the 2024 version, May 1, 2024", "https://www.merkley.senate.gov/merkley-murphy-gomez-beyer-lead-bicameral-action-to-let-every-american-choose-medicare/"]},
+  "s3369": {"kind": "option", "what": "A public plan run by Medicare, sold on the ACA marketplaces in every county, with no cost sharing for primary care. It would also make the larger premium tax credits permanent.", "said": ["Sen. Kaine release, Dec. 5, 2025", "https://www.kaine.senate.gov/press-releases/video-kaine-bennet-colleagues-reintroduce-medicare-x-choice-act-to-make-health-care-more-affordable-and-accessible"]},
+  "s2073": {"kind": "option", "what": "Lets states create a Medicaid buy-in plan that any resident can join, whatever their income.", "said": ["Sen. Schatz release, June 12, 2025", "https://www.schatz.senate.gov/news/press-releases/as-republicans-race-to-cut-medicaid-schatz-lujan-introduce-legislation-to-create-public-health-insurance-option-provide-more-people-with-affordable-health-care"]},
+  "hr3995": {"kind": "option", "what": "The House version of the State Public Option Act, led by Rep. Kim Schrier.", "said": ["Sen. Schatz release, June 12, 2025", "https://www.schatz.senate.gov/news/press-releases/as-republicans-race-to-cut-medicaid-schatz-lujan-introduce-legislation-to-create-public-health-insurance-option-provide-more-people-with-affordable-health-care"]}
+ },
+ "estimates": [
+  {"id": "cbo-2020", "who": "Congressional Budget Office", "kind": "government", "lean": "Nonpartisan budget office of Congress. Does not take sides on bills.", "date": "2020-12-10",
+   "title": "Five ways to build a single-payer system, scored for 2030",
+   "spend": "In 2030: from $743 billion lower to $290 billion higher, depending on the design. It went down in 4 of the 5 designs; the one that went up also covered long-term care.",
+   "fed": "In 2030: $1.5 trillion to $3.0 trillion higher, because tax money would replace premiums people and employers pay now.",
+   "admin": "Spending on insurance paperwork and overhead (payers' administration) fell $406 billion to $416 billion in 2030 in every design.",
+   "lives": null,
+   "limits": "Not a score of any bill. CBO's director told the Senate Budget Committee in 2022 that CBO had not analyzed the Sanders bill, and that the economy (GDP) could be 1 to 10 percent smaller by 2030 depending on how the plan is paid for.",
+   "sources": [["CBO blog by Director Phillip Swagel, Dec. 10, 2020", "https://cbo.gov/publication/56898", true], ["CBO Working Paper 2020-08", "https://www.cbo.gov/publication/56811", true], ["Swagel testimony, Senate Budget Committee, May 12, 2022", "https://www.budget.senate.gov/download/phillip-swagel_-witness-testimony-&download=1", true]]},
+  {"id": "mercatus-2018", "who": "Mercatus Center at George Mason University (Charles Blahous)", "kind": "think", "lean": "Market-oriented research center. The author was a public trustee of Social Security and Medicare.", "date": "2018-07",
+   "title": "The federal cost of the Sanders Medicare for All bill",
+   "spend": "Total health spending falls slightly only if doctors and hospitals are paid Medicare rates, which the author says average about 40 percent less than private insurance pays hospitals; with higher payments it rises.",
+   "fed": "At least $32.6 trillion more federal spending over 2022 to 2031, and up to $38.8 trillion in the author's later testimony.",
+   "admin": null, "lives": null,
+   "limits": "Called a lower bound by its author because it assumes the large payment cuts happen.",
+   "sources": [["Blahous testimony, Senate Budget Committee, May 12, 2022", "https://www.budget.senate.gov/download/charles-blahous_-witness-testimony-&download=1", true], ["Mercatus, Understanding CBO's Medicare for All Cost Estimates, April 2021", "https://mercatus.org/media/74161/download", false], ["Mercatus, How the Urban Institute's estimates stack up, Oct. 29, 2019", "https://www.mercatus.org/economic-insights/expert-commentary/how-urban-institutes-estimates-medicare-all-costs-stack-against", false]]},
+  {"id": "thirdway-2026", "who": "Third Way (David Kendall)", "kind": "think", "lean": "Centrist Democratic think tank that opposes Medicare for All.", "date": "2026-02-12",
+   "title": "Read This Before Supporting Medicare for All",
+   "spend": null,
+   "fed": "About $44 trillion in federal cost over 10 years (citing the Committee for a Responsible Federal Budget), which it says would mean doubling all federal taxes on families and businesses.",
+   "admin": null, "lives": null,
+   "limits": "Also argues 183 million people with private coverage, 68 million on Medicaid and 34 million on Medicare Advantage would have to change coverage, and that payments 40 percent below private rates would push hospitals toward closing. The memo does not discuss administrative savings.",
+   "sources": [["Third Way memo, Feb. 12, 2026", "https://www.thirdway.org/memo/read-this-before-supporting-medicare-for-all", true], ["Common Dreams, Nov. 30, 2026 (quotes the memo)", "https://www.commondreams.org/news/medicare-for-all-administrative-waste", false]]},
+  {"id": "lancet-2020", "who": "Galvani, Parpia, Foster, Singer, Fitzpatrick (Yale), The Lancet", "kind": "academic", "lean": "Peer-reviewed study. The authors say single payer would save money and lives.", "date": "2020-02-15",
+   "title": "Improving the prognosis of health care in the USA",
+   "spend": "About 13 percent less total health spending, more than $450 billion a year (2017 dollars).",
+   "fed": null, "admin": null,
+   "lives": "More than 68,000 lives a year saved, the authors estimate, from covering everyone.",
+   "limits": "A model of the Sanders bill built on 2017 numbers.",
+   "sources": [["PubMed abstract", "https://pubmed.ncbi.nlm.nih.gov/32061298/", true], ["Physicians for a National Health Program summary", "https://pnhp.org/news/13-reduction-in-health-care-costs-projected-for-sanders-medicare-for-all-act/", false]]},
+  {"id": "yale-2026", "who": "Yale School of Public Health (Galvani and others)", "kind": "academic", "lean": "The same team as the 2020 Lancet study. Not yet peer reviewed (a preprint).", "date": "2026-08-13",
+   "title": "Universal coverage could save $1 trillion and 114,000 lives a year",
+   "spend": "About $1.04 trillion a year less (nearly 20 percent) on 2024 numbers, with a low estimate of at least $663 billion.",
+   "fed": null, "admin": null,
+   "lives": "About 114,000 deaths a year avoided: about 62,900 from covering everyone and 51,300 from undoing recent coverage cuts.",
+   "limits": "A preprint, so other scientists have not reviewed it yet. Figures read from the school's news release.",
+   "sources": [["Yale School of Public Health news, Aug. 13, 2026", "https://ysph.yale.edu/news-article/universal-health-coverage-could-save-one-trillion-dollars-and-114000-lives-every-year/", true], ["Scientific American", "https://scientificamerican.com/article/yale-study-finds-medicare-for-all-could-save-1-trillion-and-114-000-lives-every-year", false]]},
+  {"id": "ppp-2026", "who": "People's Policy Project (Matt Bruenig)", "kind": "advocacy", "lean": "Left-leaning think tank. The author supports Medicare for All. Not peer reviewed.", "date": "2026-11-30",
+   "title": "Core Medicare for All",
+   "spend": "$519 billion less in 2028 (about 7.8 percent of projected health spending) and $6.6 trillion less over 2028 to 2037.",
+   "fed": null,
+   "admin": "Of the 2028 savings: $205 billion from lower billing costs for doctors and hospitals and $340 billion from replacing insurers' overhead and profit, minus $27 billion to cover the uninsured.",
+   "lives": null,
+   "limits": "A stripped-down plan, not the Sanders or Jayapal bill: it keeps today's copays and adds no new benefits. Assumes everything starts at once. Built on CMS spending projections and CBO's 2020 overhead numbers. No outside group had checked it when this page was written.",
+   "sources": [["People's Policy Project, Nov. 2026", "https://peoplespolicyproject.org/projects/core-medicare-for-all/", true], ["Common Dreams, Nov. 30, 2026", "https://www.commondreams.org/news/medicare-for-all-administrative-waste", false]]}
+ ],
+ "admin": [
+  {"id": "annals-2020", "who": "Himmelstein, Campbell, Woolhandler, Annals of Internal Medicine", "date": "2020-01-06", "lean": "Peer-reviewed. The authors are leaders of Physicians for a National Health Program, which supports single payer.",
+   "big": "34.2%", "label": "of U.S. health spending went to administration in 2017, against 17.0% in Canada",
+   "text": "$812 billion on administration in 2017, about $2,500 per person against $551 in Canada. Cutting U.S. costs to Canada's level would have saved more than $600 billion that year.",
+   "sources": [["PubMed abstract", "https://pubmed.ncbi.nlm.nih.gov/31905376/", true], ["EurekAlert release, Jan. 6, 2020", "https://www.eurekalert.org/news-releases/779180", false], ["PNHP summary", "https://pnhp.org/news/landmark-administrative-waste-study-updated/", false]]},
+  {"id": "jama-2019", "who": "Shrank, Rogstad, Parekh, JAMA", "date": "2019-10-07", "lean": "Peer-reviewed. Two authors worked for the insurer Humana.",
+   "big": "$265.6 billion", "label": "a year lost to administrative complexity, mostly billing and coding",
+   "text": "Part of $760 billion to $935 billion in total waste a year, about a quarter of all health spending. The authors gave no estimate of how much of the paperwork waste could be saved.",
+   "sources": [["PubMed abstract", "https://pubmed.ncbi.nlm.nih.gov/31589283/", true], ["PNHP summary of the JAMA study", "https://pnhp.org/news/jama-study-dismisses-administrative-waste/", false]]},
+  {"id": "heritage-2020", "who": "Kevin Pham, The Heritage Foundation", "date": "2020-01-10", "lean": "Conservative think tank that opposes single payer.",
+   "big": null, "label": "The other side: the savings would not carry over",
+   "text": "Argues Canada's low overhead comes from a system where private insurance covers far less, so comparing it with U.S. insurers is unfair, and that one government plan covering more people and services would carry high administrative costs of its own.",
+   "sources": [["Heritage Foundation, Jan. 10, 2020", "https://www.heritage.org/node/22681877", true]]}
+ ],
+ "polls": {
+  "who": "KFF Health Tracking Poll", "field": "2026-09-16/2026-09-21", "n": 1328,
+  "question": "Do you favor or oppose having a national health plan, sometimes called Medicare-for-all, in which all Americans would get their insurance from a single government plan?",
+  "favor": 66, "oppose": 34, "by_party": [["Democrats", 84], ["Independents", 72], ["Republicans", 34]],
+  "trend": [["2018-03", 59], ["2019-01", 56], ["2020-10", 53], ["2026-09", 66]],
+  "arguments": [
+   ["guarantee health insurance as a right for all Americans", 76],
+   ["eliminate all premiums and reduce out-of-pocket costs for most", 75],
+   ["eliminate private health insurance companies", 52],
+   ["threaten the current Medicare program", 38],
+   ["require most Americans to pay more in taxes", 35],
+   ["lead to delays in people getting some tests and treatments", 24]
+  ],
+  "sources": [["KFF, Current and Historical Public Opinion on Medicare-for-All, Oct. 6, 2026", "https://www.kff.org/public-opinion/current-and-historical-public-opinion-on-medicare-for-all-and-other-national-health-plan-proposals/", true], ["KFF topline, October 2026 (PDF)", "https://files.kff.org/attachment/topline-kff-health-tracking-poll-october-2026.pdf", true], ["LiveNOW from FOX, Oct. 7, 2026", "https://www.fox9.com/news/americans-favor-medicare-all-poll", false]]
+ },
+ "states": [
+  {"st": "OR", "name": "Oregon", "status": "Plan sent to the legislature", "date": "2026-12",
+   "text": "A nine-member state board created in 2023 (SB 1089) voted 9 to 0 in October 2026 for a universal plan for every resident, with no premiums, deductibles or copays, that could start in 2032 at the earliest. Its report to the legislature puts the yearly cost at about $77.7 billion, $0.6 billion less than Oregon would spend anyway, with savings growing to about $6.6 billion a year. It would be paid for mainly by an employer payroll tax plus a health contribution through the income tax. Lawmakers could act in 2027 or send it to voters.",
+   "sides": "For: board staff and Health Care for All Oregon say everyone pays by what they can afford. Against or doubtful: the Hospital Association of Oregon says the plan keeps much of the broken system; a minority report by three finance committee members called the revenue estimate suspect and saw no realistic way to build the $20 billion reserve. Federal approval is not settled.",
+   "sources": [["Oregon Universal Health Plan Governance Board, 2026 report (PDF)", "https://www.oregon.gov/uhpgb/Documents/reports/2026-UHPGB-legislature-report/2026-report.pdf", true], ["Minority report, Apr. 13, 2026 (PDF)", "https://www.oregon.gov/uhpgb/Documents/board-meetings/2026/20260416/universal-health-minority-report-single-payer-report-final.pdf", true], ["KFF Health News, Oct. 2, 2026", "https://kffhealthnews.org/elections/single-payer-universal-healthcare-debate-midterms-oregon-proposal/", false]]},
+  {"st": "CA", "name": "California", "status": "Bill died", "date": "2026-11-30",
+   "text": "AB 1900, Guaranteed Health Care for All (CalCare), by Assemblymember Ash Kalra and others and sponsored by the California Nurses Association, was introduced Feb. 12, 2026 and died at the desk on Nov. 30, 2026 without a committee vote. Its supporters called the bill a first step; how to pay for a plan costing hundreds of billions of dollars a year was the open question.",
+   "sides": "Earlier CalCare bills stalled over the tax needed to pay for them. Candidates for governor in 2026 argued over how, not whether, to reach single payer, KFF Health News reported.",
+   "sources": [["California Legislature, AB 1900 status", "https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202520260AB1900", true], ["Capital & Main via Times of San Diego, Mar. 9, 2026", "https://timesofsandiego.com/health/2026/03/09/federal-cuts-reviving-california-lawmakers-push-single-payer-health-care/", false], ["KFF Health News, Oct. 2, 2026", "https://kffhealthnews.org/elections/single-payer-universal-healthcare-debate-midterms-oregon-proposal/", false]]},
+  {"st": "NY", "press_only": true, "name": "New York", "status": "Bill debated, not passed", "date": "2026",
+   "text": "Lawmakers are debating the New York Health Act, a single-payer bill. It has not passed both houses.",
+   "sides": null,
+   "sources": [["KFF Health News, Oct. 2, 2026", "https://kffhealthnews.org/elections/single-payer-universal-healthcare-debate-midterms-oregon-proposal/", false], ["Capital & Main via Times of San Diego, Mar. 9, 2026", "https://timesofsandiego.com/health/2026/03/09/federal-cuts-reviving-california-lawmakers-push-single-payer-health-care/", false]]},
+  {"st": "WA", "press_only": true, "name": "Washington", "status": "Commission designing a plan", "date": "2026",
+   "text": "State lawmakers created a commission to design a universal health care plan.",
+   "sides": null,
+   "sources": [["KFF Health News, Oct. 2, 2026", "https://kffhealthnews.org/elections/single-payer-universal-healthcare-debate-midterms-oregon-proposal/", false], ["Governing, Oct. 6, 2026", "https://www.governing.com/policy/states-are-reviving-the-push-for-universal-healthcare", false]]},
+  {"st": "VT", "press_only": true, "name": "Vermont", "status": "Passed in 2011, dropped in 2014", "date": "2014",
+   "text": "Vermont passed a law in 2011 to set up a universal plan. In 2014 Gov. Peter Shumlin dropped it, citing potential economic disruption.",
+   "sides": null,
+   "sources": [["KFF Health News, Oct. 2, 2026", "https://kffhealthnews.org/elections/single-payer-universal-healthcare-debate-midterms-oregon-proposal/", false], ["Third Way memo, Feb. 12, 2026", "https://www.thirdway.org/memo/read-this-before-supporting-medicare-for-all", false]]},
+  {"st": "CO", "press_only": true, "name": "Colorado", "status": "Voters said no in 2016", "date": "2016",
+   "text": "Amendment 69 (ColoradoCare) would have created a state single-payer plan paid for by new taxes. Voters rejected it 79 percent to 21 percent. Earlier state ballot measures for single payer also failed by large margins, in California in 1994 and Oregon in 2002.",
+   "sides": null,
+   "sources": [["Third Way memo, Feb. 12, 2026", "https://www.thirdway.org/memo/read-this-before-supporting-medicare-for-all", false], ["KFF Health News, Oct. 2, 2026", "https://kffhealthnews.org/elections/single-payer-universal-healthcare-debate-midterms-oregon-proposal/", false]]}
+ ],
+ "limits": [
+  "Bills: cosponsor lists come from the GovInfo bill status files and change when members sign on. None of these bills has had a committee vote in this Congress.",
+  "Cost: every estimate here is a model. They differ mainly on how much doctors, hospitals and drug makers would be paid, how much more care people would use once it is free, and which benefits are added. No independent group has scored the 2025 Sanders or Jayapal bill; CBO's 2020 work scored five sample designs, not a bill.",
+  "Money: lobbying reports give one dollar total for all the issues a group lobbied on in a quarter, so the money next to a group that names Medicare for All was not all spent on Medicare for All. A report that lists the bill does not always say for or against; this page shows the stance only when the report writes it.",
+  "PAC money: the health PACs are picked by words in their names and their sponsors' names, so a few may be missed or wrongly included. Only direct gifts to candidates in the 2025 to 2026 cycle are counted, as filed with the FEC by late November 2026. Money from people who work in health care, and from super PACs, is not counted.",
+  "Not yet here: the New York and Washington bill details, Massachusetts and other states' near-universal programs, public option results in Washington, Colorado and Nevada, and how other countries pay for care."
+ ],
+ "sources": [
+  ["GovInfo bill status files (bills and cosponsors)", "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/"],
+  ["Senate lobbying disclosure API (LD-2 reports)", "https://lda.gov/api/v1/filings/"],
+  ["FEC bulk data: PAC summaries, committee master, PAC gifts to candidates (2025-2026)", "https://www.fec.gov/data/browse-data/?tab=bulk-data"],
+  ["congress-legislators (current members)", "https://unitedstates.github.io/congress-legislators/legislators-current.json"]
+ ]
+}

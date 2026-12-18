@@ -1,21 +1,26 @@
 {
  "schema": "theway-local/1",
- "updated_at": "2026-12-02T17:43:37.524487+00:00",
+ "updated_at": "2026-12-17T22:44:28.732278+00:00",
  "states": {
+  "AL": {
+   "counties": 8,
+   "links": 16,
+   "elections": 0
+  },
   "CO": {
    "counties": 37,
    "links": 80,
    "elections": 1
   },
   "FL": {
-   "counties": 6,
-   "links": 12,
-   "elections": 1
+   "counties": 49,
+   "links": 81,
+   "elections": 10
   },
   "NC": {
    "counties": 48,
    "links": 119,
-   "elections": 2
+   "elections": 1
   },
   "OK": {
    "counties": 7,

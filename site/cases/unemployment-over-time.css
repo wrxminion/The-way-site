@@ -1,0 +1,34 @@
+/* Case 85 (unemployment over time): stat tiles and charts. Charts are inline SVG with their own colors, so they also work in the research packet. */
+.essay-body .uot-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 30px}
+.essay-body .uot-stat{border:1px solid #a7f0e94d;border-radius:16px;padding:14px 16px 12px;background:#0a2433}
+.essay-body .uot-num{display:block;font-size:44px;line-height:1.05;font-weight:800;color:#e9ffff;letter-spacing:-.01em}
+.essay-body .uot-key{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:8px;vertical-align:middle}
+.essay-body .uot-k1{background:#338ced}.essay-body .uot-k2{background:#e76624}.essay-body .uot-k3{background:#00a888}
+.essay-body .uot-name{display:block;margin-top:6px;font-weight:700;color:#e9ffff;font-size:15px}
+.essay-body .uot-what{display:block;margin-top:4px;color:#bcd7df;font-size:14px;line-height:1.45}
+.essay-body .uot-fig{margin:22px 0 26px;border:1px solid #c7ffff26;border-radius:14px;overflow:hidden;background:#0a2433}
+.essay-body .uot-fig svg{display:block;width:100%;height:auto}
+.essay-body .uot-fig figcaption{padding:10px 16px 14px;color:#bcd7df;font-size:14px;line-height:1.5}
+.essay-body .uot-narrow{display:none}
+.essay-body .uot-col{fill:#ffffff;fill-opacity:0}
+.essay-body .uot-col:hover{fill-opacity:.07}
+.essay-body .uot-years summary{cursor:pointer;color:#a7f0e9;font-weight:600;margin:6px 0}
+@media (max-width:700px){
+.essay-body .uot-stats{grid-template-columns:1fr}
+.essay-body .uot-num{font-size:40px}
+.essay-body .uot-wide{display:none}
+.essay-body .uot-narrow{display:block}
+}
+@media print{
+.essay-body .uot-stat,.essay-body .uot-fig{background:#fff!important;border:1px solid #888!important}
+.essay-body .uot-num,.essay-body .uot-name{color:#111!important}
+.essay-body .uot-what,.essay-body .uot-fig figcaption{color:#333!important}
+.essay-body .uot-narrow{display:none!important}.essay-body .uot-wide{display:block!important}
+}
+@media (max-width:700px){
+.essay-body td[data-label]::before{content:attr(data-label) ": ";color:#bcd7df;font-weight:400}
+.essay-body .uot-grid table{min-width:0}
+.essay-body .uot-grid thead{display:table-header-group}
+.essay-body .uot-grid tr{display:table-row;padding:0}
+.essay-body .uot-grid td,.essay-body .uot-grid th{display:table-cell;padding:6px 8px;border-bottom:1px solid #c7ffff1a}
+}
