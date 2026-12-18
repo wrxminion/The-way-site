@@ -1,0 +1,68 @@
+/* D319 (Dec 2026): COVID and flu tracker tab (covid-tracker.js). Builds on the lob-, prm-, hc- and food- styles.
+   Line colors (checked for color blindness on this dark background): COVID #c98a2e, flu #47a6e8, RSV #e0709a.
+   Text stays in the normal text colors; color only marks lines, bars and the key. */
+.cv-sec{scroll-margin-top:200px}
+.cv-lead{max-width:860px}
+.cv-stat .lob-stat-n{color:#eefaf6}
+.cv-stat.cv-covid{border-color:#c98a2e}
+.cv-stat.cv-flu{border-color:#47a6e8}
+.cv-stat.cv-rsv{border-color:#e0709a}
+.cv-chart{margin:6px 0 14px;max-width:980px}
+.cv-plot{width:100%;min-height:210px}
+.cv-svg{display:block;max-width:100%;height:auto;touch-action:pan-y}
+.cv-grid{stroke:#1d3a47;stroke-width:1}
+.cv-tick{fill:#91aeb6;font:11px system-ui,sans-serif}
+.cv-endlab{fill:#d9efec;font:600 12px system-ui,sans-serif}
+.cv-line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.cv-end{stroke:#0c1f27;stroke-width:2}
+.cv-cross{stroke:#91aeb6;stroke-width:1;stroke-dasharray:3 3}
+.cv-hit{fill:transparent;cursor:crosshair}
+.cv-shade{fill:#91aeb6;opacity:.12}
+.cv-read{margin:4px 0 0;font-size:12px;color:#d9efec;min-height:1.5em;font-variant-numeric:tabular-nums}
+.cv-key{list-style:none;margin:0 0 4px;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:#d9efec}
+.cv-key li{display:flex;align-items:center;gap:6px}
+.cv-swatch{display:inline-block;width:16px;height:4px;border-radius:2px;border:0 solid transparent}
+.cv-table-wrap{font-size:12px;color:#c6dadd;margin-top:4px}
+.cv-table-wrap summary{cursor:pointer;color:#bfe1dc}
+.cv-table{border-collapse:collapse;font-size:12px;color:#c6dadd}
+.cv-table th,.cv-table td{padding:4px 10px;border-bottom:1px solid #234757;text-align:left;font-variant-numeric:tabular-nums}
+.cv-table thead th{color:#9fc1c6;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.cv-table tbody th{color:#eefaf6;font-weight:500}
+.cv-bars li{grid-template-columns:minmax(120px,280px) minmax(0,1fr) auto}
+.cv-levels{display:flex;flex-direction:column;gap:10px;max-width:760px;margin:6px 0 10px}
+.cv-lev{display:flex;flex-direction:column;gap:4px;font-size:12px;color:#c6dadd}
+.cv-lev-name{color:#eefaf6;font-size:13px}
+.cv-lev-bar{display:flex;height:14px;border-radius:4px;overflow:hidden;gap:2px;background:#0c1f27}
+.cv-lev-bar i{display:block;height:100%}
+.cv-l0{background:#1c3b48}.cv-l1{background:#2f6a78}.cv-l2{background:#5f9aa3}.cv-l3{background:#b99a62}.cv-l4{background:#e0b060}
+.cv-lev-n{color:#91aeb6;font-variant-numeric:tabular-nums}
+.cv-card{gap:6px;min-width:0}
+.cv-amount{font-size:26px}
+.cv-for{color:#bfe1dc}
+.cv-against{color:#f0c987}
+.cv-timeline{list-style:none;margin:10px 0;padding:0 0 0 14px;border-left:2px solid #234757;display:flex;flex-direction:column;gap:14px;max-width:900px}
+.cv-event{position:relative;padding-left:6px;scroll-margin-top:200px}
+.cv-event::before{content:"";position:absolute;left:-21px;top:5px;width:10px;height:10px;border-radius:50%;background:#35aab7}
+.cv-event.on{outline:1px solid var(--mint);outline-offset:4px;border-radius:6px}
+.cv-when{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#9fc1c6}
+.cv-what{display:block;color:#eefaf6;font-size:14px;margin:2px 0 4px}
+.cv-srcs{overflow-wrap:anywhere}
+.cv-link a{color:var(--mint)}
+@media(max-width:600px){
+ .cv-bars li{grid-template-columns:minmax(0,1fr) auto}
+ .cv-bars .food-bar{grid-column:1 / -1;grid-row:2}
+ .cv-amount{font-size:23px}
+}
+.cv-jump{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.cv-jump .lob-chip{text-decoration:none;white-space:nowrap}
+.cv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.cv-kind{color:#86e0c8;overflow-wrap:anywhere}
+.cv-big{font:800 30px/1.05 system-ui,sans-serif;color:var(--mint);font-variant-numeric:tabular-nums}
+.cv-text{margin:0;font-size:13px;line-height:1.5;color:#d9efec}
+.cv-text b{color:#eefaf6}
+.cv-tablewrap{overflow-x:auto;max-width:100%;margin:6px 0 4px}
+.cv-sides{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;margin:8px 0 12px}
+.cv-side{border:1px solid #234757;border-radius:8px;padding:8px 10px;min-width:0}
+.cv-side-h{color:#eefaf6;font-size:13px}
+@media(max-width:600px){.cv-grid{grid-template-columns:minmax(0,1fr)}}
+.cv-bars .food-bar-n{min-width:8.5em}
