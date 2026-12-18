@@ -5,20 +5,45 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="robots" content="noindex">
-<title>Timeline: Intent vs. Outcome | The Way</title>
-<meta name="description" content="A draft timeline that sets what lawmakers said a rule would do next to what the records show happened. Sources on every card.">
+<title>Timeline: pick a date | The Way</title>
+<meta name="description" content="Pick any date since 1789: who was in office, what Congress voted on, which bills became law, and the money and the economy that month. Sources on every card.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/members/waybar.css?v=29">
 <link rel="stylesheet" href="/site-shared.css?v=1">
 <link rel="stylesheet" href="timeline.css?v=2">
+<link rel="stylesheet" href="dates.css?v=1">
 </head>
 <body>
 <header id="waybar" class="waybar"><a class="wb-logo" href="/">The Way</a><nav class="wb-right" aria-label="Sign in"><a class="wb-pill" href="/members/">Sign in</a></nav></header>
 <main class="wrap" id="main">
 <p class="overline">Timeline</p>
-<h1>What they said it would do. What the record shows.</h1>
-<p class="lede">Pick a moment. On the left, the stated goal. On the right, what the records show happened. Neither side is the last word, so every card lists its sources and what we could not check.</p>
+<h1>Pick a date. See who was there and what happened.</h1>
+<p class="lede">Type or pick any day since the first Congress met in 1789. See who held office, what Congress voted on, which bills became law, and the money and the economy that month. Every card names its source.</p>
 <nav class="entry" aria-label="Ways in"><a href="/states/">Map</a><a href="/news/">News</a><a href="/timeline/" aria-current="page">Timeline</a><a href="/cases/">Civics &amp; History</a><a href="/development/">Ledger</a></nav>
+
+<section class="day" id="day" aria-labelledby="day-h">
+<h2 id="day-h">Pick a date</h2>
+<form id="dayform" class="dayform" novalidate>
+<label for="daytext">Type a date</label>
+<div class="dayrow"><input id="daytext" type="text" inputmode="text" autocomplete="off" placeholder="July 2 1964, 7/2/1964 or 1964" maxlength="40"><button class="go" type="submit">Show</button></div>
+<label for="daypick">Or pick one</label>
+<input id="daypick" type="date" min="1789-03-04">
+</form>
+<div class="chips" role="group" aria-label="Some dates to try">
+<button type="button" data-day="today">Today</button>
+<button type="button" data-day="1935-08-14">Social Security Act signed</button>
+<button type="button" data-day="1964-07-02">Civil Rights Act signed</button>
+<button type="button" data-day="2008-10-03">Bank bailout signed</button>
+<button type="button" data-day="2010-03-23">Affordable Care Act signed</button>
+<button type="button" data-day="2017-12-22">2017 tax law signed</button>
+<button type="button" data-day="2021-11-15">Infrastructure law signed</button>
+</div>
+<p class="dnote" id="daynote" role="status"></p>
+<div id="dayout" class="dayout"></div>
+</section>
+
+<h2 class="chap-h">What they said it would do. What the record shows.</h2>
+<p class="lede">Pick a moment. On the left, the stated goal. On the right, what the records show happened. Neither side is the last word, so every card lists its sources and what we could not check.</p>
 <p class="banner" id="status" role="note">Loading…</p>
 <div class="chips" id="chips" role="group" aria-label="Filter events"></div>
 <label class="sr" for="q">Search events</label>
@@ -45,6 +70,6 @@
 <script src="/members/waybar.js?v=79" defer></script>
 <script src="/members/config.js?v=40" defer></script>
 <script src="/members/vendor/supabase-js-2.110.9.js" defer></script>
-<script src="data/data.js?v=2" defer></script><script src="timeline.js?v=3" defer></script>
+<script src="data/data.js?v=2" defer></script><script src="timeline.js?v=3" defer></script><script src="dates.js?v=1" defer></script>
 </body>
 </html>
