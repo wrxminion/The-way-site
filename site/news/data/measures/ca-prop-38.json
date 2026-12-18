@@ -2,6 +2,33 @@
  "schema": "theway-news/1",
  "items": [
   {
+   "id": "2ee607ad8d2dfd4f",
+   "kind": "news",
+   "title": "Lawsuit seeks to overturn Prop 38",
+   "source": "Capitol Weekly",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1GdjR4TTFnVjliaXNvcFpGOUxiWmFFUThqY1p6OUZLYU9sa2VKZEtNMzVxdktBQk5mYkQyZ25DcE91bl9OY0hIenY2aXpEOEhCVmZZNDV5RkpoeHdHQkpUWTEzVXZ2V0Y2UzJXZA?oc=5",
+   "published_at": "2026-12-18",
+   "first_seen_at": "2026-12-18T17:50:36Z",
+   "states": [
+    "ca"
+   ],
+   "places": [],
+   "topics": [],
+   "measures": [],
+   "snapshot": {
+    "status": "not_snapped"
+   },
+   "status": "Unchecked",
+   "about": [
+    {
+     "id": "ca-prop-38",
+     "kind": "measure",
+     "label": "Proposition 38: Immunology research bond: $8.4 billion in borrowing for immune-system medical research, California",
+     "page": "guide-ca/measures/prop-38.html"
+    }
+   ]
+  },
+  {
    "id": "bd04938fee2a6c6f",
    "kind": "news",
    "title": "Foes of Prop. 38 sue California to halt billions from flowing to nonprofit funded by measure’s backer",
@@ -812,5 +839,5 @@
    ]
   }
  ],
- "generated_at": "2026-12-17T22:00:44Z"
+ "generated_at": "2026-12-18T18:00:30Z"
 }
