@@ -8,6 +8,12 @@ const dateText=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'')?new Date(s+'T12:00:00Z').toL
 const mon=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'')?new Date(s+'T12:00:00Z').toLocaleDateString('en-US',{timeZone:'UTC',month:'long',year:'numeric'}):'Undated';
 const timeDay=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'')?String(parseInt(s.slice(8,10),10)):'—';
 const norm=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+// D330: a name on a filing that is plainly a government office goes with Departments and agencies, not with Other.
+// 'agency' = a federal office named in full (for example NATIONAL SCIENCE FOUNDATION, US TREASURY, US POSTAL SERVICE);
+// 'gov' = a state or city tax, revenue or election office, or a federal-sounding name with a state on it (D294: not proven federal).
+const GOV_FED=/^(NATIONAL SCIENCE FOUNDATION|FEDERAL ELECTION COMMISSION|INTERNAL REVENUE SERVICES? - DEPARTMENT OF THE TREASURY|(U\.?S\.? |UNITED STATES )(TREASURY|POSTAL SERVICE|MARSHALS SERVICE|POSTMASTER)( - DC)?|(U\.?S\.? )?DEPARTMENT OF (THE )?TREASURY( IRS)?)$/;
+const GOV_LOCAL=/\bDEPARTMENT OF (REVENUE|TAXATION|TAXES|FINANCE|TAX AND FEE ADMINISTRATION|TREASURY|STATE|THE TREASURY)\b|\bETHICS COMMISSION$/;
+const govKind=nm=>{const n=String(nm||'').toUpperCase().trim();if(!n||/\bPAC\b|\bINC\b|\bLLC\b|AGENCY$/.test(n))return '';return GOV_FED.test(n)&&!/\([A-Z]{2}\)$/.test(n)?'agency':GOV_LOCAL.test(n)||/^DEPARTMENT OF .+\([A-Z]{2}\)$/.test(n)?'gov':''};
 const safeUrl=url=>/^https:\/\/[^\s<>"']+$/i.test(url||'')?url:'';
 const stName={AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',FL:'Florida',GA:'Georgia',HI:'Hawaii',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming'};
 const byState={};RESEARCH.ballots.forEach(b=>(byState[b.state]??=[]).push(b));
@@ -67,7 +73,7 @@ function stateTotals(c){const M=RESEARCH.meta.mi||{},T=RESEARCH.transactions.fil
  +(paid.length?`<span class="mt-ftm-note">Largest payments${link(M.expenditures_url,'state filings')}</span><ul class="mt-ftm-rep">${paid.map(li).join('')}</ul>`:'')}
 function money_(v){return new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(num(v))}
 function outcomeColor(mid){const o=measureOutcome[mid];return o&&o.status==='passed'?'#3ddc84':o&&o.status==='failed'?'#ff6b6b':null}
-fetch('measure-results.json?t='+Math.floor(Date.now()/60000),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(map=>{if(!map||!map.measures)return;
+fetch('/money-trail/measure-results.json?t='+Math.floor(Date.now()/60000),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(map=>{if(!map||!map.measures)return;
  const files={};Object.entries(map.measures).forEach(([mid,e])=>{if(e.guide)measureGuide[mid]=e.guide;if(/^[a-z0-9-]+\.json$/.test(e.file||''))(files[e.file]=files[e.file]||[]).push([mid,e.contest])});
  return Promise.all(Object.entries(files).map(([f,list])=>fetch('/results/data/'+f+'?t='+Math.floor(Date.now()/60000),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{if(!d)return;
   list.forEach(([mid,id])=>{const c=(d.contests||[]).find(k=>k.id===id);if(c)measureOutcome[mid]=readOutcome(c,d)})})))}).catch(()=>null).then(()=>{if(view==='network')renderGraph();if(selected&&selected.record_kind==='ballot')details(selected)});
@@ -94,9 +100,15 @@ function getTitle(e){if(e.record_kind==='transaction')return `${e.source_name} �
 // The name of what is selected, shown first and in bold at the top of the inspector: a line reads 'FROM to TO', a dot reads its name.
 function selName(e){if(e.record_kind==='ballot')return `${measureName(e)}: ${e.short_title}`;if(e.record_kind==='entity')return e.name||'';const f=e.source_name||e.from_name,t=e.recipient_name||e.to_name;if(f||t)return `${f||'Unknown'} to ${t||'Unknown'}`;return getTitle(e);}
 function kindLabel(e){if(e.record_kind==='entity'&&e.web&&e.web.law)return 'Federal law followed on this page';return e.record_kind==='entity'?'Organization in the money web':e.record_kind==='transaction'?(e.evidence_tier==='fec_filing'?'FEC filing record':e.evidence_tier==='state_filing'?'Michigan state filing record':'Itemized finance record'):e.record_kind==='ballot'?'Statewide ballot event':e.record_kind==='reported'?'Reported disclosure · NOT a unique transfer':'Research graph connection · mixed evidence'}
+// D330: a transaction's own date and the date of the report it is on are kept apart. "Report filed" is shown only when
+// the record says it; "FEC processed" comes from the FEC image number in the filing link, whose first eight digits are
+// the date the FEC scanned or processed the page (fec.gov, "FEC moves to 18-digit image indexing system").
+const txDateWord=k=>/receipt|received/i.test(k||'')?'received':/disbursement|expenditure/i.test(k||'')?'paid':/added together/i.test(k||'')?'latest of the lines added together':'';
+function txDates(e){const o={tx:e.transaction_date||'',word:txDateWord(e.date_kind),filed:'',img:''};const m=/\((\d{4}-\d\d-\d\d)\)/.exec(e.amendment_status||'');if(m)o.filed=m[1];const i=/fecimg\/\?(\d{4})(\d\d)(\d\d)\d{10}(?!\d)/.exec(e.filing_url||'');if(i)o.img=i[1]+'-'+i[2]+'-'+i[3];return o}
+function txDatesLine(e){const d=txDates(e);if(!d.tx)return '';const p=[`Transaction date${d.word?' ('+escapeHtml(d.word)+')':''}: ${dateText(d.tx)}`];if(d.filed)p.push(`Report filed: ${dateText(d.filed)}`);else if(d.img)p.push(`FEC processed: ${dateText(d.img)}`);return `<div class="event-dates">${p.join(' · ')}</div>`}
 function eventMarkup(e){let active=selected&&selected.event_id===e.event_id,kind=e.record_kind;let label=kind==='ballot'?e.state+' · statewide':e.evidence_tier==='fec_filing'?'US · FEC filing':e.evidence_tier==='state_filing'?'MI · state filing':(stateOf(e)==='US'?'US / context unresolved':stateOf(e));
  const sub=kind==='transaction'?(e.activity_type||'Filed transaction'):(kind==='ballot'?`${dateText(e.election_date)} · ${e.source_status||'Official record'}`:`Report date ${dateText(e.date)} · transfer date not verified`);
- return `<div class="timeline-item ${kind}"><div class="event-date">${timeDay(e.event_date)}</div><div class="rail"></div><button class="event-card ${active?'selected':''}" data-event="${escapeHtml(e.event_id)}" aria-label="Inspect ${escapeHtml(getTitle(e))}"><div class="event-top"><span class="event-kind ${kind}">${kindLabel(e)}</span>${kind!=='ballot'?`<span class="event-amount">${shortMoney(e.amount_usd)}</span>`:''}</div><div class="event-title">${escapeHtml(getTitle(e))}</div><div class="event-sub">${escapeHtml(sub.replace(/_/g,' '))}</div><div class="event-foot"><span class="chip">${escapeHtml(label)}</span>${kind==='transaction'?'<span class="chip green">Source-linked itemized</span>':kind==='ballot'?'<span class="chip amber">Finance review incomplete</span>':'<span class="chip amber">Non-additive · observed</span>'}</div></button></div>`}
+ return `<div class="timeline-item ${kind}"><div class="event-date">${timeDay(e.event_date)}</div><div class="rail"></div><button class="event-card ${active?'selected':''}" data-event="${escapeHtml(e.event_id)}" aria-label="Inspect ${escapeHtml(getTitle(e))}"><div class="event-top"><span class="event-kind ${kind}">${kindLabel(e)}</span>${kind!=='ballot'?`<span class="event-amount">${shortMoney(e.amount_usd)}</span>`:''}</div><div class="event-title">${escapeHtml(getTitle(e))}</div><div class="event-sub">${escapeHtml(sub.replace(/_/g,' '))}</div>${kind==='transaction'?txDatesLine(e):''}<div class="event-foot"><span class="chip">${escapeHtml(label)}</span>${kind==='transaction'?'<span class="chip green">Source-linked itemized</span>':kind==='ballot'?'<span class="chip amber">Finance review incomplete</span>':'<span class="chip amber">Non-additive · observed</span>'}</div></button></div>`}
 function renderTimeline(){const a=filtered(),shown=a.slice(0,visible);let month='',html='';for(let e of shown){const m=mon(e.event_date);if(m!==month){month=m;html+=`<div class="month-label">${escapeHtml(m)}</div>`}html+=eventMarkup(e)}
  if(!shown.length)html='<div class="empty">No records match these filters. Try a broader state, date, or name.</div>';
  if(a.length>visible)html+=`<button class="load-more" id="load-more">Load ${Math.min(30,a.length-visible)} more records · ${a.length-visible} remaining</button>`;
@@ -130,7 +142,7 @@ function fecTotalsBox(e){const c=fecCommitteeTotals(e);if(!c)return '';const T=c
 function details(e){if(!e)return;let kind=e.record_kind||'graph';let h=`<h2 class="mt-selected">${escapeHtml(selName(e))}</h2><span class="event-kind ${kind}">${escapeHtml(kindLabel(e)||'Graph connection')}</span>`+(kind==='ballot'?outcomeBox(e.measure_id)+ftmBlock(e):'');
  if(kind==='transaction'){
  h+=`<div class="event-amount mt-big">${money(e.amount_usd)}</div>`;
- h+=datum('Reported transaction date',dateText(e.transaction_date))+datum('Date semantics',e.date_kind)+datum('Source',e.source_name)+datum('Recipient',e.recipient_name)+datum('Source entity ID',e.source_entity_id)+datum('Recipient entity ID',e.recipient_entity_id)+datum('Election cycle',e.cycle)+datum('Jurisdiction / attribution',e.jurisdiction)+datum('Filing classification',e.activity_type)+datum('Confidence as recorded',e.confidence)+datum('Amendment status',e.amendment_status)+datum('Filing identifier',e.filing_id);
+ {const dd=txDates(e);h+=datum('Reported transaction date',dateText(e.transaction_date)+(dd.word?' ('+dd.word+')':''))+(dd.filed?datum('Report filed',dateText(dd.filed)):'')+(dd.img&&!dd.filed?datum('FEC processed the filing (from its image number)',dateText(dd.img)):'')}h+=datum('Date semantics',e.date_kind)+datum('Source',e.source_name)+datum('Recipient',e.recipient_name)+datum('Source entity ID',e.source_entity_id)+datum('Recipient entity ID',e.recipient_entity_id)+datum('Election cycle',e.cycle)+datum('Jurisdiction / attribution',e.jurisdiction)+datum('Filing classification',e.activity_type)+datum('Confidence as recorded',e.confidence)+datum('Amendment status',e.amendment_status)+datum('Filing identifier',e.filing_id);
  h+=sourceButton(e.filing_url);
  h+=(e.evidence_tier==='state_filing'?`<div class="detail-caution">This line comes from a Michigan campaign finance report on the state's MiTN public search. The search has no link for each line: open it, enter the Committee ID shown above, and look for the item number. It shows one reported gift or payment, not where the money was used in the end. No connection implies wrongdoing.</div>`:e.evidence_tier==='fec_filing'?`<div class="detail-caution">This line comes from the FEC's public data and links to the page of the filing. It shows one reported payment, not where the money was used in the end. No connection implies wrongdoing.</div>`:`<div class="detail-caution">The archive labels this an itemized transaction. Classification may not establish federal independent expenditure status or ultimate state/ballot use. Source claims have not all been re-fetched in this build.</div>`)+datum('Research note',e.notes);
  h+=`<button class="detail-action" id="to-graph">Explore this relationship in network</button>`;
@@ -153,7 +165,7 @@ function details(e){if(!e)return;let kind=e.record_kind||'graph';let h=`<h2 clas
  const bt=$('#to-graph');if(bt)bt.addEventListener('click',()=>{graphHub=e.source_name;setView('network');$('#hub').value=graphHub;renderGraph()});
 }
 function pick(e){selected=e;details(e);if(view==='timeline')renderTimeline();if(window.innerWidth<=1250)$('#detail-panel').classList.add('open')}
-function setView(v){view=v;$$('[data-view]').forEach(b=>{const active=b.dataset.view===v;b.classList.toggle('active',active);b.setAttribute('aria-selected',active)});$('#timeline-view').hidden=v!=='timeline';$('#network-view').hidden=v!=='network';$('#states-view').hidden=v!=='states';$('#feed-title').textContent=v==='timeline'?'The chronological trail':v==='network'?'Money Web':'The 50-state tracker';$('#feed-tools').hidden=v!=='timeline';
+function setView(v){view=v;$$('[data-view]').forEach(b=>{const active=b.dataset.view===v;b.classList.toggle('active',active);b.setAttribute('aria-selected',active)});$('#timeline-view').hidden=v!=='timeline';$('#network-view').hidden=v!=='network';$('#states-view').hidden=v!=='states';$('#feed-title').textContent=v==='timeline'?'Transactions':v==='network'?'Money Web':'The 50-state tracker';$('#feed-tools').hidden=v!=='timeline';
  if(v==='timeline')renderTimeline();if(v==='network'){renderGraph()}if(v==='states'){renderStates()}
  if(v!=='timeline')$('#feed-sub').textContent=v==='network'?'Entity links kept separate by ID and evidence tier':'No state is marked fully researched';
 }
@@ -239,7 +251,7 @@ function makeNetwork(){let edges=settings.includeContext?[...networkVerified,...
  const fh=norm(e.from_name)===f,th=norm(e.to_name)===f;if(fh)hub.ids.add(a);if(th)hub.ids.add(b);
  if(s){if(fh&&th){hub.sameAmt+=amt;hub.sameN++}else if(th){hub.inAmt+=amt;hub.inN++}else{hub.outAmt+=amt;hub.outN++}}else if(rp){hub.rep+=amt;hub.repN++;hub.repMax=Math.max(hub.repMax,amt)}}
  for(const n of nodes.values())n.tot=tot[n.id]||{item:0,itemN:0,in:0,inN:0,out:0,outN:0,rep:0,repN:0,repMax:0};
- return {edges:display,nodes:[...nodes.values()],total:edges.length,hub,web2:web2Links(pool,nodes,f)};}
+ return {edges:display,nodes:[...nodes.values()],total:edges.length,hub,web2:web2Links(pool,nodes,f),omitted:edges.slice(85)/* D330: listed under the web */};}
 // D239: second-level links. Frank: the web looked like one point with spokes, so the names the center's neighbors are
 // linked to are drawn too, lighter, one ring further out. Only lines that pass the same filters count. A neighbor is
 // matched by its own ID (or its reported name and place when it has no ID), never by a look-alike name, so distinct IDs
@@ -432,6 +444,7 @@ $('#filter-toggle').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key==='
     // upcoming bills are on the Money web and Get Involved, so none of them shows in the Other tracker (it was the Organization tracker).
     if (/^(company|media company|media outlet|media owner|upcoming bill)$/i.test(t) || e.nonprofit_ein) return null;
     if (/municipal_public_body|election authority|federal agency|federal court/i.test(t)) return 'departments';
+    if (!isPac(e) && govKind(e.legal_or_reported_name)) return 'departments'; // D330
     if (/candidate_named|member_of_congress|supreme_court_justice|president_of_the_united_states|media_owner_person|person who gave/i.test(t) || looksPerson(e.legal_or_reported_name)) return 'people';
     // D290: political action committees get their own PAC tracker: the type the FEC or the state gives says PAC (PAC, Super PAC,
     // Hybrid PAC, company or union PAC, state PAC), or the name has the word PAC. Campaigns and parties have their own trackers (D292).
@@ -996,6 +1009,7 @@ $('#filter-toggle').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key==='
     for (const ty of t.types) { const k = typeKind(ty); if (k && (!best || order.indexOf(k) < order.indexOf(best))) best = k; }
     if ([...t.types].some(ty => /candidate_named/i.test(ty)) || looksPerson2(nm)) return 'person';
     // "Donor" and "payee" only say how a name showed up on a filing, so plain words in the name (YES ON, SEIU, PAC) win over them.
+    { const gk = govKind(up); if (gk && (!best || best === 'donor' || best === 'payee' || best === 'nonprofit')) return gk; } // D330
     if (!best || best === 'donor' || best === 'payee') return nameKind(up) || best || 'other';
     return best;
   };
@@ -1047,22 +1061,30 @@ $('#filter-toggle').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key==='
   // Search: any name with a line in the web. Words can be in any order. Best matches first, then the largest.
   if (box && list) {
     const names = [...info.values()].map(t => t.name);
+    // D330: each result says what kind of name it is, where, and its official ID when the data has one, and an ID finds it too.
+    const entOf = new Map(); RESEARCH.entities.forEach(x => { const k = norm(x.legal_or_reported_name); if (k && !entOf.has(k)) entOf.set(k, x); });
+    const kindLabel = k => { const r = KINDS.find(x => x[0] === k); return r ? r[1].replace(/\s*\(.*\)$/, '') : ''; };
+    const idOf = nm => { const x = entOf.get(norm(nm)); return x ? String(x.registry_identifier || (/^fec:(C\d+)/.exec(x.entity_id || '') || [])[1] || '') : ''; };
+    const jurOf = nm => { const x = entOf.get(norm(nm)); const j = x ? String(x.jurisdiction || '') : ''; return /^[A-Z]{2}$/.test(j) ? (j === 'US' ? 'Federal' : (stName[j] || j)) : ''; };
+    const facts = nm => [kindLabel(kindOf(nm)), jurOf(nm), idOf(nm)].filter(Boolean).join(' · ');
+    const idKey = new Map(names.map(nm => [nm, idOf(nm).toUpperCase()]));
     let hits = [], active = -1;
     const close = () => { list.hidden = true; list.replaceChildren(); hits = []; active = -1; box.setAttribute('aria-expanded', 'false'); };
     const show = () => {
       const q = box.value.trim().toUpperCase(), words = q.split(/\s+/).filter(Boolean);
       if (q.length < 2) return close();
       hits = names.map(nm => ({ nm, lab: hubLabel(nm).toUpperCase() }))
-        .filter(x => words.every(w => x.lab.includes(w) || x.nm.toUpperCase().includes(w)))
+        .filter(x => words.every(w => x.lab.includes(w) || x.nm.toUpperCase().includes(w) || (idKey.get(x.nm) || '').includes(w)))
         .sort((a, b) => (b.lab.startsWith(q) - a.lab.startsWith(q)) || (sizeOf(b.nm).v - sizeOf(a.nm).v) || a.lab.localeCompare(b.lab))
-        .slice(0, 8).map(x => x.nm);
+        .slice(0, 12).map(x => x.nm);
       list.replaceChildren();
       if (!hits.length) { const d = document.createElement('div'); d.className = 'mt-web-none'; d.textContent = 'No name in the web matches.'; list.append(d); }
       hits.forEach((nm, i) => {
         const b = document.createElement('button'); b.type = 'button'; b.className = 'mt-web-hit'; b.id = 'web-hit-' + i; b.setAttribute('role', 'option');
         const n1 = document.createElement('span'); n1.className = 'mt-web-hit-name'; n1.textContent = hubLabel(nm);
         const n2 = document.createElement('span'); n2.className = 'mt-web-hit-size'; n2.textContent = sizeText(nm) + ' · ' + linksOf(nm) + (linksOf(nm) === 1 ? ' connection' : ' connections');
-        b.append(n1, n2);
+        const n3 = document.createElement('span'); n3.className = 'mt-web-hit-facts'; n3.textContent = facts(nm);
+        b.append(n1, n3, n2);
         b.addEventListener('click', () => { go(nm); box.value = ''; close(); });
         list.append(b);
       });
@@ -1106,7 +1128,7 @@ $('#filter-toggle').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key==='
   function urlOf(s) {
     const u = new URLSearchParams(location.search);
     ['view', 'hub', 'full'].forEach(k => u.delete(k));
-    u.set('view', s.view);
+    u.set('view', s.view === 'timeline' ? 'transactions' : s.view);
     if (s.hub) u.set('hub', s.hub);
     if (s.full) u.set('full', '1');
     return location.pathname + '?' + u.toString() + location.hash;

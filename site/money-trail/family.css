@@ -60,3 +60,21 @@
  .fam-name{font-size:17px}
  .fam-time,.fam-says{padding-left:16px}
 }
+/* D330: money, decisions and statements side by side (family-tracker.js, #fam-sync). */
+.fam-sync-grid{display:grid;gap:0;border:1px solid var(--edge);border-radius:12px;overflow:hidden;margin-top:8px}
+.fam-sync-row{display:grid;grid-template-columns:110px repeat(3,minmax(0,1fr));border-top:1px solid #1d3a48}
+.fam-sync-headrow{border-top:0;background:#0f2d3c;position:sticky;top:0;z-index:1}
+.fam-sync-h{padding:8px 10px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass);font-weight:750}
+.fam-sync-month{padding:10px;font-weight:700;font-size:13px;color:var(--text)}
+.fam-sync-cell{padding:8px 10px;border-left:1px solid #1d3a48;display:flex;flex-direction:column;gap:8px;min-width:0}
+.fam-sync-item{font-size:13px;line-height:1.45;color:var(--muted)}
+.fam-sync-item .fam-ttext{color:var(--text)}
+.fam-sync-lane{display:none;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--brass);font-weight:750}
+.fam-sync-entry{display:block;font-size:12px;margin-top:2px}
+.fam-sync-money{background:#12301f33}.fam-sync-decision{background:#1b2d4a33}.fam-sync-said{background:#3a2d1433}
+@media(max-width:760px){
+ .fam-sync-row{grid-template-columns:1fr}.fam-sync-headrow{display:none}
+ .fam-sync-cell{border-left:0;padding:4px 10px}.fam-sync-cell:empty{display:none}
+ .fam-sync-lane{display:inline}
+ .fam-sync-month{padding:10px 10px 2px;color:var(--mint)}
+}
