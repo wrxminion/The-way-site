@@ -1,0 +1,14 @@
+/* Election Study pages built from the 2026 voter guide entries */
+.cs .glance{border:1px solid #3a6f80;border-radius:8px;padding:6px 18px 12px;background:rgba(23,107,133,.12);margin:12px 0}
+.cs .glance h3{margin:16px 0 6px}
+.cs .yesno{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.cs .yesno>div{border:1px solid #b1eff12b;border-radius:12px;padding:14px 16px;background:rgba(5,27,40,.7)}
+.cs .yesno b{font-size:12px;letter-spacing:.2em;color:#a7f0e9}
+.cs .yesno p{margin:6px 0 0}
+.cs ul.sourced li{margin-bottom:8px}
+.cs blockquote.ballot{margin:10px 0 14px;padding:18px 20px;background:#f2efe4;color:#1b1d1f;border-radius:6px;font:15px/1.55 Georgia,serif;white-space:pre-line}
+.cs details summary{cursor:pointer;font-weight:600;margin:8px 0}
+.cs .note.warn{border:2px solid #b45309;padding:12px 14px;border-radius:8px;margin:14px 0}
+.cs p.meta{color:#bcd7df}
+.cs .news-own{display:none}
+@media (max-width:820px){.cs .yesno{grid-template-columns:1fr}}
