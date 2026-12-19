@@ -1,0 +1,21 @@
+/* Cases 86 (education) and 87 (literacy): stat tiles and charts. Charts are inline SVG with their own colors, so they also work in the research packet. */
+.essay-body .edl-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 30px}
+.essay-body .edl-stat{border:1px solid #a7f0e94d;border-radius:16px;padding:14px 16px 12px;background:#0a2433}
+.essay-body .edl-num{display:block;font-size:42px;line-height:1.05;font-weight:800;color:#e9ffff;letter-spacing:-.01em}
+.essay-body .edl-name{display:block;margin-top:6px;font-weight:700;color:#e9ffff;font-size:15px}
+.essay-body .edl-what{display:block;margin-top:4px;color:#bcd7df;font-size:14px;line-height:1.45}
+.essay-body .edl-fig{margin:22px 0 26px;border:1px solid #c7ffff26;border-radius:14px;overflow:hidden;background:#0a2433}
+.essay-body .edl-fig svg{display:block;width:100%;height:auto}
+.essay-body .edl-fig figcaption{padding:10px 16px 14px;color:#bcd7df;font-size:14px;line-height:1.5}
+.essay-body .edl-col{fill:#ffffff;fill-opacity:0}
+.essay-body .edl-col:hover{fill-opacity:.07}
+.essay-body .edl-years summary{cursor:pointer;color:#a7f0e9;font-weight:600;margin:6px 0}
+@media (max-width:700px){
+.essay-body .edl-stats{grid-template-columns:1fr}
+.essay-body .edl-num{font-size:38px}
+}
+@media print{
+.essay-body .edl-stat,.essay-body .edl-fig{background:#fff!important;border:1px solid #888!important}
+.essay-body .edl-num,.essay-body .edl-name{color:#111!important}
+.essay-body .edl-what,.essay-body .edl-fig figcaption{color:#333!important}
+}
