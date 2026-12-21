@@ -2,6 +2,33 @@
  "schema": "theway-news/1",
  "items": [
   {
+   "id": "1ddf5ce060eeb02c",
+   "kind": "news",
+   "title": "California Proposition 38 funding fight lands in court",
+   "source": "KCRA",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQLWVtUnBtaWIxelEtcjRjel9NT1NzREE2MUl5QWhpZkZ6NWJneFREM1VfSi1FenpDdU5fbGp0V3dseGhzZ0s2ejdnbVYwaG15elpGdG96SzBrNHFnZWktSUtiZTVaNk8yaW1FeE1mUzZ2Mmo0NWEzVS1MbC1PX0NNaGpObFlYWnU4NXZkSlB3?oc=5",
+   "published_at": "2026-12-21",
+   "first_seen_at": "2026-12-21T05:51:35Z",
+   "states": [
+    "ca"
+   ],
+   "places": [],
+   "topics": [],
+   "measures": [],
+   "snapshot": {
+    "status": "not_snapped"
+   },
+   "status": "Unchecked",
+   "about": [
+    {
+     "id": "ca-prop-38",
+     "kind": "measure",
+     "label": "Proposition 38: Immunology research bond: $8.4 billion in borrowing for immune-system medical research, California",
+     "page": "guide-ca/measures/prop-38.html"
+    }
+   ]
+  },
+  {
    "id": "2ee607ad8d2dfd4f",
    "kind": "news",
    "title": "Lawsuit seeks to overturn Prop 38",
@@ -839,5 +866,5 @@
    ]
   }
  ],
- "generated_at": "2026-12-18T18:00:30Z"
+ "generated_at": "2026-12-21T06:06:31Z"
 }
