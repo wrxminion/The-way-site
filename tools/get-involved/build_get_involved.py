@@ -37,7 +37,7 @@ MEMBERS = os.path.join(SITE, 'government', 'congress', 'members')
 SITE_URL = 'https://michiinstitute.com'
 WAYBAR_JS = '79'
 WAYBAR_CSS = '29'
-GI_CSS = '2'
+GI_CSS = '3'
 GI_JS = '2'
 WEB_V = 'd282'
 
@@ -771,19 +771,35 @@ def dates_index(data):
 
 
 
+def votes_card_text(data, nh, ns, today=None):
+    """The Upcoming votes card, from upcoming.json (D330): the week and the check date come from the data, never typed in."""
+    week = data['house'].get('week') or data['house']['days'][0]['label']
+    checked = nice_date(data['checked'])
+    today = today or datetime.date.today()
+    start = None
+    m = re.search(r'([A-Z][a-z]+ \d{1,2}, \d{4})', week)
+    if m:
+        try:
+            start = datetime.datetime.strptime(m.group(1), '%B %d, %Y').date()
+        except ValueError:
+            start = None
+    w = week[0].lower() + week[1:]
+    if start and start + datetime.timedelta(days=6) < today:
+        return ('The last schedule we checked (%s) listed %d House bills and %d Senate votes for the %s. That week has passed, and the next schedule goes up here once we check it. '
+                'Every bill has its own page with what it does, who sponsors it and the official records.' % (checked, nh, ns, w))
+    return ('%d House bills and %d Senate votes are on the schedule for the %s (last checked %s), each with a countdown. '
+            'Every bill has its own page with what it does, who sponsors it and the official records.' % (nh, ns, w, checked))
+
+
 def landing(data, bills):
     checked = nice_date(data['checked'])
     nh = sum(len(d['items']) for d in data['house']['days'])
     ns = sum(len(d['items']) for d in data['senate']['days'])
     cards = [
-        ('Congress', 'Upcoming votes', '%d House bills and %d Senate votes are on the schedule for the week of November 16, 2026, each with a countdown. Every bill has its own page with what it does, who sponsors it and the official records.' % (nh, ns),
-         'bills/', 'See upcoming votes'),
-        ('Your voice', 'Contact Your Senator', 'Pick an issue and where you stand, and build a letter to your senators with sourced facts. Copy it, then send it through their contact form or call their office.',
-         'contact-your-senator/', 'Write to your senators'),
-        ('Your voice', 'Contact Your Representative', 'The same letter and call script writer for your member of the House. First issue: should Hakeem Jeffries lead House Democrats as Speaker? Yes or no, with sourced facts on both sides.',
-         'contact-your-representative/', 'Write to your House member'),
-        ('Your voice', 'Contact your representatives', 'Phone numbers, contact forms and websites for your two senators and your member of the House, state by state.',
-         'reps.html', 'Find your representatives'),
+        ('Congress', 'Upcoming votes', votes_card_text(data, nh, ns), 'bills/', 'See upcoming votes'),
+        # D330 (Frank, Dec 18 2026): one contact card instead of three that looked the same. All three pages stay, one link each.
+        ('Your voice', 'Contact your members of Congress', 'Write to your two senators or your member of the House: pick an issue and where you stand, and get a letter and call script with sourced facts. Or look up their phone numbers, contact forms and websites, state by state.',
+         [('contact-your-senator/', 'Write to your senators'), ('contact-your-representative/', 'Write to your House member'), ('reps.html', 'Find phone numbers')], None),
         ('Court records', 'Free court records', 'Federal court records are public, but reading them on PACER costs 10 cents a page, rising to 12 cents on January 1, 2027. See the bill to make them free, both sides, and free ways to read records now.',
          'dates/free-court-records.html', 'See the court records page'),
         ('Public records', 'We wish we had this', 'Records that are hidden or hard to get, like police settlement payouts, dark money donors and where earmarks went. Each has a fact you can check and a button to ask your representatives for it.',
@@ -802,8 +818,13 @@ def landing(data, bills):
     out.append('<section class="gv-sec"><div class="gw-grid gi-cards">')
     for eb, h, p, href, cta in cards:
         cls = 'gw-card' + ('' if href else ' gi-soon')
-        out.append('<article class="%s"><p class="gw-eyebrow">%s</p><h2>%s</h2><p>%s</p>%s</article>' % (
-            cls, e(eb), e(h), e(p), ('<a class="gv-open" href="%s">%s →</a>' % (e(href), e(cta))) if href else '<p class="gi-badge">Coming later</p>'))
+        if isinstance(href, list):
+            act = '<ul class="gi-open-list">%s</ul>' % ''.join('<li><a class="gv-open" href="%s">%s →</a></li>' % (e(u), e(t)) for u, t in href)
+        elif href:
+            act = '<a class="gv-open" href="%s">%s →</a>' % (e(href), e(cta))
+        else:
+            act = '<p class="gi-badge">Coming later</p>'
+        out.append('<article class="%s"><p class="gw-eyebrow">%s</p><h2>%s</h2><p>%s</p>%s</article>' % (cls, e(eb), e(h), e(p), act))
     out.append('</div></section>')
     by = {b['number']: b for b in bills}
     out.append('<section class="gv-sec"><h2>This week in Congress</h2><ul class="gi-bills">')

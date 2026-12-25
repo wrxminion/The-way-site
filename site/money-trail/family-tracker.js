@@ -136,6 +136,39 @@
     const bq = el('p', 'bud-small'); bq.append(el('b', null, F.ballroom.says.who + ': '), document.createTextNode(F.ballroom.says.text + ' ')); links(bq, F.ballroom.says); bs.append(bq);
     area.append(bs);
 
+    // D330: every entry's dated lines in one timeline, in three lanes side by side: Money (something given), Decision
+    // (something the government did) and Said (a statement). Each line links to its source and to its entry below.
+    const sync = section('Timeline: money, decisions and statements side by side', 'fam-sync'); sync.id = 'fam-sync';
+    sync.append(el('p', 'bud-small', 'All entries, oldest first. Lines in the same row happened in the same month. A line next to another does not mean one caused the other. Lines marked Primary record link to the official record.'));
+    const all = []; F.entries.forEach(e => (e.timeline || []).forEach(t => { if (TIME[t.kind] && /^\d{4}-\d\d/.test(t.date || '')) all.push({ e, t }); }));
+    all.sort((a, b) => a.t.date < b.t.date ? -1 : a.t.date > b.t.date ? 1 : 0);
+    const grid = el('div', 'fam-sync-grid'); grid.setAttribute('role', 'table'); grid.setAttribute('aria-label', 'Money, decisions and statements by month');
+    const hr = el('div', 'fam-sync-row fam-sync-headrow'); hr.setAttribute('role', 'row');
+    ['Month', 'Money', 'Decision', 'Said'].forEach(h => { const c = el('div', 'fam-sync-h', h); c.setAttribute('role', 'columnheader'); hr.append(c); });
+    grid.append(hr);
+    const byMonth = new Map(); all.forEach(x => { const m = x.t.date.slice(0, 7); if (!byMonth.has(m)) byMonth.set(m, []); byMonth.get(m).push(x); });
+    byMonth.forEach((xs, m) => {
+      const r = el('div', 'fam-sync-row'); r.setAttribute('role', 'row');
+      const mc = el('div', 'fam-sync-month', day(m)); mc.setAttribute('role', 'rowheader'); r.append(mc);
+      ['money', 'decision', 'said'].forEach(k => {
+        const c = el('div', 'fam-sync-cell fam-sync-' + k); c.setAttribute('role', 'cell');
+        xs.filter(x => x.t.kind === k).forEach(({ e, t }) => {
+          const it = el('div', 'fam-sync-item');
+          it.append(el('span', 'fam-sync-lane', TIME[k] + ' · '), el('b', 'fam-date', day(t.date)));
+          if (t.primary) it.append(el('span', 'fam-prim', 'Primary record'));
+          it.append(el('span', 'fam-ttext', ' ' + t.text + ' '));
+          links(it, t);
+          const to = el('a', 'fam-sync-entry', e.title + ' ↓'); to.href = '#family-' + e.slug;
+          to.addEventListener('click', ev => { ev.preventDefault(); kind = 'all'; query = ''; draw(); const c2 = document.getElementById('family-' + e.slug); if (c2) c2.scrollIntoView({ block: 'start' }); });
+          it.append(to); c.append(it);
+        });
+        r.append(c);
+      });
+      grid.append(r);
+    });
+    sync.append(grid);
+    area.append(sync);
+
     const cs = section('The entries');
     cs.append(el('p', 'bud-small', 'Newest activity first. Each line in a timeline is marked Money (something given), Decision (something the government did) or Said (a statement). Lines marked Primary record link to the government document, court filing or company letter itself. More entries will be added; this is not a complete list.'));
     const tools = el('div', 'fam-tools');

@@ -1,8 +1,8 @@
 // The Way: one top bar for every page (member area, Findings, guides, maps, case pages, splash).
 // Drop-in: <link rel="stylesheet" href="/members/waybar.css?v=25"> in <head>,
 //          <header id="waybar" class="waybar">…fallback links…</header> first in <body>,
-//          <script src="/members/waybar.js?v=79" defer></script>.
-// Desktop, signed in or out: the same header. VOTE!, News, Get Involved | THE WAY | History, Elections, Money (one simple word each; Research is in the footer;
+//          <script src="/members/waybar.js?v=80" defer></script>.
+// Desktop, signed in or out: the same header. VOTE!, News, Get Involved | THE WAY | Timeline, History, Elections, Money (one simple word each; Research is in the footer;
 //   Government is reached from History since Nov 15 2026, Frank),
 //   then Pull a thread, search and the account (Log in and Sign up, or a small Menu button, the bell and your name).
 // Signed in, phone: a compact header (logo, search, account). The bottom bar is gone: the two bubble menus replace it.
@@ -93,7 +93,8 @@
     home: 'M4 11l8-7 8 7 M6 10v10h12V10 M10 20v-6h4v6',
     login: 'M14 4h5v16h-5 M4 12h11 M11 8l4 4-4 4',
     about: 'M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18z M12 11v6 M12 7.5h.01',
-    involved: 'M3 10v4h4l6 4V6L7 10z M16.5 8.5a5 5 0 0 1 0 7 M19 6a8.5 8.5 0 0 1 0 12'
+    involved: 'M3 10v4h4l6 4V6L7 10z M16.5 8.5a5 5 0 0 1 0 7 M19 6a8.5 8.5 0 0 1 0 12',
+    timeline: 'M3 12h18 M7 8v8 M12 6v12 M17 9v6'
   };
   function icon(name) {
     var ns = 'http://www.w3.org/2000/svg';
@@ -156,6 +157,7 @@
     if (/^\/case-studies/.test(path)) return 'casestudies';
     if (/^\/research\//.test(path)) return 'research-lib';
     if (/^\/money-trail\//.test(path)) return 'money';
+    if (/^\/timeline\//.test(path)) return 'timeline';
     if (/^\/search\//.test(path)) return 'search';
     if (/^\/members\/pull-a-thread/.test(path)) return 'thread';
     if (/^\/results/.test(path)) return 'results';
@@ -251,6 +253,7 @@
       { href: '/case-studies/', label: 'Election Studies', icon: 'casestudies', key: 'casestudies' },
       { href: '/research/', label: 'Research', desc: 'What is available, with each item\'s review status', icon: 'research-lib', key: 'research-lib' },
         { href: '/money-trail/', label: 'Money Trail', desc: 'Follow campaign money through the public filings', icon: 'money', key: 'money' },
+        { href: '/timeline/', label: 'Timeline', desc: 'Pick a date, or follow a topic: war, health, food and more', icon: 'timeline', key: 'timeline' },
       { href: TEACH, label: 'Teacher? Parent? Like to have fun?', desc: 'Meet Scuba Steve, who hunts the hallucination shark', icon: 'teacherparent', key: 'teacherparent' }
     ];
     if (d.findings) explore.push({ href: '/members/findings.html', label: 'Findings', desc: 'What members checked, with the verdict', icon: 'findings', key: 'findings' });
@@ -302,6 +305,7 @@
         { href: INVOLVED, label: 'Get Involved', desc: 'Call or write your senators, with sourced facts on both sides', icon: 'involved', key: 'involved' },
         { href: '/case-studies/', label: 'Election Studies', icon: 'casestudies', key: 'casestudies' },
         { href: '/money-trail/', label: 'Money Trail', desc: 'Follow campaign money through the public filings', icon: 'money', key: 'money' },
+        { href: '/timeline/', label: 'Timeline', desc: 'Pick a date, or follow a topic: war, health, food and more', icon: 'timeline', key: 'timeline' },
         { href: TEACH, label: 'Teacher? Parent? Like to have fun?', desc: 'Meet Scuba Steve, who hunts the hallucination shark', icon: 'teacherparent', key: 'teacherparent' }
       ] },
       { heading: 'Your account', items: [
@@ -450,10 +454,12 @@
   function sectionNav(cur) {
     var pub = el('nav', { class: 'wb-pub', 'aria-label': 'Sections' });
     var pubL = el('div', { class: 'wb-pub-l' }), pubR = el('div', { class: 'wb-pub-r' });
+    // D330 (Frank, Dec 18 2026): Timeline joins the top row. Seven links, balanced: three on the left, four shorter ones on the right.
     pubL.appendChild(link('/vote/', 'VOTE!', /^(vote|ballot|myballot)$/.test(cur) ? cur : 'vote', cur));
     pubL.appendChild(link('/news/', 'News', 'news', cur));
     pubL.appendChild(link(INVOLVED, 'Get Involved', 'involved', cur));
     // Government pages sit under History now (its "How does government work?" card), so History shows as current there.
+    pubR.appendChild(link('/timeline/', 'Timeline', 'timeline', cur));
     pubR.appendChild(link('/cases/', 'History', cur === 'govworks' ? cur : 'cases', cur));
     pubR.appendChild(link('/case-studies/', 'Elections', 'casestudies', cur));
     pubR.appendChild(link('/money-trail/', 'Money', 'money', cur));

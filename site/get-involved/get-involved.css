@@ -69,3 +69,6 @@
 /* D295: an "If you think ..." box on an issue page */
 .gi-view{border-left:4px solid #8cddd0;padding-left:16px}
 .gi-view h2{color:#8cddd0}
+/* D330: one contact card with three ways in (letter to senators, letter to House member, phone numbers) */
+.gi-open-list{list-style:none;margin:auto 0 0;padding:0;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.gi-open-list .gv-open{margin-top:0}
