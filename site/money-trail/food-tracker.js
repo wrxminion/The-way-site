@@ -216,8 +216,17 @@
       if (CF.index_match[1]) cs.append(el('p', 'bud-small', 'Check: the MQL5 calendar’s index (not seasonally adjusted) matched the BLS index exactly in ' + n(CF.index_match[0]) + ' of ' + n(CF.index_match[1]) + ' months.'));
       if (CF.next) {
         const x = CF.next, f = x.mql5.mm_forecast, p = el('p', 'food-next');
-        p.append(el('b', null, 'Next release: ' + day(x.mql5.date || x.calendar2.date) + ', ' + month(x.month) + ' prices. '));
-        if (f != null) p.append(document.createTextNode('MQL5 calendar forecast: ' + signed(f) + ' from the month before (seasonally adjusted).'));
+        // D330: a release date that has already passed is not "next". Say so, and that this page was not rebuilt since.
+        const rd = x.mql5.date || x.calendar2.date, today = new Date().toISOString().slice(0, 10), past = /^\d{4}-\d\d-\d\d$/.test(rd || '') && rd < today;
+        if (past) {
+          p.classList.add('food-next-past');
+          p.append(el('b', null, 'Release scheduled for ' + day(rd) + ' (' + month(x.month) + ' prices) has passed. '));
+          p.append(document.createTextNode('This page was last rebuilt on ' + day(M.built) + ', so the newest official number is not here yet. Check the BLS CPI page for it. '));
+          const a = el('a', 'bud-src lob-src', 'BLS Consumer Price Index ↗'); a.href = 'https://www.bls.gov/cpi/'; a.target = '_blank'; a.rel = 'noopener noreferrer'; p.append(a);
+        } else {
+          p.append(el('b', null, 'Next release: ' + day(rd) + ', ' + month(x.month) + ' prices. '));
+          if (f != null) p.append(document.createTextNode('MQL5 calendar forecast: ' + signed(f) + ' from the month before (seasonally adjusted).'));
+        }
         cs.append(p);
       }
       const ul = el('ul', 'food-cpi-rows');

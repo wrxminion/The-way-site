@@ -204,7 +204,7 @@ HEAD = '''<!doctype html>
 <meta name="description" content="Senate roll call votes The Way tracks: what each vote was, the result, and how every senator voted, with a link to the official record on senate.gov.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/pages-style.css?v=3">
-<link rel="stylesheet" href="/members/waybar.css?v=29">
+<link rel="stylesheet" href="/members/waybar.css?v=30">
 <link rel="stylesheet" href="/government-works.css?v=2">
 <link rel="stylesheet" href="/government/government.css?v=8">
 <link rel="canonical" href="https://michiinstitute.com/government/congress/votes.html">
@@ -221,7 +221,7 @@ HEAD = '''<!doctype html>
 <a class="gw-skip" href="#top">Skip to content</a><main class="gw gv" id="top">
 '''
 FOOT = '''<nav class="gv-next" aria-label="Keep exploring"><a href="./">← All of Congress</a> · <a href="/how-government-works.html">How government works</a></nav>
-</main><script src="/government/government.js?v=2" defer></script><script src="/members/waybar.js?v=79" defer></script></body></html>
+</main><script src="/government/government.js?v=2" defer></script><script src="/members/waybar.js?v=80" defer></script></body></html>
 '''
 
 

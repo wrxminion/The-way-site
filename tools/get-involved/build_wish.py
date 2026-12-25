@@ -230,10 +230,10 @@ HEAD = '''<!doctype html>
 <meta name="description" content="{desc}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/pages-style.css?v=3">
-<link rel="stylesheet" href="/members/waybar.css?v=29">
+<link rel="stylesheet" href="/members/waybar.css?v=30">
 <link rel="stylesheet" href="/government-works.css?v=2">
 <link rel="stylesheet" href="/government/government.css?v=8">
-<link rel="stylesheet" href="/get-involved/get-involved.css?v=2">
+<link rel="stylesheet" href="/get-involved/get-involved.css?v=3">
 <link rel="stylesheet" href="/get-involved/wish-we-had-this/wish.css?v=1">
 <link rel="canonical" href="https://michiinstitute.com/get-involved/wish-we-had-this/">
 <meta property="og:type" content="website">
@@ -275,7 +275,7 @@ def main():
                 '<p>The buttons open our letter tool with the issue picked. You pick your representative and your side, check the facts you want, and copy a letter or a call script. Nothing you type is saved or sent.</p>'
                 '<p class="gw-status">Last checked %s. Records change; if one here is out of date, please tell us.</p></section>' % e(CHECKED))
     body.append('<nav class="gv-next" aria-label="Keep exploring"><a href="../">← Get Involved</a> · <a href="../contact-your-representative/">Contact Your Representative</a> · <a href="../contact-your-senator/">Contact Your Senator</a> · <a href="/money-trail/">Money Trail</a></nav>')
-    body.append('</main><script src="/members/waybar.js?v=79" defer></script></body></html>\n')
+    body.append('</main><script src="/members/waybar.js?v=80" defer></script></body></html>\n')
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, 'w', encoding='utf-8') as f:
         f.write('\n'.join(body))

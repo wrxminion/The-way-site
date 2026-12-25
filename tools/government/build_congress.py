@@ -166,7 +166,7 @@ def page(title, desc, canonical, crumbs, body, depth):
             '<title>%s - The Way</title>\n<meta name="description" content="%s">\n'
             '<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
             '<link rel="stylesheet" href="/pages-style.css?v=3">\n'
-            '<link rel="stylesheet" href="/members/waybar.css?v=29">\n'
+            '<link rel="stylesheet" href="/members/waybar.css?v=30">\n'
             '<link rel="stylesheet" href="/government-works.css?v=2">\n'
             '<link rel="stylesheet" href="/government/government.css?v=%s">\n'
             '<link rel="canonical" href="%s">\n'
@@ -180,7 +180,7 @@ def page(title, desc, canonical, crumbs, body, depth):
             '<a class="gw-skip" href="#top">Skip to content</a><main class="gw gv" id="top">\n'
             '<nav class="crumbs" aria-label="Breadcrumb">%s</nav>\n%s\n</main>'
             '<script src="/government/government.js?v=%s" defer></script>'
-            '<script src="/members/waybar.js?v=79" defer></script></body></html>\n') % (
+            '<script src="/members/waybar.js?v=80" defer></script></body></html>\n') % (
         e(title), e(desc), CSS_V, e(canonical), e(title), e(desc), e(canonical), crumb_html, body, JS_V)
 
 

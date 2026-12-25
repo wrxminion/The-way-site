@@ -5,20 +5,64 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="robots" content="noindex">
-<title>Timeline: Intent vs. Outcome | The Way</title>
-<meta name="description" content="A draft timeline that sets what lawmakers said a rule would do next to what the records show happened. Sources on every card.">
+<title>Timeline: pick a date | The Way</title>
+<meta name="description" content="Pick any date since 1789: who was in office, what Congress voted on, which bills became law, and the money and the economy that month. Sources on every card.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/members/waybar.css?v=29">
+<link rel="stylesheet" href="/members/waybar.css?v=30">
 <link rel="stylesheet" href="/site-shared.css?v=1">
 <link rel="stylesheet" href="timeline.css?v=2">
+<link rel="stylesheet" href="dates.css?v=1">
+<link rel="stylesheet" href="topics.css?v=d330">
 </head>
 <body>
 <header id="waybar" class="waybar"><a class="wb-logo" href="/">The Way</a><nav class="wb-right" aria-label="Sign in"><a class="wb-pill" href="/members/">Sign in</a></nav></header>
 <main class="wrap" id="main">
 <p class="overline">Timeline</p>
-<h1>What they said it would do. What the record shows.</h1>
-<p class="lede">Pick a moment. On the left, the stated goal. On the right, what the records show happened. Neither side is the last word, so every card lists its sources and what we could not check.</p>
+<h1>Pick a date. See who was there and what happened.</h1>
+<p class="lede">Type or pick any day since the first Congress met in 1789. See who held office, what Congress voted on, which bills became law, and the money and the economy that month. Every card names its source.</p>
 <nav class="entry" aria-label="Ways in"><a href="/states/">Map</a><a href="/news/">News</a><a href="/timeline/" aria-current="page">Timeline</a><a href="/cases/">Civics &amp; History</a><a href="/development/">Ledger</a></nav>
+
+<!-- tw-topics -->
+<section class="tl-topics" id="topics" aria-labelledby="topics-h">
+<h2 id="topics-h" class="chap-h">Topic timelines</h2>
+<p class="lede">Each topic keeps its charts and comparisons, with its events in date order and links to the money records behind it.</p>
+<ul class="tl-cards">
+<li class="tl-card"><a class="tl-card-link" href="/timeline/war/"><span class="tl-card-cat">War and security</span><b>War tracker</b><span class="tl-card-text">Wars, military actions and non-combat missions since 2001: when each began and ended, which President ordered or carried it on, what it cost and the lives lost, counted as lives and never as money.</span></a><figure class="tl-card-photo"><img src="/government/photos/defense.webp" width="640" height="417" alt="The Pentagon, headquarters of the Department of Defense, from the air" decoding="async" loading="lazy"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:US_Navy_030926-F-2828D-405_Aerial_view_of_the_Pentagon.jpg">U.S. Navy ↗</a>. Public domain.</figcaption></figure></li>
+<li class="tl-card"><a class="tl-card-link" href="/timeline/israel/"><span class="tl-card-cat">U.S. foreign policy</span><b>Israel tracker</b><span class="tl-card-text">U.S. aid and arms sales to Israel, the votes in Congress on them, lives lost on every side, and what each side says, with a date and a source on every number.</span></a><figure class="tl-card-photo"><img src="/government/photos/state.webp" width="640" height="346" alt="The Harry S Truman Building, headquarters of the Department of State" decoding="async" loading="lazy"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:United_States_Department_of_State_Building_26.jpg">Carol M. Highsmith, Library of Congress ↗</a>. Public domain.</figcaption></figure></li>
+<li class="tl-card"><a class="tl-card-link" href="/timeline/promises/"><span class="tl-card-cat">Government decisions</span><b>Promises vs votes</b><span class="tl-card-text">What members of Congress said they would do, next to how they voted, with the official roll call and the words they used, for members of every party.</span></a><figure class="tl-card-photo"><img src="/government/photos/capitol-1280.webp" width="1280" height="664" alt="The west front of the U.S. Capitol in Washington, D.C." decoding="async" loading="lazy"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:United_States_Capitol_-_west_front.jpg">Architect of the Capitol ↗</a>. Public domain.</figcaption></figure></li>
+<li class="tl-card"><a class="tl-card-link" href="/timeline/covid/"><span class="tl-card-cat">Public health</span><b>COVID and flu</b><span class="tl-card-text">COVID, flu and RSV week by week from CDC: hospital stays, positive tests, deaths, wastewater and the variants in sequenced samples, with what is still not known.</span></a><figure class="tl-card-photo"><img src="/government/photos/hhs.webp" width="640" height="347" alt="The Hubert H. Humphrey Building, headquarters of the Department of Health and Human Services" decoding="async" loading="lazy"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Hubert_H._Humphrey_Building,_located_at_the_foot_of_Capitol_Hill,_Washington,_D.C_LCCN2013634632.jpg">Carol M. Highsmith, Library of Congress ↗</a>. Public domain.</figcaption></figure></li>
+<li class="tl-card"><a class="tl-card-link" href="/timeline/food/"><span class="tl-card-cat">Prices, recalls and regulation</span><b>Food tracker</b><span class="tl-card-text">What a basket of groceries, a few treats, and dog and cat food cost, and what official recall and testing records say about whether they are safe.</span></a><figure class="tl-card-photo"><img src="/government/photos/agriculture.webp" width="640" height="280" alt="The Jamie L. Whitten Building, headquarters of the Department of Agriculture" decoding="async" loading="lazy"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Front_exterior,_James_L._Whitten_Federal_Building,_Washington,_D.C_LCCN2010719789.tif">Carol M. Highsmith, Library of Congress ↗</a>. Public domain.</figcaption></figure></li>
+<li class="tl-card"><a class="tl-card-link" href="/timeline/health-care/"><span class="tl-card-cat">Health policy</span><b>Health care</b><span class="tl-card-text">What the U.S. spends on health care, who has no insurance, the bills in Congress for universal coverage, what each side and each estimate says, and the money from health care groups.</span></a><figure class="tl-card-photo"><img src="/government/photos/hhs.webp" width="640" height="347" alt="The Hubert H. Humphrey Building, headquarters of the Department of Health and Human Services" decoding="async" loading="lazy"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Hubert_H._Humphrey_Building,_located_at_the_foot_of_Capitol_Hill,_Washington,_D.C_LCCN2013634632.jpg">Carol M. Highsmith, Library of Congress ↗</a>. Public domain.</figcaption></figure></li>
+</ul>
+<h3 class="tl-sub">Money investigations with their own timeline</h3><ul class="tl-cards tl-cards-small">
+<li class="tl-card"><a class="tl-card-link" href="/money-trail/?view=tariffs#tar-timeline"><span class="tl-card-cat">Money</span><b>Tariffs</b><span class="tl-card-text">Court rulings, tariff orders and refunds, in date order.</span></a><figure class="tl-card-photo"><img src="/government/photos/treasury.webp" width="640" height="510" alt="The Treasury Building, headquarters of the Department of the Treasury" decoding="async" loading="lazy"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:U.S._Treasury_building,_Washington,_D.C_LCCN2011631001.tif">Carol M. Highsmith, Library of Congress ↗</a>. Public domain.</figcaption></figure></li>
+<li class="tl-card"><a class="tl-card-link" href="/money-trail/?view=family#fam-sync"><span class="tl-card-cat">Money</span><b>Trump family money</b><span class="tl-card-text">Money, decisions and statements side by side, in date order.</span></a><figure class="tl-card-photo"><img src="/government/photos/white-house-1280.webp" width="1280" height="838" alt="The north side of the White House in Washington, D.C." decoding="async" loading="lazy"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:The_White_House,_Washington,_D.C_LCCN2011632870.tif">Carol M. Highsmith, Library of Congress ↗</a>. Public domain.</figcaption></figure></li>
+</ul></section>
+<!-- /tw-topics -->
+
+<section class="day" id="day" aria-labelledby="day-h">
+<h2 id="day-h">Pick a date</h2>
+<form id="dayform" class="dayform" novalidate>
+<label for="daytext">Type a date</label>
+<div class="dayrow"><input id="daytext" type="text" inputmode="text" autocomplete="off" placeholder="July 2 1964, 7/2/1964 or 1964" maxlength="40"><button class="go" type="submit">Show</button></div>
+<label for="daypick">Or pick one</label>
+<input id="daypick" type="date" min="1789-03-04">
+</form>
+<div class="chips" role="group" aria-label="Some dates to try">
+<button type="button" data-day="today">Today</button>
+<button type="button" data-day="1935-08-14">Social Security Act signed</button>
+<button type="button" data-day="1964-07-02">Civil Rights Act signed</button>
+<button type="button" data-day="2008-10-03">Bank bailout signed</button>
+<button type="button" data-day="2010-03-23">Affordable Care Act signed</button>
+<button type="button" data-day="2017-12-22">2017 tax law signed</button>
+<button type="button" data-day="2021-11-15">Infrastructure law signed</button>
+</div>
+<p class="dnote" id="daynote" role="status"></p>
+<div id="dayout" class="dayout"></div>
+</section>
+
+<h2 class="chap-h">What they said it would do. What the record shows.</h2>
+<p class="lede">Pick a moment. On the left, the stated goal. On the right, what the records show happened. Neither side is the last word, so every card lists its sources and what we could not check.</p>
 <p class="banner" id="status" role="note">Loading…</p>
 <div class="chips" id="chips" role="group" aria-label="Filter events"></div>
 <label class="sr" for="q">Search events</label>
@@ -42,9 +86,9 @@
 </form>
 </section>
 </main>
-<script src="/members/waybar.js?v=79" defer></script>
+<script src="/members/waybar.js?v=80" defer></script>
 <script src="/members/config.js?v=40" defer></script>
 <script src="/members/vendor/supabase-js-2.110.9.js" defer></script>
-<script src="data/data.js?v=2" defer></script><script src="timeline.js?v=3" defer></script>
+<script src="data/data.js?v=2" defer></script><script src="timeline.js?v=3" defer></script><script src="dates.js?v=1" defer></script>
 </body>
 </html>
