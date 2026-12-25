@@ -177,7 +177,7 @@
     ps.append(pr, el('p', 'bud-small tar-dim', T.programs_note));
     area.append(ps);
 
-    const ts = section('How it happened');
+    const ts = section('Timeline: tariff orders, court rulings and refunds'); ts.id = 'tar-timeline'; // D330: linked from Investigations
     const tl = el('ol', 'tar-time');
     T.timeline.forEach(t => { const li = el('li'); li.append(el('b', 'tar-date', day(t.date)), el('span', null, ' ' + t.text + ' ')); links(li, t); tl.append(li); });
     ts.append(tl); area.append(ts);

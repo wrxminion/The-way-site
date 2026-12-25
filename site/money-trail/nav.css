@@ -1,0 +1,151 @@
+/* D330 (Dec 2026): the Money page navigation (nav.js): four tabs, the "All Money tools" picker, sub-tabs, the
+   "where you are" line with each tool's dates, Browse and Investigations, the web's room, and the topic pages. */
+.mt-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+
+/* A compact introduction with the Money Trail's two guides beside it. */
+.hero.mt-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px 28px;padding:22px 0 14px}
+.hero.mt-hero:after{display:none}
+.mt-hero h1{font-size:clamp(30px,3vw,46px);margin:6px 0 6px}
+.mt-hero p{font-size:15px;max-width:720px}
+.mt-hero-art{margin:0;display:flex;flex-direction:column;align-items:center;gap:4px}
+.mt-hero-art img{width:150px;height:150px;border-radius:18px;border:1px solid var(--edge);display:block}
+.mt-hero-art figcaption{font-size:11px;color:var(--faint);max-width:170px;text-align:center;line-height:1.3}
+.mt-stats{margin:4px 0 12px}
+
+/* The four tabs and the tools picker. */
+.mt-nav{margin:6px 0 14px}
+.mt-nav-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 18px;border-bottom:2px solid #2f6a6c}
+.mt-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.mt-tab{display:flex;align-items:center;min-height:52px;padding:12px 24px;font-size:17px;font-weight:650;letter-spacing:.01em;color:var(--text);text-decoration:none;background:var(--card);border:2px solid #2f6a6c;border-bottom:0;border-radius:12px 12px 0 0;margin-bottom:-2px}
+.mt-tab:hover{background:#163a4a;color:var(--mint)}
+.mt-tab.active{background:var(--mint);color:#06141e;border-color:var(--mint);font-weight:800}
+.mt-tab:focus-visible{outline:2px solid #f0ce77;outline-offset:2px}
+.mt-nav-side{display:flex;align-items:center;gap:14px;padding-bottom:8px;margin-left:auto}
+.mt-related{font-size:14px;white-space:nowrap}
+.mt-picker{position:relative}
+.mt-picker-btn{display:flex;align-items:center;gap:10px;min-height:46px;padding:8px 14px;border-radius:12px;border:2px solid #2f6a6c;background:#0c2433;color:var(--text);text-align:left;max-width:360px}
+.mt-picker-btn:hover,.mt-picker.open .mt-picker-btn{border-color:var(--mint)}
+.mt-picker-label{font-weight:750;font-size:15px;white-space:nowrap}
+.mt-picker-now{font-size:13px;color:var(--mint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
+.mt-picker-now:not(:empty):before{content:"Now: ";color:var(--muted)}
+.mt-picker-caret{color:var(--muted);font-size:12px}
+.mt-picker-pop{position:absolute;right:0;top:calc(100% + 8px);z-index:70;width:min(460px,calc(100vw - 32px));max-height:min(72vh,640px);display:flex;flex-direction:column;background:#0a1f2c;border:1px solid #3a7a7c;border-radius:14px;box-shadow:0 24px 70px #000a}
+.mt-picker-head{display:flex;gap:8px;padding:12px;border-bottom:1px solid var(--edge)}
+.mt-picker-input{flex:1;min-width:0;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid #3a7a7c;background:#06141e;color:var(--text);font-size:16px}
+.mt-picker-close{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--edge);background:#0c2433;color:var(--text)}
+.mt-picker-list{overflow:auto;padding:6px 8px 10px;flex:1}
+.mt-picker-gh{position:sticky;top:-6px;z-index:1;background:#0a1f2c;padding:10px 8px 6px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--brass);font-weight:750}
+.mt-picker-opt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:9px 10px;border-radius:10px;cursor:pointer;border:2px solid transparent}
+.mt-picker-opt .mt-opt-name{font-weight:700;font-size:15px}
+.mt-picker-opt .mt-opt-desc{grid-column:1;font-size:13px;color:var(--muted);line-height:1.4}
+.mt-picker-opt .mt-opt-now{grid-column:2;grid-row:1;font-size:11px;color:#06141e;background:var(--mint);border-radius:999px;padding:2px 8px;align-self:center;font-weight:750}
+.mt-picker-opt[aria-selected=true]{background:#123446}
+.mt-picker-opt.active{border-color:var(--mint);background:#163a4a}
+.mt-opt-topic .mt-opt-name{color:var(--blue)}
+.mt-picker-none{padding:14px;color:var(--muted)}
+.mt-picker-foot{border-top:1px solid var(--edge);padding:10px 14px}
+.mt-picker-related{font-size:14px}
+
+/* Sub-tabs (Lobbying, Public spending) and where you are. */
+.mt-subtabs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 0}
+.mt-sub-label{font-size:13px;color:var(--brass);font-weight:700;letter-spacing:.04em;margin-right:2px}
+.mt-sub{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid #2f6a6c;color:var(--text);text-decoration:none;font-size:15px;background:#0c2433}
+.mt-sub:hover{border-color:var(--mint);color:var(--mint)}
+.mt-sub.active{background:var(--mint);border-color:var(--mint);color:#06141e;font-weight:750}
+.mt-here{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin:12px 0 0}
+.mt-crumb{margin:0;font-size:15px}
+.mt-crumb a{color:var(--mint)}
+.mt-desc{margin:0;color:var(--muted);font-size:14px;flex:1 1 320px}
+.tw-dates{display:flex;flex-wrap:wrap;gap:6px 8px;margin:0;font-size:12.5px}
+.tw-date{display:inline-block;padding:3px 10px;border-radius:999px;border:1px solid var(--edge);background:#0b2230;color:var(--muted)}
+.tw-date b{color:var(--text);font-weight:650}
+.mt-follow-link{font-size:13px;color:var(--mint);text-decoration:underline;text-underline-offset:3px}
+.mt-old-tabs{display:none!important}
+
+/* Views without money filters use the full width; the inspector opens beside them only after something is picked. */
+body .workbench.mt-solo .filter-panel{display:none}
+@media(min-width:1251px){
+ body .workbench.mt-solo{grid-template-columns:minmax(0,1fr)}
+ body .workbench.mt-solo:not(.mt-picked) .detail-panel{display:none}
+ body .workbench.mt-solo.mt-picked:not(.no-inspector){grid-template-columns:minmax(0,1fr) 324px}
+}
+@media(min-width:761px) and (max-width:1250px){body .workbench.mt-solo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){body .workbench.mt-solo .filter-panel{display:none}}
+
+/* The Money web: the hub list is second to search; the connections left out of the drawing are listed. */
+.mt-hub-or{font-size:12px;color:var(--muted);align-self:center;white-space:nowrap}
+.mt-web-hit-facts{display:block;font-size:12px;color:var(--brass);line-height:1.35}
+.mt-omitted{margin:4px 22px 18px;border:1px solid var(--edge);border-radius:12px;background:#0b1f2b}
+.mt-omitted summary{cursor:pointer;padding:10px 14px;font-size:14px;color:var(--mint);min-height:44px;display:flex;align-items:center}
+.mt-omitted-list{margin:0;padding:4px 14px 12px 40px;max-height:360px;overflow:auto;font-size:13px}
+.mt-omitted-list li{margin:4px 0}
+.mt-omitted-dir{color:var(--faint);margin-right:6px}
+.mt-omitted-go{background:none;border:0;padding:2px 0;color:var(--text);text-decoration:underline;text-underline-offset:3px;text-align:left;font-size:13px}
+.mt-omitted-go:hover{color:var(--mint)}
+.mt-omitted-amt{color:var(--muted);margin-left:6px}
+.mt-omitted-more{font-size:12px;color:var(--muted);padding:0 14px 10px;margin:0}
+.mt-topic-note{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.event-dates{font-size:12px;color:var(--muted);margin-top:4px}
+
+/* Browse and Investigations. */
+.mt-index{padding:18px 22px 26px}
+.mt-index-lead{margin:0 0 14px;color:var(--muted);max-width:760px}
+.mt-index-sec{margin:0 0 18px}
+.mt-index-h{margin:0 0 8px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--brass)}
+.mt-index-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
+.mt-index-link{display:flex;flex-direction:column;gap:4px;height:100%;padding:14px 16px;border:1px solid var(--edge);border-radius:12px;background:#0c202dda;color:var(--text);text-decoration:none}
+.mt-index-link b{font-size:16px;color:var(--mint)}
+.mt-index-link span{font-size:13px;color:var(--muted);line-height:1.45}
+.mt-index-link:hover{border-color:var(--mint)}
+.mt-inv-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.mt-inv-card{display:flex;flex-direction:column;border:1px solid var(--edge);border-radius:14px;background:#0c202dda;overflow:hidden}
+.mt-card-photo{margin:0}
+.mt-card-photo img{display:block;width:100%;height:150px;object-fit:cover}
+.mt-card-photo figcaption{font-size:11px;color:var(--faint);padding:4px 12px 0}
+.mt-card-photo figcaption a{color:var(--faint)}
+.mt-inv-body{padding:10px 16px 16px;display:flex;flex-direction:column;gap:6px}
+.mt-inv-h{margin:0;font-size:19px}
+.mt-inv-text{margin:0;color:var(--muted);font-size:14px}
+.mt-inv-tools{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.mt-inv-link{display:flex;flex-direction:column;padding:8px 12px;border-radius:10px;border:1px solid #2f6a6c;text-decoration:none;color:var(--text)}
+.mt-inv-link b{color:var(--mint);font-size:15px}
+.mt-inv-link span{font-size:12.5px;color:var(--muted)}
+.mt-inv-link:hover{border-color:var(--mint)}
+.mt-inv-tl{font-size:14px;margin-top:4px}
+
+/* Phones: the four short tabs in one row, and the tools picker full width. */
+@media(max-width:760px){
+ .hero.mt-hero{grid-template-columns:minmax(0,1fr) 96px;gap:10px 12px;padding:16px 2px 10px}
+ .mt-hero h1{font-size:30px}
+ .mt-hero p{font-size:13.5px;line-height:1.55}
+ .mt-hero-art img{width:96px;height:96px;border-radius:14px}
+ .mt-hero-art figcaption{display:none}
+ .mt-nav-row{border-bottom:0;gap:10px}
+ .mt-tabs{display:flex;flex-wrap:nowrap;gap:4px;width:100%}
+ .mt-tab{flex:1 1 auto;justify-content:center;text-align:center;min-height:48px;padding:8px 5px;font-size:14px;letter-spacing:0;border-radius:10px;border-bottom:2px solid #2f6a6c;margin:0}
+ .mt-nav-side{width:100%;flex-direction:column;align-items:stretch;gap:8px;margin:0;padding:0}
+ .mt-picker-btn{width:100%;max-width:none;justify-content:space-between}
+ .mt-picker-now{max-width:none;flex:1;text-align:right}
+ .mt-related{align-self:flex-end}
+ .mt-picker-pop.mt-sheet{position:fixed;inset:0;width:auto;max-height:none;border-radius:0;z-index:2147483000}
+ body.mt-picker-on{overflow:hidden}
+ .mt-here{gap:6px 12px}
+ .mt-index{padding:14px}
+ .mt-omitted{margin:4px 10px 14px}
+}
+@media(prefers-reduced-motion:reduce){.mt-picker-opt,.mt-tab,.mt-sub{transition:none}}
+
+/* The "we need humans" banner (/humanbanner.js) is compact on the Money and topic pages and scrolls away with the page,
+   so the data is not pushed below the fold or covered while scrolling. The shark scene keeps playing, smaller. */
+html body .hb-bar{position:relative;top:auto;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:.25rem 1rem;padding:.3rem 56px .4rem;font-size:clamp(.85rem,1.15vw,1rem)}
+html body .hb-bar .hb-stage{width:300px;height:92px;transform:scale(.6);transform-origin:center;margin:-18px -60px!important}
+html body .hb-bar .hb-text{flex:0 1 auto;max-width:44rem;text-align:left}
+html body .hb-bar .hb-small{font-size:.78em}
+html body .hb-bar .hb-join{padding:.35rem 1rem;font-size:.92rem}
+html body .hb-bar .hb-teach{padding:.25rem .9rem;font-size:.85rem}
+@media(max-width:760px){
+ html body .hb-bar{padding:.3rem 46px .45rem 10px;gap:.2rem .6rem}
+ html body .hb-bar .hb-stage{transform:scale(.5);margin:-23px -75px!important}
+ html body .hb-bar .hb-text{flex:1 1 100%;text-align:center}
+}
+@media(max-width:370px){.mt-tab{font-size:12.5px;padding:8px 3px}}

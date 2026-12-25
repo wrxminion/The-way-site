@@ -615,3 +615,28 @@ html.wb-bubs-building .wb-dock > :not(.wb-bubbles-toggle),html.wb-bubs-building 
 .waybar.wb-fold.wb-compact{animation:wb-fold .45s ease-out both}
 @keyframes wb-fold{from{transform:translateY(-10px);opacity:.6}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.waybar.wb-fold.wb-compact{animation:none}}
+/* D330 (Frank, Dec 18 2026): seven section links with Timeline. One centred row with even spacing, so Timeline (the middle link)
+   sits under THE WAY and the three links on each side balance. Gaps and letter spacing step down with the width so the row never wraps. */
+@media (min-width:761px){
+  .waybar .wb-pub{display:flex;justify-content:center;flex-wrap:wrap;column-gap:20px}
+  .waybar .wb-pub-l,.waybar .wb-pub-r{display:contents}
+  .waybar .wb-pub a{letter-spacing:.08em}
+}
+@media (min-width:1000px){.waybar .wb-pub{column-gap:28px}.waybar .wb-pub a{letter-spacing:.09em}}
+@media (min-width:1400px){.waybar .wb-pub{column-gap:38px}.waybar .wb-pub a{letter-spacing:.1em}}
+@media (min-width:1240px){.waybar.wb-stuck .wb-pub{padding:0 clamp(150px,11vw,240px)}}
+@media (min-width:1240px) and (max-width:1399px){.waybar.wb-stuck .wb-pub{column-gap:24px}}
+@media (min-width:761px) and (max-width:1239px){
+  .waybar.wb-stuck .wb-pub{padding:0 104px;column-gap:16px}
+  .waybar.wb-stuck .wb-pub a{font-size:13.5px;letter-spacing:.06em}
+}
+@media (min-width:761px) and (max-width:899px){
+  .waybar.wb-stuck .wb-pub{column-gap:12px}
+  .waybar.wb-stuck .wb-pub a{font-size:12px;letter-spacing:.05em}
+}
+@media (min-width:761px) and (max-width:899px){.waybar.wb-compact .wb-pub{column-gap:16px}.waybar.wb-compact .wb-pub a{letter-spacing:.07em}}
+/* small bar, 1240 to 1699px: the seven links end before the small logo in the middle (inner pages) or before the buttons (front page) */
+@media (min-width:1240px) and (max-width:1699px){
+  .waybar.wb-compact .wb-pub{column-gap:18px}
+  .waybar.wb-compact .wb-pub a{font-size:14px;letter-spacing:.06em}
+}
