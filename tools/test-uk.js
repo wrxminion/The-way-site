@@ -99,6 +99,36 @@ const ok = (c, m) => { console.log((c ? 'pass: ' : 'FAIL: ') + m); if (!c) fails
     ok(!problems.length, at('an empty seat causes no errors'));
     await page.close();
   }));
+
+  // The floating bubbles never sit on the page's text, buttons or boxes, at any window width.
+  await Promise.all([[390, 600, 760], [761, 900, 1024], [1100, 1200, 1280], [1366, 1440, 1600]].map(async (widths) => {
+    for (const width of widths) {
+      const page = await (await browser.newContext({ viewport: { width, height: width < 761 ? 844 : 900 }, reducedMotion: 'reduce' })).newPage();
+      const covered = [];
+      for (const v of ['home', 'map', 'vote', 'powers']) {
+        await page.goto(base + '/uk/#' + v);
+        await page.locator('.way-bubble').first().waitFor({ state: 'attached', timeout: 8000 });
+        const q = { map: ['#q-map', 'CF10 1EP'], vote: ['#q-vote', 'FY8 1LW'] }[v];
+        if (q) { await page.fill(q[0], q[1]); await page.press(q[0], 'Enter'); await page.locator(q[0]).blur(); }
+        await page.waitForTimeout(400);
+        covered.push(...await page.evaluate(async (view) => {
+          const out = new Set(), strip = parseFloat(getComputedStyle(document.body, '::after').height) || 0, bottom = innerHeight - strip; // on phones the page ends at the solid strip
+          for (let y = 0; y < document.documentElement.scrollHeight; y += Math.round(innerHeight / 5)) {
+            scrollTo(0, y); await new Promise((r) => setTimeout(r, 30));
+            const bubbles = [...document.querySelectorAll('.wb-dock .way-bubble,.wb-bubs-l .way-bubble,.wb-thread-fab,.wb-floating,.wb-bubbles-toggle,.wb-bub-auth')].map((e) => e.getBoundingClientRect()).filter((b) => b.width);
+            if (!bubbles.length) out.add(view + ': no bubbles found');
+            const boxes = [...document.querySelectorAll('main input,main button,main .mapbox,main .panel,main table')].map((e) => [e.id || e.className || e.tagName, e.getBoundingClientRect()]);
+            const walk = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT);
+            for (let n; (n = walk.nextNode());) { if (!n.data.trim()) continue; const g = document.createRange(); g.selectNodeContents(n); for (const r of g.getClientRects()) boxes.push([n.data.trim().slice(0, 30), r]); }
+            for (const [name, r] of boxes) if (r.width > 1 && bubbles.some((b) => r.left < b.right && r.right > b.left && r.top < Math.min(b.bottom, bottom) && Math.min(r.bottom, bottom) > b.top)) out.add(view + ': ' + name);
+          }
+          return [...out];
+        }, v));
+      }
+      ok(!covered.length, width + ': no bubble covers the page' + (covered.length ? ': ' + covered.slice(0, 5).join(' | ') : ''));
+      await page.close();
+    }
+  }));
   await browser.close(); server.close();
   console.log(fails ? fails + ' failed' : 'All passed');
   process.exit(fails ? 1 : 0);

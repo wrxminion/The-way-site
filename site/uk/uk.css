@@ -2,6 +2,16 @@
 .uk{--deep:#041626;--line:#a7f0e933;--gold:#ffd166;--teal:#4cc5bd;--serif:Georgia,serif;display:block;overflow-x:clip;padding-top:22px;font-size:16px;line-height:1.6}
 .uk *{min-width:0}
 .uk .wrap{max-width:1240px;margin:0 auto;padding:0 max(24px,4vw)}
+/* Room for the floating bubbles: each side column ends 96px in from the edge. On wide windows the page margin already gives that room. */
+@media(min-width:761px){.uk .wrap{padding-inline:max(4vw,min(112px,740px - 50vw))}}
+/* Phones have no spare width, so the bubbles sit side by side in their own solid strip at the bottom and the page scrolls behind it.
+   Not on short screens, where the bubbles already sit after the content, and not while typing, when they are hidden. */
+@media(max-width:760px) and (min-height:521px){
+body:has(>.uk){--strip:calc(92px + env(safe-area-inset-bottom))}
+html body.wb-floating-ready:has(>.uk){padding-bottom:var(--strip)}
+html:not(.wb-typing) body:has(>.uk)::after{content:"";position:fixed;z-index:47;inset:auto 0 0;height:var(--strip);background:#04192b;border-top:1px solid #a7f0e933}
+body:has(>.uk) .wb-dock{flex-direction:row;align-items:center}
+}
 /* UK pages row and the US / UK switch */
 .uk .uknav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding-block:18px 0}
 .uk .uknav nav{display:flex;gap:4px;margin-left:-13px}
@@ -101,8 +111,11 @@
 .uk .four{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 36px;margin:26px 0}.uk .four .fig{font-size:27px;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin-bottom:8px;color:var(--gold)}
 .uk table{width:100%;border-collapse:collapse;margin:20px 0}.uk th,.uk td{text-align:left;padding:14px 12px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}.uk thead th{color:var(--muted);font-weight:600;font-size:15px}
 .uk .ids td{font-size:19px;font-weight:700}.uk .ids .n{color:var(--muted);font-weight:400}
+@media(max-width:1100px){
+.uk .stage{display:contents}.uk .maplay{grid-template-columns:minmax(0,1fr);gap:12px}.uk .ctl,.uk .jump,.uk .legend{margin:0}.uk .jump{order:1}.uk .panel{order:2}.uk .legend{order:3}
+}
 @media(max-width:900px){
-.uk .stage{display:contents}.uk .maplay{gap:12px}.uk .ctl,.uk .jump,.uk .legend{margin:0}.uk .jump{order:1}.uk .panel{order:2}.uk .legend{order:3}.uk .hero,.uk .maplay,.uk .two{grid-template-columns:minmax(0,1fr)}.uk .four{grid-template-columns:1fr 1fr}.uk .who{grid-template-columns:1fr 1fr}.uk .hero{padding-top:28px;gap:0}.uk .hero-t{padding-bottom:16px}.uk .hero-map{height:min(120vw,640px)}
+.uk .hero,.uk .two{grid-template-columns:minmax(0,1fr)}.uk .four{grid-template-columns:1fr 1fr}.uk .who{grid-template-columns:1fr 1fr}.uk .hero{padding-top:28px;gap:0}.uk .hero-t{padding-bottom:16px}.uk .hero-map{height:min(120vw,640px)}
 }
 @media(max-width:600px){
 .uk .uknav nav a{padding:10px 11px;font-size:14px}.uk .wrap{padding-inline:18px}.uk .who{grid-template-columns:minmax(0,1fr)}.uk .maptop .find{flex-basis:100%}.uk .mapbox{height:66vh}.uk .ctl .seg{width:100%}.uk .ctl .seg button{flex:1;padding:0 4px}.uk .find>button{padding:0 20px}
