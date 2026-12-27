@@ -10,13 +10,13 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/members/waybar.css?v=30">
 <link rel="stylesheet" href="/site-shared.css?v=1">
-<link rel="stylesheet" href="uk.css?v=1">
+<link rel="stylesheet" href="uk.css?v=2">
 </head>
 <body>
 <header id="waybar" class="waybar"><a class="wb-logo" href="/">The Way</a><nav class="wb-right" aria-label="Sign in"><a class="wb-pill" href="/members/">Sign in</a></nav></header>
 <main class="uk" id="main">
 <div class="wrap uknav">
-  <nav aria-label="UK pages" id="nav"><a href="#home" aria-current="page">UK home</a><a href="#map">Your area</a><a href="#powers">Who decides</a></nav>
+  <nav aria-label="UK pages" id="nav"><a href="#home" aria-current="page">Home</a><a href="#map">Your area</a><a href="#vote">Vote</a><a href="#powers">Who decides</a></nav>
   <p class="edition"><a href="/">US site</a><b>UK</b></p>
 </div>
 
@@ -42,9 +42,8 @@
 
   <div class="field" data-until><div class="wrap">
     <p class="count"><b data-days></b> days</p><h2>to the next big polling day, Thursday 6 May 2027</h2>
-    <p>Councils in many parts of England, every council in Scotland, Wales and Northern Ireland, and the whole Northern Ireland Assembly. Our voter guide is being built now.</p>
-    <p><a class="cta" href="https://www.gov.uk/register-to-vote">Register on GOV.UK</a></p>
-    <p class="note">Sources: <a href="https://www.folkestone-hythe.gov.uk/elections/timetable2027">a council's 2027 election timetable</a> and <a href="https://en.wikipedia.org/wiki/2027_United_Kingdom_local_elections">the list of 2027 local elections</a>. Check with your own council that your area votes.</p>
+    <p>Councils in many parts of England, every council in Scotland, Wales and Northern Ireland, and the whole Northern Ireland Assembly.</p>
+    <p><a class="cta" href="#vote">Does your area vote?</a></p>
   </div></div>
 
   <div class="field deep"><div class="wrap two">
@@ -54,7 +53,7 @@
     <p class="note">Contains OS data © Crown copyright and database right. Contains Royal Mail data © Royal Mail copyright and database right. Contains National Statistics data © Crown copyright and database right. Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.</p></div>
     <div><h2>What is missing</h2><ul>
       <li>Northern Ireland postcodes need a separate licence. Pick your seat from the map, or type its name.</li>
-      <li>Council areas and councillors are not on the map yet.</li>
+      <li>Council areas and councillors are not on the map yet. The voter guide does know which council each postcode is in.</li>
       <li>A new MP, or an MP who changes party, can take some days to show here.</li>
       <li>A person has not yet reviewed these pages. If something is wrong, <a href="mailto:shihan@michiinstitute.com">tell us</a>.</li></ul></div>
   </div></div>
@@ -87,6 +86,49 @@
   <p class="wrap note" id="mapnote"></p>
 </section>
 
+<!-- VOTE -->
+<section data-view="vote" data-title="UK voter guide: 6 May 2027" hidden>
+  <div class="wrap top2"><div>
+    <p class="count" data-until><b data-days></b> days to go</p>
+    <h1>Thursday 6 May 2027</h1>
+    <p class="lede">Council elections in much of England and all of Scotland, Wales and Northern Ireland, plus the Northern Ireland Assembly. Polls are open 7am to 10pm.</p>
+  </div></div>
+  <div class="field deep"><div class="wrap">
+    <h2>Does your area vote?</h2>
+    <form class="find" id="vfind"><label class="sr" for="q-vote">Postcode, place or MP</label><input id="q-vote" type="search" autocomplete="off" placeholder="Postcode, place or MP" maxlength="60"><button>Check</button></form>
+    <p class="note">Your full postcode never leaves your device.</p>
+    <div class="seg big4" id="vnat" role="group" aria-label="Nation"><button data-n="E" aria-pressed="true">England</button><button data-n="S">Scotland</button><button data-n="W">Wales</button><button data-n="N">Northern Ireland</button></div>
+    <div id="vres" aria-live="polite"></div>
+  </div></div>
+  <div class="field"><div class="wrap">
+    <h2>What is being elected</h2>
+    <div class="four">
+      <div><h3>England</h3><p class="fig">215 councils</p><p>135 elect every seat and 80 elect about a third. No county councils and no London boroughs.</p></div>
+      <div><h3>Scotland</h3><p class="fig">32 councils</p><p>All of them, 1,226 seats.</p></div>
+      <div><h3>Wales</h3><p class="fig">22 councils</p><p>All of them, 1,234 seats.</p></div>
+      <div><h3>Northern Ireland</h3><p class="fig">90 + 462 seats</p><p>The whole Assembly, and all 11 councils.</p></div>
+    </div>
+    <h3>Five mayors in England</h3>
+    <p>Cumbria and Cheshire and Warrington each choose a first regional mayor. Bedford, Mansfield and Middlesbrough choose a council mayor.</p>
+    <p class="note">Sources: <a href="https://www.gov.uk/government/publications/election-timetable-in-england/election-timetable-in-england">GOV.UK's election timetable for England</a>, checked against <a href="https://opencouncildata.co.uk/elections.php">Open Council Data UK</a>. We left out the old Surrey districts, because <a href="https://www.surreylgrhub.gov.uk/homepage/20/surrey-local-elections-may-2026">new councils were elected there in 2026</a>, and Swindon, because <a href="https://www.swindon.gov.uk/news/article/1318/all_57_council_seats_up_for_election_as_swindon_prepares_for_all-out_local_elections">all its seats were elected in 2026</a>. Seat counts for Scotland and Wales are from Open Council Data UK, and for Northern Ireland from the <a href="https://www.eoni.org.uk/media/11tbbcl4/operational-plan-combined-elections-2027-final.pdf">Electoral Office</a>. Mayors: <a href="https://www.instituteforgovernment.org.uk/article/explainer/devolution-cumbria">Cumbria</a>, <a href="https://www.instituteforgovernment.org.uk/article/explainer/devolution-cheshire-and-warrington">Cheshire and Warrington</a>, <a href="https://researchbriefings.files.parliament.uk/documents/SN05000/SN05000.pdf">council mayors</a>. The government said in September 2026 that <a href="https://www.gov.uk/government/news/review-of-local-government-reorganisation-launched">the May 2027 elections go ahead</a>.</p>
+  </div></div>
+  <div class="field deep"><div class="wrap">
+    <h2>Do you need photo ID?</h2>
+    <p class="lede">It depends on where you live and what you are voting for.</p>
+    <table class="ids"><thead><tr><th>Where</th><th>Council</th><th>Own parliament or assembly</th><th>UK Parliament</th></tr></thead><tbody>
+      <tr><th>England</th><td>Yes</td><td><span class="n">None</span></td><td>Yes</td></tr>
+      <tr><th>Scotland</th><td>No</td><td>No</td><td>Yes</td></tr>
+      <tr><th>Wales</th><td>No</td><td>No</td><td>Yes</td></tr>
+      <tr><th>Northern Ireland</th><td>Yes</td><td>Yes</td><td>Yes</td></tr></tbody></table>
+    <p class="note">Sources: <a href="https://commonslibrary.parliament.uk/showing-id-when-voting/">House of Commons Library</a> and, for voting age and how votes are counted, <a href="https://www.gov.uk/elections-in-the-uk/local-government">GOV.UK</a>. A <a href="https://commonslibrary.parliament.uk/research-briefings/cbp-10876/">bill in the House of Lords</a> would lower the voting age to 16 across the UK and accept bank cards as ID. It was not law when we read that page in December 2026.</p>
+  </div></div>
+  <div class="field"><div class="wrap">
+    <h2>Who is standing?</h2>
+    <p class="lede">Candidates sign up in March and April 2027. After that, <a href="https://whocanivotefor.co.uk/">WhoCanIVoteFor</a>, a free site run by Democracy Club, lists them by postcode.</p>
+    <p>The next vote for all 650 MPs is due <a href="https://www.instituteforgovernment.org.uk/explainer/calling-general-election">by 15 August 2029</a>. The Prime Minister can call it sooner.</p>
+  </div></div>
+</section>
+
 <!-- WHO DECIDES -->
 <section data-view="powers" data-title="Who decides what?" hidden>
   <div class="wrap top2"><div><h1>Who decides what?</h1><p class="lede">Pick where you live. The answer to "who do I complain to?" is different in each nation.</p></div></div>
@@ -98,6 +140,6 @@
 </section>
 <noscript><p class="wrap">The map and the postcode lookup need JavaScript. You can also <a href="https://members.parliament.uk/FindYourMP">find your MP on Parliament's site</a>.</p></noscript>
 </main>
-<script src="uk.js?v=1"></script>
+<script src="uk.js?v=2"></script>
 <script src="/members/waybar.js?v=80" defer></script>
 </body></html>

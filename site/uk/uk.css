@@ -5,7 +5,7 @@
 /* UK pages row and the US / UK switch */
 .uk .uknav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding-block:18px 0}
 .uk .uknav nav{display:flex;gap:4px;margin-left:-13px}
-.uk .uknav nav a{padding:10px 13px;border-radius:99px;color:var(--foam);text-decoration:none;font-weight:600;font-size:15px}
+.uk .uknav nav a{white-space:nowrap;padding:10px 13px;border-radius:99px;color:var(--foam);text-decoration:none;font-weight:600;font-size:15px}
 .uk .uknav nav a:hover{background:#0e3a50}.uk .uknav nav a[aria-current]{background:#0e3a50;color:var(--aqua)}
 /* party colours: the dot and the map area share one value */
 .uk .p-Lab{--c:#e8354f}
@@ -92,12 +92,22 @@
 /* who decides */
 .uk .big4{width:fit-content;max-width:100%}.uk .who{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin:32px 0}.uk .who h2{font-size:28px}.uk .who .own h2{color:var(--gold)}.uk .who p{color:#d8eef2}.uk .who ul{list-style:none;padding:0;margin:0}.uk .who li{padding:11px 0;border-top:1px solid var(--line);font-size:17px;font-weight:600}.uk .who li small{display:block;font-weight:400;font-size:14px;color:var(--muted)}
 .uk .two ul{padding-left:20px}.uk .two li{margin-bottom:10px}
+/* voter guide */
+.uk .ans{display:flex;align-items:center;gap:18px;margin:22px 0 6px;font-size:20px;line-height:1.35;max-width:none}.uk .ans b{flex:none;font-size:clamp(60px,7vw,96px);line-height:1;letter-spacing:-.05em;color:var(--gold)}.uk .ans.no b{color:var(--foam)}.uk .ans span{max-width:46ch}
+.uk #vres{margin-top:8px}.uk .big4{margin-top:18px}.uk .who .fig{font-size:44px;font-weight:800;line-height:1;letter-spacing:-.04em;color:var(--gold);margin-bottom:8px}
+.uk .dates{list-style:none;margin:30px 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:4px solid var(--teal)}
+.uk .dates li{position:relative;padding:24px 18px 0 0}.uk .dates li::before{content:"";position:absolute;top:-13px;left:0;width:22px;height:22px;border-radius:50%;background:var(--teal);border:4px solid #04192c}.uk .dates .on::before{background:var(--gold)}
+.uk .dates b{display:block;font-size:30px;letter-spacing:-.03em;line-height:1.1;margin-bottom:6px}.uk .dates .on b{color:var(--gold)}
+.uk .four{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 36px;margin:26px 0}.uk .four .fig{font-size:27px;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin-bottom:8px;color:var(--gold)}
+.uk table{width:100%;border-collapse:collapse;margin:20px 0}.uk th,.uk td{text-align:left;padding:14px 12px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}.uk thead th{color:var(--muted);font-weight:600;font-size:15px}
+.uk .ids td{font-size:19px;font-weight:700}.uk .ids .n{color:var(--muted);font-weight:400}
 @media(max-width:900px){
-.uk .stage{display:contents}.uk .maplay{gap:12px}.uk .ctl,.uk .jump,.uk .legend{margin:0}.uk .jump{order:1}.uk .panel{order:2}.uk .legend{order:3}.uk .hero,.uk .maplay,.uk .two{grid-template-columns:minmax(0,1fr)}.uk .who{grid-template-columns:1fr 1fr}.uk .hero{padding-top:28px;gap:0}.uk .hero-t{padding-bottom:16px}.uk .hero-map{height:min(120vw,640px)}
+.uk .stage{display:contents}.uk .maplay{gap:12px}.uk .ctl,.uk .jump,.uk .legend{margin:0}.uk .jump{order:1}.uk .panel{order:2}.uk .legend{order:3}.uk .hero,.uk .maplay,.uk .two{grid-template-columns:minmax(0,1fr)}.uk .four{grid-template-columns:1fr 1fr}.uk .who{grid-template-columns:1fr 1fr}.uk .hero{padding-top:28px;gap:0}.uk .hero-t{padding-bottom:16px}.uk .hero-map{height:min(120vw,640px)}
 }
 @media(max-width:600px){
 .uk .uknav nav a{padding:10px 11px;font-size:14px}.uk .wrap{padding-inline:18px}.uk .who{grid-template-columns:minmax(0,1fr)}.uk .maptop .find{flex-basis:100%}.uk .mapbox{height:66vh}.uk .ctl .seg{width:100%}.uk .ctl .seg button{flex:1;padding:0 4px}.uk .find>button{padding:0 20px}
 .uk .nat{grid-template-columns:56px 1fr}.uk .nat h3{order:-1;grid-column:1/-1}.uk .nat b{text-align:left}.uk .dots i{width:22px;height:22px}.uk .dots span{flex-basis:100%;margin:0}
 .uk .panel{padding:20px}.uk .count{white-space:normal}
+.uk .four,.uk .dates{grid-template-columns:minmax(0,1fr)}.uk .dates{border-top:0;border-left:4px solid var(--teal);margin-left:10px}.uk .dates li{padding:0 0 24px 26px}.uk .dates li::before{top:6px;left:-13px}.uk .ids td{font-size:15px}.uk .ids th{font-size:13px}.uk .ans{align-items:flex-start;font-size:18px}.uk .uknav{gap:6px}.uk .uknav nav{margin-left:-10px}.uk .uknav nav a{padding:10px 9px}
 }
 .uk #ukmap path[class^="p-"]{fill:var(--c)}

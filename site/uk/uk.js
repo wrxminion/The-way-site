@@ -1,4 +1,4 @@
-/* The Way UK: map, postcode lookup and "who decides what" (/uk/).
+/* The Way UK: map, postcode lookup, voter guide and "who decides what" (/uk/).
    Shapes and postcodes are fixed files. data/members.json holds today's members and is refreshed daily (tools/uk/README.md).
    A postcode is looked up in this page: only its first letter reaches our server, as the name of the file to load. */
 'use strict';
@@ -136,19 +136,25 @@ const note = (t, x) => { sel = null; mark(); panel.innerHTML = `<h2>${esc(t)}</h
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/ +/g, ' ').trim();
 const matches = q => { const n = norm(q); if (n.length < 2) return []; return W.map(w => { const a = norm(w[1]), b = norm(w[4]); return [a.startsWith(n) ? 0 : (' ' + a).includes(' ' + n) ? 1 : (' ' + b).includes(' ' + n) ? 2 : a.includes(n) ? 3 : 9, w]; }).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0]).slice(0, 7).map(x => x[1]); };
 const PC = /^([A-Z]{1,2})(\d[A-Z\d]?) ?(\d)([A-Z]{2})$/, shards = {};
+const asPostcode = q => q.toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^(.+)(\d[A-Z]{2})$/, '$1 $2').match(PC);
+/* [seat, Scottish or Welsh area, units, council number] for one postcode, or an error */
+async function postcode(m) {
+  const r = shards[m[1][0]] ||= await fetch(`data/pc/${m[1][0]}.json`).then(r => { if (!r.ok) throw r.status; return r.json(); });
+  const hit = (r[`${m[1]}${m[2]} ${m[3]}`] || []).find(x => x[2].match(/../g).includes(m[4]));
+  if (!hit) throw 404;
+  return hit;
+}
 const devFor = w => w[2] === 'W' ? devAt(w[8]) : null;
 function toUK() { if (layer !== 'W') { layer = 'W'; press($('#layers'), $('[data-l=W]')); draw(); } only = null; }
 async function find(q) {
   await ready; hideSug(); if (!q.trim()) return;
-  if (location.hash !== '#map') location.hash = 'map';
+  if (location.hash !== '#map') { location.hash = 'map'; await new Promise(r => addEventListener('hashchange', r, {once: true})); }
   toUK(); $$('#legend button').forEach(x => x.setAttribute('aria-pressed', false));
-  const up = q.toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^(.+)(\d[A-Z]{2})$/, '$1 $2'), m = up.match(PC);
+  const m = asPostcode(q), up = m && m[0];
   if (m) {
     if (m[1] === 'BT') { note('Northern Ireland postcode', 'Northern Ireland postcodes need a separate licence, so this lookup does not have them yet. Click your seat on the map, or type its name, such as Belfast East or Foyle.'); setBox([...HOME.N]); return; }
     try {
-      const r = shards[m[1][0]] ||= await fetch(`data/pc/${m[1][0]}.json`).then(r => { if (!r.ok) throw r.status; return r.json(); });
-      const hit = (r[`${m[1]}${m[2]} ${m[3]}`] || []).find(x => x[2].match(/../g).includes(m[4]));
-      if (!hit) throw 404;
+      const hit = await postcode(m);
       const w = W.find(x => x[0] === hit[0]), d = hit[1] ? D.areas.find(a => a[0] === hit[1] && a[2] === w[2]) : devFor(w);
       select(w, d, 'Found from ' + up); zoomTo(w[0]); reveal();
     } catch (e) { note('We could not find ' + up, 'Check the postcode and try again, or type the name of your town or MP.'); setBox(homeBox()); }
@@ -166,6 +172,64 @@ qm.addEventListener('input', () => { const m = /\d/.test(qm.value) ? [] : matche
 qm.addEventListener('keydown', e => { const l = $$('li', sug); if (e.key === 'Escape') return hideSug(); if (!l.length || !/^Arrow(Up|Down)$/.test(e.key)) return; e.preventDefault(); let i = l.findIndex(x => x.ariaSelected === 'true'); i = (i + (e.key === 'ArrowDown' ? 1 : -1) + l.length) % l.length; l.forEach((x, j) => x.setAttribute('aria-selected', j === i)); });
 sug.addEventListener('pointerdown', e => { const l = e.target.closest('li'); if (l) { e.preventDefault(); qm.value = l.dataset.n; find(l.dataset.n); } });
 qm.addEventListener('blur', () => setTimeout(hideSug, 150));
+
+/* ---------- voter guide for 6 May 2027 ---------- */
+const X = 'Put a cross next to your choice. If your ward elects more than one councillor, the ballot paper says how many you can pick.', RANK = 'Number your choices 1, 2, 3 and so on. Stop whenever you like.';
+const GUIDE = {
+  E: {dates: [['19 April', 'Register to vote, by midnight'], ['20 April', 'Ask for a postal vote, by 5pm'], ['27 April', 'Ask for a proxy vote or a free voter ID certificate, by 5pm'], ['6 May', 'Vote, 7am to 10pm']],
+    id: ['Yes', 'Bring photo ID. A <a href="https://www.gov.uk/how-to-vote/photo-id-youll-need">passport, driving licence or older person\'s bus pass</a> works, even if it is out of date.'], age: 18, how: X,
+    names: 'Candidates have until 8 April. Councils publish the names the next day.', src: [['West Berkshire Council', 'https://www.westberks.gov.uk/local-elections-2027'], ['Folkestone & Hythe council', 'https://www.folkestone-hythe.gov.uk/elections/timetable2027']]},
+  S: {dates: [['19 April', 'Register to vote'], ['20 April', 'Ask for a postal vote, by 5pm'], ['27 April', 'Ask for a proxy vote, by 5pm'], ['6 May', 'Vote, 7am to 10pm']],
+    id: ['No', 'You do not need photo ID for council elections in Scotland.'], age: 16, how: RANK, names: 'Candidates have until 2 April, 4pm. Your council publishes the names after that.', src: [['Electoral Management Board for Scotland', 'https://www.emb.scot/downloads/file/1252/directions-to-ros-and-eros-slge2027']]},
+  W: {dates: [['19 April', 'Register to vote'], ['20 April', 'Ask for a postal vote, by 5pm'], ['27 April', 'Ask for a proxy vote, by 5pm'], ['6 May', 'Vote, 7am to 10pm']],
+    id: ['No', 'You do not need photo ID for council elections in Wales.'], age: 16, how: X, names: 'Candidate details are due on <a href="https://vote.wales/">vote.wales</a> from 10 April.', src: [['Electoral Management Board for Wales', 'https://www.dbcc.gov.wales/electoral-management-board/12-26/local-council-elections-2027-recommendations-and-directions']],
+    extra: 'Wales is moving to automatic registration: the <a href="https://www.gov.wales/automatic-voter-registration-be-introduced-across-wales">Welsh Government says</a> councils will add people who can vote and write to tell them. Check that you are on the list.'},
+  N: {dates: [['15 April', 'Ask for a postal or proxy vote, by 5pm. Start an online postal form by midnight on 14 April'], ['19 April', 'Register to vote'], ['6 May', 'Vote, 7am to 10pm'], ['7 to 11 May', 'Votes are counted, the Assembly first']], on: 2,
+    id: ['Yes', 'Bring photo ID. See <a href="https://www.eoni.org.uk/voting/what-photo-id-do-i-need-to-vote/">what works in Northern Ireland</a>. It can be out of date.'], age: 18, how: RANK + ' You get two papers: white for the Assembly, yellow for the council.',
+    names: 'Candidates have until 8 April, 1pm.', src: [['Electoral Office for Northern Ireland', 'https://www.eoni.org.uk/media/11tbbcl4/operational-plan-combined-elections-2027-final.pdf']]}
+};
+let V = null, C = null, vnat = 'E';
+const plain = s => s.replace(/, (City|County) of$/, '');
+const yes = (word, text) => `<p class="ans${word === 'No' ? ' no' : ''}"><b>${word}</b><span>${text}</span></p>`;
+function councilLine(n) {
+  const name = esc(plain(n)), mayor = V.mayors.find(m => m.councils.includes(n)), also = mayor ? ` You also choose the mayor of ${mayor.name}.` : '';
+  if (V.whole.includes(n)) return yes('Yes', `Every seat on ${name} council is up.${also}`);
+  if (V.part.includes(n)) return yes('Yes', `About a third of the seats on ${name} council are up. Most areas vote, but not always every ward.${also}`);
+  if (mayor) return yes('Yes', `You choose the mayor of ${mayor.name}. ${name} council itself does not vote in 2027.`);
+  if (V.surrey.includes(n)) return yes('No', `${name} is in Surrey, which elected its two new councils in May 2026.`);
+  if (V.london.includes(n)) return yes('No', `${name} is in London. Every London borough voted in May 2026.`);
+  return yes('No', `We found no council election in ${name} in May 2027.`);
+}
+function guide(n, lines, from) {
+  const g = GUIDE[n]; vnat = n; press($('#vnat'), $(`[data-n=${n}]`, $('#vnat')));
+  const all = {E: yes('215', 'councils in England vote. Type your postcode to see if yours is one of them.'), S: yes('32', 'councils vote: every council in Scotland, all 1,226 seats.'),
+    W: yes('22', 'councils vote: every council in Wales, all 1,234 seats.'), N: yes('90', 'Assembly seats and 462 council seats: the whole of Northern Ireland votes, twice.')}[n];
+  const none = lines && lines.every(l => l.includes('ans no'));
+  $('#vres').innerHTML = `${from ? `<p class="facts">${esc(from)}</p>` : ''}${lines ? lines.join('') : all}` + (none
+    ? '<p>A parish council or a by-election could still vote that day. Your council\'s website will say. You can <a href="https://www.gov.uk/register-to-vote">register now</a> to be ready for the next one.</p>'
+    : `<ol class="dates">${g.dates.map(([d, t], i) => `<li${i === (g.on ?? 3) ? ' class="on"' : ''}><b>${d}</b><span>${t}</span></li>`).join('')}</ol>
+    <p><a class="cta" href="https://www.gov.uk/register-to-vote">Register on GOV.UK</a></p>
+    <div class="who"><div><h3>Photo ID</h3><p class="fig">${g.id[0]}</p><p>${g.id[1]}</p></div><div><h3>Voting age</h3><p class="fig">${g.age}</p><p>On the day of the vote.</p></div><div><h3>How to mark the paper</h3><p>${g.how}</p></div></div>
+    ${g.extra ? `<p>${g.extra}</p>` : ''}<p>${g.names}</p><p class="note">Dates from ${g.src.map(([t, u]) => `<a href="${u}">${esc(t)}</a>`).join(' and ')}.</p>`);
+}
+async function findVote(q) {
+  if (!q.trim()) return; await votesReady; await ready;
+  const m = asPostcode(q);
+  if (m && m[1] === 'BT') return guide('N', null, 'Found from ' + m[0]);
+  if (m) {
+    try {
+      const h = await postcode(m), w = W.find(x => x[0] === h[0]), n = C.names[h[3]];
+      return guide(w[2], [w[2] === 'E' ? n ? councilLine(n) : yes('?', 'We could not match this postcode to a council.') : yes('Yes', `Every seat on ${esc(plain(n))} council is up.`)], 'Found from ' + m[0]);
+    } catch (e) { $('#vres').innerHTML = `<h3>We could not find ${esc(m[0])}</h3><p>Check the postcode and try again, or type the name of your town or MP.</p>`; return; }
+  }
+  const w = matches(q)[0];
+  if (!w) { $('#vres').innerHTML = `<h3>No match for ${esc(q)}</h3><p>Try a full postcode, the name of your seat, or the name of your MP.</p>`; return; }
+  const list = (C.seats[w[0]] || []).map(i => C.names[i]);
+  guide(w[2], w[2] === 'N' ? null : list.map(n => w[2] === 'E' ? councilLine(n) : yes('Yes', `Every seat on ${esc(plain(n))} council is up.`)), `${w[1]}${list.length > 1 ? `. This seat covers ${list.length} councils, so type your postcode to see which is yours` : ''}`);
+}
+$('#vnat').addEventListener('click', e => { const b = e.target.closest('button'); if (b) guide(b.dataset.n); });
+$('#vfind').addEventListener('submit', e => { e.preventDefault(); $('#q-vote').blur(); findVote($('#q-vote').value).then(() => { if (innerWidth <= 900) goTo($('#vres')); }); });
+guide('E');
 
 /* ---------- pan, zoom, click ---------- */
 const toMap = e => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse()); return [p.x, p.y]; };
@@ -212,5 +276,7 @@ const ready = Promise.all([get('data/shapes.json'), get('data/members.json')]).t
   $('#heroSvg').innerHTML = W.map(x => `<path d="${x[9]}"/>`).join('');
   draw(); const eg = W.find(x => x[1] === 'Cardiff East'); select(eg, devFor(eg), 'Shown as an example');
 });
+const votesReady = Promise.all([get('data/votes-2027.json'), get('data/councils.json')]).then(([v, c]) => { V = v; C = c; });
+votesReady.catch(() => { $('#vres').innerHTML = '<h3>The council list did not load</h3><p>Check your connection and reload the page.</p>'; });
 ready.catch(() => { panel.innerHTML = '<h2>The map did not load</h2><p>Check your connection and reload the page.</p>'; });
 }
