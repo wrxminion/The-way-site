@@ -28,6 +28,12 @@ const ok = (c, m) => { console.log((c ? 'pass: ' : 'FAIL: ') + m); if (!c) fails
   ok(listed.every((n) => councils.names.includes(n)) && votes.whole.length === 135 && votes.part.length === 80 && !votes.whole.some((n) => votes.part.includes(n)), '215 English councils vote, each a real council, none listed twice');
   ok(Object.keys(members.mps).every((c) => shapes.seats.some((s) => s[0] === c)), 'every MP belongs to a seat on the map');
 
+  const funds = JSON.parse(fs.readFileSync(path.join(ROOT, 'uk/data/money-parties.json'))), register = JSON.parse(fs.readFileSync(path.join(ROOT, 'uk/data/money-mps.json')));
+  ok(funds.gifts.every((g) => funds.donors[g[0]] && funds.parties[g[1]] && g.length === 8) && funds.periods.length === 4, 'every party gift has a donor, a party and four periods');
+  ok(funds.parties.every((p, i) => p.v.every((v, k) => k === 3 || Math.abs(v[0] - funds.gifts.filter((g) => g[1] === i).reduce((t, g) => t + g[4 + k], 0)) < 400)), 'donor amounts add up to each party total');
+  ok(Object.keys(register.mps).every((c) => shapes.seats.some((s) => s[0] === c)) && Object.values(register.mps).every((m) => m.items.every((i) => register.donors[i[1]])), 'every MP with money has a seat and every entry has a donor');
+  ok(!/[A-Z]{1,2}\d[A-Z\d]? ?\d[A-Z]{2}\b/.test(JSON.stringify([funds, register.donors])), 'no postcode is in the donor lists');
+
   await new Promise((r) => server.listen(0, r));
   const base = 'http://127.0.0.1:' + server.address().port;
   const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
@@ -46,7 +52,7 @@ const ok = (c, m) => { console.log((c ? 'pass: ' : 'FAIL: ') + m); if (!c) fails
     await page.locator('#heroSvg path').last().waitFor({ state: 'attached', timeout: 8000 }).catch(() => problems.push('the map did not draw'));
     await page.waitForTimeout(900);
     await shot('home', true);
-    for (const v of ['home', 'map', 'vote', 'powers']) {
+    for (const v of ['home', 'map', 'vote', 'powers', 'money']) {
       await page.goto(base + '/uk/#' + v); await page.waitForTimeout(250);
       ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), at(v + ' has no sideways scroll'));
     }
@@ -91,6 +97,25 @@ const ok = (c, m) => { console.log((c ? 'pass: ' : 'FAIL: ') + m); if (!c) fails
     await page.click('[data-s=hex]'); await page.waitForTimeout(150); await shot('equal-seats');
     ok(!problems.length, at('no script errors or blocked content') + (problems.length ? ' ' + problems.slice(0, 4).join(' | ') : ''));
 
+    // Money: parties, donors and MPs, both ways.
+    await page.goto(base + '/uk/#money'); await page.locator('#mbars a').first().waitFor();
+    const panel = async () => (await page.locator('#mpanel').innerText()).replace(/\s+/g, ' ');
+    const money = async (q) => { await page.fill('#q-money', q); await page.press('#q-money', 'Enter'); await page.waitForTimeout(400); return panel(); };
+    const sizes = () => page.locator('#mbars a i').evaluateAll((l) => l.map((e) => parseFloat(e.style.getPropertyValue('--w'))).filter((n) => !isNaN(n)));
+    for (const i of [0, 1, 2, 3]) { await page.click('#mper [data-i="' + i + '"]'); const w = await sizes(); ok(w.length > 5 && w[0] === 100 && w.every((n, k) => !k || n <= w[k - 1]), at('money, period ' + i + ' ranks parties by size')); }
+    await page.click('#mper [data-i="0"]'); await shot('money', true);
+    t = await money('Labour Party'); ok(/^Labour Party £[\d.]+m in \d+ donations/.test(t) && /Unite the Union/.test(t), at('money, a party lists its donors'));
+    await shot('money-party');
+    t = await money('unite the union'); ok(/^Unite the Union Trade union/.test(t) && /Labour £/.test(t) && /Reported by \d+ MPs/.test(t), at('money, a donor lists parties and MPs'));
+    await shot('money-donor');
+    t = await money('CF10 1EP'); ok(t.includes(members.mps[shapes.seats.find((s) => s[1] === 'Cardiff South and Penarth')[0]][0]), at('money, a postcode opens its MP'));
+    await page.goto(base + '/uk/#money/mp-MKF'); await page.waitForTimeout(400); t = await panel();
+    ok(t.includes(members.mps.MKF[0]) && /Official entry \d+/.test(t), at('money, a link opens an MP with official entries')); await shot('money-mp');
+    ok(/matches "zzqq"/.test((await money('zzqq'), await page.locator('#mmsg').innerText())), at('money, no match says so'));
+    await page.goto(base + '/uk/#money/donor-ben-peter-delo'); await page.waitForTimeout(400); ok(/^Ben Delo/.test(await panel()), at('money, another spelling opens the same donor'));
+    ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), at('money has no sideways scroll with a name open'));
+    ok(!asked.some((u) => /unite%20|zzqq|CF10/i.test(u)), at('money, no request carries what was typed'));
+
     // An empty seat (after a resignation or a death) must not break the page.
     const gone = shapes.seats.find((s) => s[1] === 'Makerfield')[0];
     await page.route('**/uk/data/members.json', (r) => { const m = JSON.parse(JSON.stringify(members)); delete m.mps[gone]; r.fulfill({ json: m }); });
@@ -105,10 +130,10 @@ const ok = (c, m) => { console.log((c ? 'pass: ' : 'FAIL: ') + m); if (!c) fails
     for (const width of widths) {
       const page = await (await browser.newContext({ viewport: { width, height: width < 761 ? 844 : 900 }, reducedMotion: 'reduce' })).newPage();
       const covered = [];
-      for (const v of ['home', 'map', 'vote', 'powers']) {
+      for (const v of ['home', 'map', 'vote', 'powers', 'money']) {
         await page.goto(base + '/uk/#' + v);
         await page.locator('.way-bubble').first().waitFor({ state: 'attached', timeout: 8000 });
-        const q = { map: ['#q-map', 'CF10 1EP'], vote: ['#q-vote', 'FY8 1LW'] }[v];
+        const q = { map: ['#q-map', 'CF10 1EP'], vote: ['#q-vote', 'FY8 1LW'], money: ['#q-money', 'Labour Party'] }[v];
         if (q) { await page.fill(q[0], q[1]); await page.press(q[0], 'Enter'); await page.locator(q[0]).blur(); }
         await page.waitForTimeout(400);
         covered.push(...await page.evaluate(async (view) => {
