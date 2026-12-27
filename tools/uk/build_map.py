@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Write site/uk/data/shapes.json and site/uk/data/pc/*.json (the UK map and the postcode lookup).
+"""Write site/uk/data/shapes.json, councils.json and pc/*.json (the UK map and the postcode lookup).
 
   python3 tools/uk/build_map.py <checkout of github.com/mysociety/2025-constituencies> [--out site/uk/data]
 
 Needs geopandas, shapely 2.1+ and pyarrow. Run it again only when boundaries or postcodes change. Coordinates are British
 National Grid in units of 100 metres, with y counted down from the top so an SVG can use them as they are.
 """
-import argparse, json, os
+import argparse, csv, glob, json, os
 import geopandas as gpd, pandas as pd, shapely
 
 TOP = 1230000
@@ -78,17 +78,34 @@ def main():
     areas = [[r.three_code, r['name'], NATION[r.country], text(r.region_name), path(r.geometry), r.gss] for _, r in dev.sort_values('name').iterrows()]
     save(os.path.join(a.out, 'shapes.json'), {'seats': seats, 'areas': areas})
 
-    # One postcode file for each first letter: {"AB10 1": [[seat, Scottish or Welsh area, "ABAD.."]]}
+    # Councils in England, Scotland and Wales (names as of May 2023) and the council of every postcode, from OS Code-Point Open.
+    raw = a.source + '/data/raw/external/'
+    lad = pd.read_parquet(raw + 'Local_Authority_Districts_May_2023_UK_BFC_V2_179125415192200502.parquet', columns=['LAD23CD', 'LAD23NM'])
+    lad = lad[lad.LAD23CD.str[0] != 'N'].sort_values('LAD23CD')
+    number = {code: i for i, code in enumerate(lad.LAD23CD)}
+    council = {}
+    for file in glob.glob(raw + 'codepo/csv/*.csv'):
+        with open(file, encoding='utf-8') as f:
+            for r in csv.reader(f):
+                council[r[0].replace(' ', '')] = number.get(r[8], -1)
+
+    # One postcode file for each first letter: {"AB10 1": [[seat, Scottish or Welsh area, "ABAD..", council number]]}
     pc = pd.read_parquet(src + '/uk_parliament_2025_postcode_lookup/postcodes_with_con.parquet')
     own = pd.read_parquet(src + '/senedd_scottish_parliament_2026_postcode_lookup/postcode_lookup_minimal.parquet').set_index('postcode').gss
     pc['seat'] = pc.short_code.str[-3:]
     pc['area'] = pc.postcode.map(own).map({x[5]: x[0] for x in areas}).fillna('')
+    pc['council'] = pc.postcode.str.replace(' ', '').map(council).fillna(-1).astype(int)
     pc['first'], pc['sector'], pc['unit'] = pc.postcode.str[0], pc.postcode.str[:-2], pc.postcode.str[-2:]
     for letter, rows in pc.groupby('first'):
         out = {}
-        for (sector, seat, area), units in rows.groupby(['sector', 'seat', 'area']).unit:
-            out.setdefault(sector, []).append([seat, area, ''.join(sorted(units))])
+        for (sector, seat, area, num), units in rows.groupby(['sector', 'seat', 'area', 'council']).unit:
+            out.setdefault(sector, []).append([seat, area, ''.join(sorted(units)), int(num)])
         save(os.path.join(a.out, 'pc', letter + '.json'), out)
+    # The councils inside each seat, biggest first. Slivers under 1 in 100 of the seat's postcodes are left out.
+    inside = {}
+    for seat, rows in pc[pc.council >= 0].groupby('seat').council:
+        inside[seat] = [int(c) for c, n in rows.value_counts().items() if n >= len(rows) / 100]
+    save(os.path.join(a.out, 'councils.json'), {'names': list(lad.LAD23NM), 'seats': inside})
     print('%d seats, %d Scottish and Welsh areas, %d postcodes' % (len(seats), len(areas), len(pc)))
 
 

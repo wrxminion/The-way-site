@@ -23,6 +23,9 @@ const ok = (c, m) => { console.log((c ? 'pass: ' : 'FAIL: ') + m); if (!c) fails
   const shapes = JSON.parse(fs.readFileSync(path.join(ROOT, 'uk/data/shapes.json')));
   ok(shapes.seats.length === 650 && new Set(shapes.seats.map((s) => s[0])).size === 650, '650 seats, each with its own code');
   ok(shapes.areas.every((a) => (members.areas[a[0]] || []).length) && Object.keys(members.regions).length === 8 && Object.keys(members.assembly).length === 18, 'every Scottish, Welsh and Northern Ireland area has members');
+  const votes = JSON.parse(fs.readFileSync(path.join(ROOT, 'uk/data/votes-2027.json'))), councils = JSON.parse(fs.readFileSync(path.join(ROOT, 'uk/data/councils.json')));
+  const listed = [...votes.whole, ...votes.part, ...votes.london, ...votes.surrey, ...votes.mayors.flatMap((m) => m.councils)];
+  ok(listed.every((n) => councils.names.includes(n)) && votes.whole.length === 135 && votes.part.length === 80 && !votes.whole.some((n) => votes.part.includes(n)), '215 English councils vote, each a real council, none listed twice');
   ok(Object.keys(members.mps).every((c) => shapes.seats.some((s) => s[0] === c)), 'every MP belongs to a seat on the map');
 
   await new Promise((r) => server.listen(0, r));
@@ -43,11 +46,21 @@ const ok = (c, m) => { console.log((c ? 'pass: ' : 'FAIL: ') + m); if (!c) fails
     await page.locator('#heroSvg path').last().waitFor({ state: 'attached', timeout: 8000 }).catch(() => problems.push('the map did not draw'));
     await page.waitForTimeout(900);
     await shot('home', true);
-    for (const v of ['home', 'map', 'powers']) {
+    for (const v of ['home', 'map', 'vote', 'powers']) {
       await page.goto(base + '/uk/#' + v); await page.waitForTimeout(250);
       ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), at(v + ' has no sideways scroll'));
     }
     await shot('powers', true);
+    const vote = async (q) => { await page.fill('#q-vote', q); await page.press('#q-vote', 'Enter'); await page.waitForTimeout(350); return (await page.locator('#vres').innerText()).replace(/\s+/g, ' '); };
+    await page.goto(base + '/uk/#vote'); await page.waitForTimeout(300);
+    for (const [q, want, what] of [['FY8 1LW', /Yes Every seat on Fylde council/, 'whole council'], ['OL16 1AE', /Yes About a third of the seats on Rochdale/, 'part of a council'],
+      ['WA1 1UH', /Yes You choose the mayor of Cheshire and Warrington/, 'mayor only'], ['SW1A 1AA', /No Westminster is in London/, 'London'], ['GU1 3EL', /No Guildford is in Surrey/, 'Surrey'], ['SN1 2JH', /No We found no council election in Swindon/, 'no vote'],
+      ['G1 1AB', /Glasgow City council is up.*19 April.*27 April.*Photo ID No .*age 16/i, 'Scotland'], ['CF10 1EP', /Cardiff council is up.*Photo ID No .*age 16/i, 'Wales'], ['BT1 5GS', /90 Assembly seats.*15 April.*Photo ID Yes .*age 18/i, 'Northern Ireland'],
+      ['HU1 2AA', /Kingston upon Hull council/, 'a council whose list name ends in "City of"'], ['ZZ9 9ZZ', /could not find/, 'unknown postcode'], ['Barrow', /Westmorland and Furness.*mayor of Cumbria/, 'a place name']]) {
+      const got = await vote(q); ok(want.test(got), at('voter guide, ' + what) + (want.test(got) ? '' : ': ' + got.slice(0, 160)));
+      if (q === 'FY8 1LW') await shot('vote', true);
+    }
+    await page.goto(base + '/uk/#powers'); await page.waitForTimeout(250);
     for (const [n, own] of [['S', 'Scottish Parliament'], ['C', 'Senedd'], ['N', 'Northern Ireland Assembly'], ['E', 'No separate parliament']]) {
       await page.click('#pnat [data-n=' + n + ']');
       ok((await page.locator('#who').innerText()).includes(own), at('who decides: ' + own));
@@ -57,7 +70,8 @@ const ok = (c, m) => { console.log((c ? 'pass: ' : 'FAIL: ') + m); if (!c) fails
     let t = await page.locator('#panel').innerText();
     ok(/^7\b/.test(t) && t.includes('Cardiff South and Penarth') && t.includes('Senedd: Caerdydd Penarth'), at('CF10 1EP shows its MP and Senedd area'));
     ok(await page.locator('#panel .mem li').count() === 6, at('six Senedd members are named'));
-    ok(await page.evaluate((w) => { const r = document.querySelector(w > 900 ? '.maptop' : '#panel').getBoundingClientRect(), b = document.querySelector('.hb-bar'); return r.top >= (b ? b.getBoundingClientRect().bottom - 1 : 0) && r.top < innerHeight / 2; }, width), at('the answer is on screen, not under the banner'));
+    const box = await page.evaluate((w) => { const r = document.querySelector(w > 900 ? '.maptop' : '#panel').getBoundingClientRect(), b = document.querySelector('.hb-bar'); return [Math.round(r.top), b ? Math.round(b.getBoundingClientRect().bottom) : 0, innerHeight]; }, width);
+    ok(box[0] >= box[1] - 1 && box[0] < box[2] / 2, at('the answer is on screen, not under the banner') + ' ' + box);
     await shot('map');
     t = await find('G1 1AB'); ok(/^9\b/.test(t) && t.includes('Glasgow East') && t.includes('Glasgow Central'), at('G1 1AB shows its MP and Scottish Parliament area'));
     ok(await page.locator('#panel .mem li').count() === 8, at('eight Scottish Parliament members are named'));
@@ -66,7 +80,7 @@ const ok = (c, m) => { console.log((c ? 'pass: ' : 'FAIL: ') + m); if (!c) fails
     t = await find('ZZ9 9ZZ'); ok(/could not find/.test(t), at('an unknown postcode says so'));
     t = await find('foyle'); ok(/^6\b/.test(t) && t.includes('Foyle') && await page.locator('#panel .mem li').count() === 5, at('a seat name works, with five Assembly members'));
     t = await find('Orkney'); ok(t.includes('Orkney and Shetland'), at('part of a seat name works'));
-    ok(!asked.some((u) => /CF10|1EP|G1%20|SW1A|foyle/i.test(u)), at('no request carries what was typed'));
+    ok(!asked.some((u) => /CF10|1EP|G1%20|SW1A|FY8|OL16|foyle|barrow/i.test(u)), at('no request carries what was typed'));
     ok(asked.filter((u) => !u.startsWith(base)).every((u) => /cloudflareinsights/.test(u)), at('no outside requests'));
     for (const l of ['S', 'C', 'N', 'W']) {
       await page.click('[data-l=' + l + ']');
