@@ -1,0 +1,103 @@
+/* The Way UK (/uk/). Everything is scoped to .uk so the shared header and footer keep their own look. */
+.uk{--deep:#041626;--line:#a7f0e933;--gold:#ffd166;--teal:#4cc5bd;--serif:Georgia,serif;display:block;overflow-x:clip;padding-top:22px;font-size:16px;line-height:1.6}
+.uk *{min-width:0}
+.uk .wrap{max-width:1240px;margin:0 auto;padding:0 max(24px,4vw)}
+/* UK pages row and the US / UK switch */
+.uk .uknav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding-block:18px 0}
+.uk .uknav nav{display:flex;gap:4px;margin-left:-13px}
+.uk .uknav nav a{padding:10px 13px;border-radius:99px;color:var(--foam);text-decoration:none;font-weight:600;font-size:15px}
+.uk .uknav nav a:hover{background:#0e3a50}.uk .uknav nav a[aria-current]{background:#0e3a50;color:var(--aqua)}
+/* party colours: the dot and the map area share one value */
+.uk .p-Lab{--c:#e8354f}
+.uk .p-Con{--c:#2f86e0}
+.uk .p-LD{--c:#f9a11b}
+.uk .p-Ref{--c:#12c1dc}
+.uk .p-SNP{--c:#f7e463}
+.uk .p-SF{--c:#1f8a5f}
+.uk .p-Grn{--c:#6cc24a}
+.uk .p-DUP{--c:#d4654a}
+.uk .p-PC{--c:#3fae8c}
+.uk .p-SDLP{--c:#8fd3a8}
+.uk .p-APNI{--c:#e6c229}
+.uk .p-UUP{--c:#7ba7e6}
+.uk .p-TUV{--c:#5470c4}
+.uk .p-YP{--c:#c04a8c}
+.uk .p-RB{--c:#8b6cc4}
+.uk .p-Ind{--c:#b9c7cd}
+.uk .p-Spk{--c:#ffffff}
+.uk .p-PO{--c:#ffffff}
+.uk .p-PBP{--c:#e05aa0}
+.uk .p-Oth{--c:#a08a6a}
+.uk .p-none{--c:#8298a1}
+.uk [hidden]{display:none!important}
+.uk .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.uk a{color:var(--aqua);text-underline-offset:3px}
+.uk :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.uk h1,.uk h2{font-family:var(--serif);font-weight:400;letter-spacing:-.03em;line-height:1.06;margin:0 0 .45em;text-wrap:balance}
+.uk h1{font-size:clamp(38px,5vw,68px)}.uk h2{font-size:clamp(28px,3.2vw,42px)}
+.uk h3{font-size:18px;margin:0 0 6px}
+.uk p{margin:0 0 1em;max-width:68ch}
+.uk .lede{font-size:18px;color:#d8eef2}.uk .note{font-size:14px;color:var(--muted)}
+.uk .edition{display:flex;margin:0;border:1px solid var(--aqua);border-radius:99px;overflow:hidden;font-weight:700;font-size:15px;flex:none}
+.uk .edition>*{padding:8px 15px;text-decoration:none}.uk .edition b{background:var(--aqua);color:#052b3b}
+.uk .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;padding-block:44px 0}
+.uk .hero-t{padding-bottom:44px}.uk .hero h1{font-size:clamp(48px,7.4vw,104px);letter-spacing:-.055em;line-height:.98}
+.uk .big{font-size:clamp(20px,2.2vw,27px);line-height:1.35;margin-bottom:.7em}.uk .big b{font-size:2.1em;line-height:1;letter-spacing:-.04em;color:var(--gold)}
+.uk .hero-map{position:relative;display:block;height:min(80vh,740px);align-self:end;color:var(--foam)}
+.uk .hero-map svg{width:100%;height:100%;filter:drop-shadow(0 24px 34px #01111d99)}
+.uk .hero-map path{fill:#5ed0c7;stroke:#0c4a60;stroke-width:9}
+.uk .hero-map span{position:absolute;right:0;top:16%;background:#031521;border:1px solid var(--aqua);border-radius:99px;padding:10px 18px;font-weight:700}
+.uk .find{position:relative;display:flex;gap:8px;max-width:560px;margin-bottom:12px}
+.uk .find input{flex:1;height:54px;border:1px solid #86d4d38a;background:#04192b;color:var(--foam);border-radius:99px;padding:0 22px;font:inherit;font-size:17px}
+.uk .find input::placeholder{color:#a9c6cf}
+.uk button{font:inherit;color:inherit;cursor:pointer}
+.uk .find>button,.uk .cta{display:inline-block;border:0;background:var(--aqua);color:#052b3b;border-radius:99px;padding:0 26px;height:54px;line-height:54px;font-weight:800;text-decoration:none}
+.uk .cta{height:48px;line-height:48px}
+.uk .try{display:flex;gap:8px;flex-wrap:wrap;align-items:center;color:var(--muted)}.uk .try button{background:none;border:1px solid var(--line);border-radius:99px;padding:8px 15px;min-height:44px;font-weight:600;color:var(--aqua)}
+.uk #sug{position:absolute;z-index:9;top:60px;left:0;right:0;margin:0;padding:6px;list-style:none;background:#04192b;border:1px solid #86d4d38a;border-radius:18px;box-shadow:0 18px 40px #000a}
+.uk #sug li{padding:10px 14px;border-radius:12px;cursor:pointer}.uk #sug li:hover,.uk #sug li[aria-selected=true]{background:#0e3a50}.uk #sug small{color:var(--muted);display:block}
+.uk .field{padding-block:clamp(44px,5vw,76px)}.uk .deep{background:#04192ccc}
+.uk .nations{display:grid;gap:18px;margin-top:28px}
+.uk .nat{display:grid;grid-template-columns:190px 70px 1fr;align-items:center;gap:6px 18px}
+.uk .nat b{font-size:46px;line-height:1;letter-spacing:-.04em;color:var(--gold);text-align:right}.uk .nat h3{margin:0;font-size:20px}
+.uk .dots{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.uk .dots i{width:30px;height:30px;border-radius:50%;background:var(--teal)}.uk .dots i.m{background:var(--foam)}.uk .dots span{margin-left:8px;color:#d8eef2}
+.uk .two{display:grid;grid-template-columns:1fr 1fr;gap:40px 72px}
+.uk .count{font-size:22px;font-weight:600;margin:0 0 8px;white-space:nowrap}.uk .count b{margin-right:.12em;font-size:clamp(66px,8vw,112px);line-height:.95;letter-spacing:-.055em;color:var(--gold);font-weight:800}
+.uk .top2{display:flex;justify-content:space-between;align-items:end;gap:20px 50px;flex-wrap:wrap;padding-block:56px 40px}.uk .top2>div{flex:1 1 420px}
+
+/* map */
+.uk .maptop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 40px;padding-block:28px 18px}.uk .maptop h1{margin:0;font-size:clamp(34px,4vw,54px)}.uk .maptop .find{flex:0 1 480px;margin:0}
+.uk .maplay{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);gap:20px;align-items:start}
+.uk .ctl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.uk .seg{display:flex;background:#04192b;border:1px solid var(--line);border-radius:99px;padding:3px}
+.uk .seg button{border:0;background:none;border-radius:99px;min-height:40px;padding:0 14px;font-weight:600;font-size:14px;color:#d8eef2}.uk .seg button[aria-pressed=true]{background:var(--aqua);color:#052b3b}
+.uk .mapbox{position:relative;height:min(74vh,760px);background:#0a3247;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.uk #ukmap{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}.uk #ukmap.drag{cursor:grabbing}
+.uk #ukmap path{stroke:#06202f;stroke-width:.7;vector-effect:non-scaling-stroke;fill:var(--teal);cursor:pointer}
+.uk #ukmap path:hover{filter:brightness(1.22)}.uk #ukmap path.dim{opacity:.16}.uk #ukmap path.sel{stroke:#fff;stroke-width:3}.uk #ukmap.plain path.sel{fill:var(--gold)}.uk #ukmap path.back{fill:#12495f;stroke:none;pointer-events:none}
+.uk .zoom{position:absolute;right:12px;top:12px;display:grid;gap:6px}.uk .zoom button,.uk .jump button{min-width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:#04192bee;font-weight:700}.uk .zoom button{font-size:20px}.uk .zoom button:last-child{font-size:14px}
+.uk .jump{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.uk .jump button{height:40px;padding:0 13px;border-radius:99px;font-size:14px;font-weight:600}
+.uk #tip{position:absolute;pointer-events:none;margin:0;padding:8px 12px;background:#031521f2;border:1px solid var(--line);border-radius:12px;font-size:14px;line-height:1.4;max-width:240px;z-index:3}.uk #tip b{display:block}
+.uk #hint{position:absolute;inset:auto 0 45%;margin:auto;width:max-content;background:#031521f2;padding:10px 18px;border-radius:99px;pointer-events:none}
+.uk .legend{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px}
+.uk .legend button{display:flex;align-items:center;gap:8px;min-height:40px;border:1px solid transparent;background:none;border-radius:99px;padding:0 11px;font-size:14px}.uk .legend button:hover,.uk .legend button[aria-pressed=true]{border-color:var(--aqua);background:#04192b}
+.uk .legend i,.uk .chip i,.uk .mem i{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c)}
+.uk .panel{background:#04192be8;border:1px solid var(--line);border-radius:22px;padding:24px}
+.uk .panel h2{font-size:32px;margin:0 0 2px}.uk .panel h3{margin:22px 0 4px;padding-top:18px;border-top:1px solid var(--line)}
+.uk .panel .tot{display:flex;align-items:center;gap:14px;margin:0 0 16px;line-height:1.3;font-weight:600}.uk .panel .tot b{font-size:64px;line-height:.9;letter-spacing:-.05em;color:var(--gold)}
+.uk .mp{font-size:25px;font-weight:700;line-height:1.2;margin:12px 0 2px}.uk .chip{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.uk .mem{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:7px}.uk .mem li{display:flex;gap:10px;align-items:baseline}.uk .mem i{width:11px;height:11px}.uk .mem small{color:var(--muted);font-size:14px}
+.uk .facts{color:var(--muted);margin:6px 0 0;font-size:15px}.uk .acts{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}.uk .acts a{border:1px solid var(--aqua);border-radius:99px;padding:10px 16px;text-decoration:none;font-weight:600;font-size:15px}
+.uk #mapnote{padding-block:16px 48px}
+/* who decides */
+.uk .big4{width:fit-content;max-width:100%}.uk .who{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin:32px 0}.uk .who h2{font-size:28px}.uk .who .own h2{color:var(--gold)}.uk .who p{color:#d8eef2}.uk .who ul{list-style:none;padding:0;margin:0}.uk .who li{padding:11px 0;border-top:1px solid var(--line);font-size:17px;font-weight:600}.uk .who li small{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+.uk .two ul{padding-left:20px}.uk .two li{margin-bottom:10px}
+@media(max-width:900px){
+.uk .stage{display:contents}.uk .maplay{gap:12px}.uk .ctl,.uk .jump,.uk .legend{margin:0}.uk .jump{order:1}.uk .panel{order:2}.uk .legend{order:3}.uk .hero,.uk .maplay,.uk .two{grid-template-columns:minmax(0,1fr)}.uk .who{grid-template-columns:1fr 1fr}.uk .hero{padding-top:28px;gap:0}.uk .hero-t{padding-bottom:16px}.uk .hero-map{height:min(120vw,640px)}
+}
+@media(max-width:600px){
+.uk .uknav nav a{padding:10px 11px;font-size:14px}.uk .wrap{padding-inline:18px}.uk .who{grid-template-columns:minmax(0,1fr)}.uk .maptop .find{flex-basis:100%}.uk .mapbox{height:66vh}.uk .ctl .seg{width:100%}.uk .ctl .seg button{flex:1;padding:0 4px}.uk .find>button{padding:0 20px}
+.uk .nat{grid-template-columns:56px 1fr}.uk .nat h3{order:-1;grid-column:1/-1}.uk .nat b{text-align:left}.uk .dots i{width:22px;height:22px}.uk .dots span{flex-basis:100%;margin:0}
+.uk .panel{padding:20px}.uk .count{white-space:normal}
+}
+.uk #ukmap path[class^="p-"]{fill:var(--c)}
