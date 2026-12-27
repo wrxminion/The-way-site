@@ -1,0 +1,54 @@
+name: UK money
+
+# Who funds each UK party and MP, copied to the ledger-data branch, which the deploy publishes as /uk/data/money-*.json.
+# MPs: every day, from Parliament's register (mySociety's public copy, about every two weeks new).
+# Parties: Mondays and Fridays, from the Electoral Commission's donations file (new every quarter, on a Thursday, corrected in between).
+# No secret is needed. tools/uk/refresh_money.py stops without writing when an answer looks wrong. Main is not touched.
+# Each source runs on its own, so one that is down does not hold back the other.
+
+on:
+  schedule:
+    - cron: '41 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ledger-data
+  cancel-in-progress: false
+
+jobs:
+  money:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Copy the latest money files to the ledger-data branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -eu
+          URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git clone -q --depth=1 -b ledger-data "$URL" /tmp/data
+          failed=""
+          refresh() {
+            OUT="/tmp/data/uk-money-$1.json"
+            test -f "$OUT" || cp "site/uk/data/money-$1.json" "$OUT"
+            python3 tools/uk/refresh_money.py "$1" --out "$OUT" || failed="$failed $1"
+          }
+          refresh mps
+          DAY=$(date -u +%u)
+          if [ "$EVENT" = workflow_dispatch ] || [ "$DAY" = 1 ] || [ "$DAY" = 5 ]; then refresh parties; fi
+          cd /tmp/data
+          git add uk-money-*.json
+          if git diff --cached --quiet; then echo "No change."; else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -q -m "UK money"
+            git push -q origin HEAD:ledger-data
+          fi
+          if [ -n "$failed" ]; then echo "Not refreshed:$failed. The last good copy stays in place."; exit 1; fi

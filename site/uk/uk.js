@@ -13,12 +13,14 @@ const dot = p => `<i class="p-${p}"></i>`;
 /* scroll to a part of the page, below whatever the site header and its banner keep on screen */
 const goTo = el => { el.style.scrollMarginTop = Math.max(60, $('.hb-bar')?.offsetHeight || 0) + 8 + 'px'; el.scrollIntoView(); };
 const views = $$('[data-view]').map(v => v.dataset.view);
+let shown;
 function route(e) {
-  const v = location.hash.slice(1) || 'home'; if (!views.includes(v)) return;
+  const v = location.hash.slice(1).split('/')[0] || 'home'; if (!views.includes(v)) return; /* #money/mp-AFM: the part after the slash belongs to money.js */
+  const moved = v !== shown; shown = v;
   $$('[data-view]').forEach(s => s.hidden = s.dataset.view !== v);
   $$('#nav a').forEach(a => a.hash === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   document.title = $(`[data-view=${v}]`).dataset.title + ' | The Way UK';
-  if (e) goTo($('#main'));
+  if (e && moved) goTo($('#main'));
 }
 addEventListener('hashchange', route); route();
 
@@ -127,7 +129,7 @@ function show() {
     <h2>${esc(w[1])}</h2>${w[10] ? `<p class="facts" lang="cy">${esc(w[10])}</p>` : ''}${how ? `<p class="facts">${esc(how)}</p>` : ''}
     <p class="mp">${esc(w[4])}</p>${w[5] ? `<p class="chip">${dot(w[5])}${w[5] === 'Spk' ? 'The Speaker' : PARTY[w[5]] + ' MP'}</p>` : '<p class="facts">Voters here will choose a new MP in a by-election.</p>'}
     ${w[6] ? `<p class="facts">${w[6].toLocaleString('en-GB')} voters when the lines were drawn</p>` : ''}${more}
-    <p class="acts"><a href="https://members.parliament.uk/FindYourMP">Check with Parliament</a><a href="https://www.writetothem.com/">Write to them</a></p>`;
+    <p class="acts"><a href="https://members.parliament.uk/FindYourMP">Check with Parliament</a><a href="https://www.writetothem.com/">Write to them</a>${w[5] ? `<a href="#money/mp-${w[0]}">Who funds this MP?</a>` : ''}</p>`;
 }
 const reveal = () => { if (innerWidth <= 900) requestAnimationFrame(() => goTo(panel)); };
 const note = (t, x) => { sel = null; mark(); panel.innerHTML = `<h2>${esc(t)}</h2><p>${x}</p>`; };
@@ -278,5 +280,6 @@ const ready = Promise.all([get('data/shapes.json'), get('data/members.json')]).t
 });
 const votesReady = Promise.all([get('data/votes-2027.json'), get('data/councils.json')]).then(([v, c]) => { V = v; C = c; });
 votesReady.catch(() => { $('#vres').innerHTML = '<h3>The council list did not load</h3><p>Check your connection and reload the page.</p>'; });
+window.UK = {$, $$, esc, dot, PARTY, EMPTY, press, goTo, get, ready, norm, matches, asPostcode, postcode, seats: () => W}; /* used by money.js */
 ready.catch(() => { panel.innerHTML = '<h2>The map did not load</h2><p>Check your connection and reload the page.</p>'; });
 }

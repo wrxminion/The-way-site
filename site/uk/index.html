@@ -10,13 +10,13 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/members/waybar.css?v=30">
 <link rel="stylesheet" href="/site-shared.css?v=1">
-<link rel="stylesheet" href="uk.css?v=3">
+<link rel="stylesheet" href="uk.css?v=4">
 </head>
 <body>
 <header id="waybar" class="waybar"><a class="wb-logo" href="/">The Way</a><nav class="wb-right" aria-label="Sign in"><a class="wb-pill" href="/members/">Sign in</a></nav></header>
 <main class="uk" id="main">
 <div class="wrap uknav">
-  <nav aria-label="UK pages" id="nav"><a href="#home" aria-current="page">Home</a><a href="#map">Your area</a><a href="#vote">Vote</a><a href="#powers">Who decides</a></nav>
+  <nav aria-label="UK pages" id="nav"><a href="#home" aria-current="page">Home</a><a href="#map">Your area</a><a href="#vote">Vote</a><a href="#powers">Who decides</a><a href="#money">Money</a></nav>
   <p class="edition"><a href="/">US site</a><b>UK</b></p>
 </div>
 
@@ -138,8 +138,45 @@
     <p class="note" id="whosrc"></p>
   </div></div>
 </section>
+<!-- MONEY -->
+<section data-view="money" data-title="Who funds UK parties and MPs?" hidden>
+  <div class="wrap top2"><div>
+    <h1>Who funds UK parties and MPs?</h1>
+    <p class="count" id="mtop"></p>
+    <p class="lede">Parties must report their larger donations. MPs must report donations, gifts and trips. Pick a name to see who gave, and who else they gave to.</p>
+  </div></div>
+  <div class="field deep"><div class="wrap">
+    <h2>What each party was given</h2>
+    <div class="seg big4" id="mper" role="group" aria-label="Period"></div>
+    <div class="bars" id="mbars" aria-live="polite"><p>Loading the donations.</p></div>
+    <p class="note" id="mbarnote"></p>
+  </div></div>
+  <div class="field" id="trail"><div class="wrap">
+    <h2>Follow the money</h2>
+    <form class="find" id="mfind"><label class="sr" for="q-money">Party, donor, MP or postcode</label><input id="q-money" type="search" autocomplete="off" placeholder="Party, donor, MP or postcode" maxlength="80" role="combobox" aria-expanded="false" aria-controls="msug"><button>Find</button><ul id="msug" class="sug" role="listbox" hidden></ul></form>
+    <p class="note" id="mmsg" role="status">Your full postcode never leaves your device.</p>
+    <div class="trail"><div class="web" id="mweb"></div><div class="panel" id="mpanel" aria-live="polite"></div></div>
+  </div></div>
+  <div class="field deep"><div class="wrap two">
+    <div><h2>MPs who reported the most support</h2><p class="note" id="mpnote"></p><ol class="rank" id="mprank"></ol></div>
+    <div><h2>Donors who gave MPs the most support</h2><p class="note">The same 12 months, all MPs added up.</p><ol class="rank" id="mdrank"></ol></div>
+  </div></div>
+  <div class="field"><div class="wrap two">
+    <div><h2>Where this comes from</h2>
+    <p>Parties: the <a href="https://search.electoralcommission.org.uk/">Electoral Commission's donations register</a><span data-mthrough></span>. MPs: <a href="https://www.parliament.uk/mps-lords-and-offices/standards-and-financial-interests/parliamentary-commissioner-for-standards/registers-of-interests/register-of-members-financial-interests/">Parliament's Register of Members' Financial Interests</a><span data-mregister></span>, from the copy <a href="https://github.com/mysociety/parl_register_interests">mySociety</a> keeps (CC BY 4.0).</p>
+    <p class="note">Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a> and Parliamentary information licensed under the <a href="https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/">Open Parliament Licence v3.0</a>.</p></div>
+    <div><h2>How to read it</h2><ul>
+      <li>A donation is legal and normal. It does not show that anyone did anything in return.</li>
+      <li>Do not add an MP's figures to a party's. A gift to a local party that is linked to an MP can be in both.</li>
+      <li>Parties report gifts above £11,180, or above £2,230 to a local branch. Smaller gifts are not here.</li>
+      <li>Names are matched by spelling, and by company number where there is one. One donor can still appear twice, and two people can share a name.</li>
+      <li>These are gifts, not loans. Money that parties borrow is reported separately.</li>
+      <li>MPs' pay, second jobs, shares and property are in the register but not on this page yet.</li></ul></div>
+  </div></div>
+</section>
 <noscript><p class="wrap">The map and the postcode lookup need JavaScript. You can also <a href="https://members.parliament.uk/FindYourMP">find your MP on Parliament's site</a>.</p></noscript>
 </main>
-<script src="uk.js?v=2"></script>
+<script src="uk.js?v=3"></script>
+<script src="money.js?v=1"></script>
 <script src="/members/waybar.js?v=80" defer></script>
 </body></html>
