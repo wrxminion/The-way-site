@@ -1,0 +1,91 @@
+// Browser test for the UK pages (site/uk/). Serves site/ with the live security policy and runs headless Chromium.
+// Usage: node tools/test-uk.js [screenshot-dir]    (needs the `playwright` package and a Chromium; CHROME=/path to choose one)
+'use strict';
+const http = require('http'), fs = require('fs'), path = require('path');
+const { chromium } = require('playwright');
+const ROOT = path.resolve(__dirname, '..', 'site');
+const SHOTS = process.argv[2] || '';
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp' };
+const CSP = "default-src 'none'; style-src 'self'; script-src 'self' https://static.cloudflareinsights.com; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
+const server = http.createServer((req, res) => {
+  let p = decodeURIComponent(req.url.split('?')[0]);
+  if (p.endsWith('/')) p += 'index.html';
+  const f = path.join(ROOT, p);
+  if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end('nf'); }
+  res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream', 'Content-Security-Policy': CSP });
+  fs.createReadStream(f).pipe(res);
+});
+let fails = 0;
+const ok = (c, m) => { console.log((c ? 'pass: ' : 'FAIL: ') + m); if (!c) fails++; };
+
+(async () => {
+  const members = JSON.parse(fs.readFileSync(path.join(ROOT, 'uk/data/members.json')));
+  const shapes = JSON.parse(fs.readFileSync(path.join(ROOT, 'uk/data/shapes.json')));
+  ok(shapes.seats.length === 650 && new Set(shapes.seats.map((s) => s[0])).size === 650, '650 seats, each with its own code');
+  ok(shapes.areas.every((a) => (members.areas[a[0]] || []).length) && Object.keys(members.regions).length === 8 && Object.keys(members.assembly).length === 18, 'every Scottish, Welsh and Northern Ireland area has members');
+  ok(Object.keys(members.mps).every((c) => shapes.seats.some((s) => s[0] === c)), 'every MP belongs to a seat on the map');
+
+  await new Promise((r) => server.listen(0, r));
+  const base = 'http://127.0.0.1:' + server.address().port;
+  const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
+  await Promise.all([1440, 390].map(async (width) => {
+    const page = await (await browser.newContext({ viewport: { width, height: width > 600 ? 900 : 844 }, hasTouch: width < 600, reducedMotion: 'reduce' })).newPage();
+    page.setDefaultTimeout(8000);
+    const problems = [], asked = [];
+    page.on('console', (m) => { if (/Content Security Policy|Refused|violat/i.test(m.text()) && !/cloudflareinsights/.test(m.text())) problems.push(m.text()); });
+    page.on('pageerror', (e) => { console.log('  page error:', e.message); problems.push(e.message); });
+    page.on('request', (r) => asked.push(r.url()));
+    const at = (n) => width + ': ' + n;
+    const shot = async (n, full) => { if (SHOTS) await page.screenshot({ path: path.join(SHOTS, n + '-' + width + '.png'), fullPage: !!full }); };
+    const find = async (q) => { await page.fill('#q-map', q); await page.press('#q-map', 'Enter'); await page.waitForTimeout(300); return page.locator('#panel').innerText(); };
+
+    await page.goto(base + '/uk/');
+    await page.locator('#heroSvg path').last().waitFor({ state: 'attached', timeout: 8000 }).catch(() => problems.push('the map did not draw'));
+    await page.waitForTimeout(900);
+    await shot('home', true);
+    for (const v of ['home', 'map', 'powers']) {
+      await page.goto(base + '/uk/#' + v); await page.waitForTimeout(250);
+      ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), at(v + ' has no sideways scroll'));
+    }
+    await shot('powers', true);
+    for (const [n, own] of [['S', 'Scottish Parliament'], ['C', 'Senedd'], ['N', 'Northern Ireland Assembly'], ['E', 'No separate parliament']]) {
+      await page.click('#pnat [data-n=' + n + ']');
+      ok((await page.locator('#who').innerText()).includes(own), at('who decides: ' + own));
+    }
+    await page.goto(base + '/uk/#home'); await page.waitForTimeout(200);
+    await page.click('[data-try="CF10 1EP"]'); await page.waitForTimeout(500);
+    let t = await page.locator('#panel').innerText();
+    ok(/^7\b/.test(t) && t.includes('Cardiff South and Penarth') && t.includes('Senedd: Caerdydd Penarth'), at('CF10 1EP shows its MP and Senedd area'));
+    ok(await page.locator('#panel .mem li').count() === 6, at('six Senedd members are named'));
+    ok(await page.evaluate((w) => { const r = document.querySelector(w > 900 ? '.maptop' : '#panel').getBoundingClientRect(), b = document.querySelector('.hb-bar'); return r.top >= (b ? b.getBoundingClientRect().bottom - 1 : 0) && r.top < innerHeight / 2; }, width), at('the answer is on screen, not under the banner'));
+    await shot('map');
+    t = await find('G1 1AB'); ok(/^9\b/.test(t) && t.includes('Glasgow East') && t.includes('Glasgow Central'), at('G1 1AB shows its MP and Scottish Parliament area'));
+    ok(await page.locator('#panel .mem li').count() === 8, at('eight Scottish Parliament members are named'));
+    t = await find('sw1a1aa'); ok(t.includes('Cities of London and Westminster'), at('a postcode with no space works'));
+    t = await find('BT1 5GS'); ok(/separate licence/.test(t), at('Northern Ireland postcodes say why they are missing'));
+    t = await find('ZZ9 9ZZ'); ok(/could not find/.test(t), at('an unknown postcode says so'));
+    t = await find('foyle'); ok(/^6\b/.test(t) && t.includes('Foyle') && await page.locator('#panel .mem li').count() === 5, at('a seat name works, with five Assembly members'));
+    t = await find('Orkney'); ok(t.includes('Orkney and Shetland'), at('part of a seat name works'));
+    ok(!asked.some((u) => /CF10|1EP|G1%20|SW1A|foyle/i.test(u)), at('no request carries what was typed'));
+    ok(asked.filter((u) => !u.startsWith(base)).every((u) => /cloudflareinsights/.test(u)), at('no outside requests'));
+    for (const l of ['S', 'C', 'N', 'W']) {
+      await page.click('[data-l=' + l + ']');
+      ok(await page.locator('#ukmap path[data-id]').count() === { S: 73, C: 16, N: 18, W: 650 }[l], at('layer ' + l + ' draws every area'));
+    }
+    const fill = await page.evaluate(() => { const p = document.querySelector('#ukmap path.p-Lab'); return p && getComputedStyle(p).fill; });
+    ok(fill === 'rgb(232, 53, 79)', at('party colour reaches the map'));
+    await page.click('[data-s=hex]'); await page.waitForTimeout(150); await shot('equal-seats');
+    ok(!problems.length, at('no script errors or blocked content') + (problems.length ? ' ' + problems.slice(0, 4).join(' | ') : ''));
+
+    // An empty seat (after a resignation or a death) must not break the page.
+    const gone = shapes.seats.find((s) => s[1] === 'Makerfield')[0];
+    await page.route('**/uk/data/members.json', (r) => { const m = JSON.parse(JSON.stringify(members)); delete m.mps[gone]; r.fulfill({ json: m }); });
+    await page.goto(base + '/uk/?empty#map'); await page.waitForTimeout(500);
+    ok(/No member right now/.test(await find('Makerfield')), at('an empty seat says so'));
+    ok(!problems.length, at('an empty seat causes no errors'));
+    await page.close();
+  }));
+  await browser.close(); server.close();
+  console.log(fails ? fails + ' failed' : 'All passed');
+  process.exit(fails ? 1 : 0);
+})();

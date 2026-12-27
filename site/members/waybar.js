@@ -158,6 +158,7 @@
     if (/^\/research\//.test(path)) return 'research-lib';
     if (/^\/money-trail\//.test(path)) return 'money';
     if (/^\/timeline\//.test(path)) return 'timeline';
+    if (/^\/uk\//.test(path)) return 'uk';
     if (/^\/search\//.test(path)) return 'search';
     if (/^\/members\/pull-a-thread/.test(path)) return 'thread';
     if (/^\/results/.test(path)) return 'results';
@@ -254,6 +255,7 @@
       { href: '/research/', label: 'Research', desc: 'What is available, with each item\'s review status', icon: 'research-lib', key: 'research-lib' },
         { href: '/money-trail/', label: 'Money Trail', desc: 'Follow campaign money through the public filings', icon: 'money', key: 'money' },
         { href: '/timeline/', label: 'Timeline', desc: 'Pick a date, or follow a topic: war, health, food and more', icon: 'timeline', key: 'timeline' },
+      { href: '/uk/', label: 'The Way UK', desc: 'Find your MP, on a map of all 650 UK seats', icon: 'map', key: 'uk' },
       { href: TEACH, label: 'Teacher? Parent? Like to have fun?', desc: 'Meet Scuba Steve, who hunts the hallucination shark', icon: 'teacherparent', key: 'teacherparent' }
     ];
     if (d.findings) explore.push({ href: '/members/findings.html', label: 'Findings', desc: 'What members checked, with the verdict', icon: 'findings', key: 'findings' });
@@ -306,6 +308,7 @@
         { href: '/case-studies/', label: 'Election Studies', icon: 'casestudies', key: 'casestudies' },
         { href: '/money-trail/', label: 'Money Trail', desc: 'Follow campaign money through the public filings', icon: 'money', key: 'money' },
         { href: '/timeline/', label: 'Timeline', desc: 'Pick a date, or follow a topic: war, health, food and more', icon: 'timeline', key: 'timeline' },
+        { href: '/uk/', label: 'The Way UK', desc: 'Find your MP, on a map of all 650 UK seats', icon: 'map', key: 'uk' },
         { href: TEACH, label: 'Teacher? Parent? Like to have fun?', desc: 'Meet Scuba Steve, who hunts the hallucination shark', icon: 'teacherparent', key: 'teacherparent' }
       ] },
       { heading: 'Your account', items: [

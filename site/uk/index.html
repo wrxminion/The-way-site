@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex">
+<title>Who speaks for you? | The Way UK</title>
+<meta name="description" content="Type a UK postcode, place or MP and see everyone elected to speak for you: your MP, and your members in the Scottish Parliament, the Senedd or the Northern Ireland Assembly.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/members/waybar.css?v=30">
+<link rel="stylesheet" href="/site-shared.css?v=1">
+<link rel="stylesheet" href="uk.css?v=1">
+</head>
+<body>
+<header id="waybar" class="waybar"><a class="wb-logo" href="/">The Way</a><nav class="wb-right" aria-label="Sign in"><a class="wb-pill" href="/members/">Sign in</a></nav></header>
+<main class="uk" id="main">
+<div class="wrap uknav">
+  <nav aria-label="UK pages" id="nav"><a href="#home" aria-current="page">UK home</a><a href="#map">Your area</a><a href="#powers">Who decides</a></nav>
+  <p class="edition"><a href="/">US site</a><b>UK</b></p>
+</div>
+
+<!-- HOME -->
+<section data-view="home" data-title="Who speaks for you?">
+  <div class="hero wrap">
+    <div class="hero-t">
+      <h1>Are you on The&nbsp;Way?</h1>
+      <p class="big"><b>650</b> seats in Parliament. One of them is yours.</p>
+      <p>Type your postcode to see everyone elected to speak for you, from Westminster to your own nation's parliament.</p>
+      <form class="find" data-find><label class="sr" for="q-home">Postcode, place or MP</label><input id="q-home" type="search" autocomplete="off" placeholder="Postcode, place or MP" maxlength="60"><button>Find</button></form>
+      <p class="try">Try <button type="button" data-try="CF10 1EP">CF10 1EP</button><button type="button" data-try="G1 1AB">G1 1AB</button><button type="button" data-try="Makerfield">Makerfield</button></p>
+      <p class="note">Your full postcode never leaves your device. The lookup runs inside this page.</p>
+    </div>
+    <a class="hero-map" href="#map" aria-label="Open the map of all 650 constituencies"><svg id="heroSvg" viewBox="-40 -40 6640 12300" aria-hidden="true"></svg><span>Open the map</span></a>
+  </div>
+
+  <div class="field deep"><div class="wrap">
+    <h2>Where you live changes how many people speak for you</h2>
+    <p class="lede">Everyone has one MP. Scotland, Wales and Northern Ireland also elect their own parliament or assembly. Councillors come on top of these numbers.</p>
+    <div class="nations" id="nations"></div>
+  </div></div>
+
+  <div class="field" data-until><div class="wrap">
+    <p class="count"><b data-days></b> days</p><h2>to the next big polling day, Thursday 6 May 2027</h2>
+    <p>Councils in many parts of England, every council in Scotland, Wales and Northern Ireland, and the whole Northern Ireland Assembly. Our voter guide is being built now.</p>
+    <p><a class="cta" href="https://www.gov.uk/register-to-vote">Register on GOV.UK</a></p>
+    <p class="note">Sources: <a href="https://www.folkestone-hythe.gov.uk/elections/timetable2027">a council's 2027 election timetable</a> and <a href="https://en.wikipedia.org/wiki/2027_United_Kingdom_local_elections">the list of 2027 local elections</a>. Check with your own council that your area votes.</p>
+  </div></div>
+
+  <div class="field deep"><div class="wrap two">
+    <div><h2>Where this comes from</h2>
+    <p>Boundaries, the equal seats layout and the postcode list: <a href="https://github.com/mysociety/2025-constituencies">mySociety</a> (CC BY 4.0), from the UK boundary commissions, the Office for National Statistics and Automatic Knowledge. We simplified the shapes and trimmed a strip of open sea from Bristol North West.</p>
+    <p>Members: <a href="https://github.com/mysociety/parlparse">mySociety's list of members</a>, read <span data-read>27 December 2026</span>. Party totals matched <a href="https://members.parliament.uk/parties/commons">Parliament's own count</a> on 26 December 2026.</p>
+    <p class="note">Contains OS data © Crown copyright and database right. Contains Royal Mail data © Royal Mail copyright and database right. Contains National Statistics data © Crown copyright and database right. Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.</p></div>
+    <div><h2>What is missing</h2><ul>
+      <li>Northern Ireland postcodes need a separate licence. Pick your seat from the map, or type its name.</li>
+      <li>Council areas and councillors are not on the map yet.</li>
+      <li>A new MP, or an MP who changes party, can take some days to show here.</li>
+      <li>A person has not yet reviewed these pages. If something is wrong, <a href="mailto:shihan@michiinstitute.com">tell us</a>.</li></ul></div>
+  </div></div>
+</section>
+
+<!-- MAP -->
+<section data-view="map" data-title="UK map: find your MP" hidden>
+  <div class="wrap maptop">
+    <h1>Who speaks for you?</h1>
+    <form class="find" data-find><label class="sr" for="q-map">Postcode, place or MP</label><input id="q-map" type="search" autocomplete="off" placeholder="Postcode, place or MP" maxlength="60" role="combobox" aria-expanded="false" aria-controls="sug"><button>Find</button><ul id="sug" role="listbox" hidden></ul></form>
+  </div>
+  <div class="wrap maplay">
+    <div class="stage">
+      <div class="ctl">
+        <div class="seg" id="layers" role="group" aria-label="Which parliament">
+          <button data-l="W" aria-pressed="true">UK MPs</button><button data-l="S">Scotland</button><button data-l="C">Wales</button><button data-l="N">N. Ireland</button>
+        </div>
+        <div class="seg" id="shape" role="group" aria-label="Map shape"><button data-s="geo" aria-pressed="true">Real shape</button><button data-s="hex">Equal seats</button></div>
+        <div class="seg" id="paint" role="group" aria-label="Map colour"><button data-p="party" aria-pressed="true">By party</button><button data-p="plain">Plain</button></div>
+      </div>
+      <div class="mapbox"><svg id="ukmap" role="img" aria-label="Map of UK constituencies. Use the search box to reach any seat by keyboard."></svg>
+        <div class="zoom"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">&minus;</button><button data-z="all">All</button></div>
+        <p id="tip" hidden></p><p id="hint" hidden>Hold Ctrl and scroll to zoom</p>
+      </div>
+      <div class="jump" id="jump"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+  <p class="wrap note" id="mapnote"></p>
+</section>
+
+<!-- WHO DECIDES -->
+<section data-view="powers" data-title="Who decides what?" hidden>
+  <div class="wrap top2"><div><h1>Who decides what?</h1><p class="lede">Pick where you live. The answer to "who do I complain to?" is different in each nation.</p></div></div>
+  <div class="field deep"><div class="wrap">
+    <div class="seg big4" id="pnat" role="group" aria-label="Nation"><button data-n="E" aria-pressed="true">England</button><button data-n="S">Scotland</button><button data-n="C">Wales</button><button data-n="N">Northern Ireland</button></div>
+    <div class="who" id="who"></div>
+    <p class="note" id="whosrc"></p>
+  </div></div>
+</section>
+<noscript><p class="wrap">The map and the postcode lookup need JavaScript. You can also <a href="https://members.parliament.uk/FindYourMP">find your MP on Parliament's site</a>.</p></noscript>
+</main>
+<script src="uk.js?v=1"></script>
+<script src="/members/waybar.js?v=80" defer></script>
+</body></html>

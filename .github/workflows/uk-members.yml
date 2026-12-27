@@ -1,0 +1,43 @@
+name: UK members
+
+# Once a day, read who holds each UK, Scottish, Welsh and Northern Ireland seat and copy the answer to uk-members.json on the
+# ledger-data branch, which the deploy publishes as /uk/data/members.json. No secret: the source is mySociety's public list.
+# tools/uk/refresh_members.py stops without writing when the answer looks wrong. Main is not touched.
+
+on:
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ledger-data
+  cancel-in-progress: false
+
+jobs:
+  members:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Copy today's members to the ledger-data branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git clone -q --depth=1 -b ledger-data "$URL" /tmp/data
+          OUT=/tmp/data/uk-members.json
+          test -f "$OUT" || cp site/uk/data/members.json "$OUT"
+          python3 tools/uk/refresh_members.py --out "$OUT"
+          cd /tmp/data
+          git add uk-members.json
+          if git diff --cached --quiet; then echo "No change."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "UK members"
+          git push -q origin HEAD:ledger-data
