@@ -148,7 +148,7 @@ function hits(q) {
 const hide = () => { sug.hidden = true; sug.innerHTML = ''; qi.setAttribute('aria-expanded', false); };
 qi.addEventListener('input', () => { const h = asPostcode(qi.value) ? [] : hits(qi.value); sug.innerHTML = h.map(x => `<li role="option" data-h="${esc(x[2])}">${esc(x[3])}<small>${esc(x[4])}</small></li>`).join(''); sug.hidden = !h.length; qi.setAttribute('aria-expanded', !!h.length); });
 qi.addEventListener('keydown', e => { const l = $$('li', sug); if (e.key === 'Escape') return hide(); if (!l.length || !/^Arrow(Up|Down)$/.test(e.key)) return; e.preventDefault(); let i = l.findIndex(x => x.ariaSelected === 'true'); i = (i + (e.key === 'ArrowDown' ? 1 : -1) + l.length) % l.length; l.forEach((x, j) => x.setAttribute('aria-selected', j === i)); });
-const open = h => { hide(); qi.blur(); $('#mmsg').textContent = 'Nothing you type here leaves your device.'; if (location.hash === '#money/' + h) goTo($('#trail')); else location.hash = 'money/' + h; };
+const open = h => { hide(); qi.blur(); $('#mmsg').textContent = 'Your full postcode never leaves your device.'; if (location.hash === '#money/' + h) goTo($('#trail')); else location.hash = 'money/' + h; };
 sug.addEventListener('pointerdown', e => { const li = e.target.closest('li'); if (li) { e.preventDefault(); qi.value = li.firstChild.data; open(li.dataset.h); } });
 qi.addEventListener('blur', () => setTimeout(hide, 150));
 $('#mfind').addEventListener('submit', async e => {
