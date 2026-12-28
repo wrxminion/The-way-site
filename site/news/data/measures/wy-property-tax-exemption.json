@@ -2,6 +2,33 @@
  "schema": "theway-news/1",
  "items": [
   {
+   "id": "126411cfe4083b4c",
+   "kind": "news",
+   "title": "A tax test: In conservative Wyoming, voters defeated Proposition 1",
+   "source": "WyoFile",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPelVINzJ0bW1xR3dlS3dfcndfdnhsbTBncVVfOUZfaEY4NUhtZC0wU1BrVVFKLWIwTFlabTBIbHRMTzdFSEFlNzVCTkdlekNYTVhITmlNdHpZeGtfT1lGOWNJOGFDNW42bXl2VGtrTmhpSTd0c1pyaEtQaXpJa2kzSk9YTkEyc21QOGZV?oc=5",
+   "published_at": "2026-12-28",
+   "first_seen_at": "2026-12-28T11:57:57Z",
+   "states": [
+    "wy"
+   ],
+   "places": [],
+   "topics": [],
+   "measures": [],
+   "snapshot": {
+    "status": "not_snapped"
+   },
+   "status": "Unchecked",
+   "about": [
+    {
+     "id": "wy-property-tax-exemption",
+     "kind": "measure",
+     "label": "Proposition 1: Cut the property tax on a home you live in by taking half of the house's value off the tax bill, Wyoming",
+     "page": "guide-wy/measures/property-tax-exemption.html"
+    }
+   ]
+  },
+  {
    "id": "35476ac622f73363",
    "kind": "news",
    "title": "Wyoming Freedom Caucus lawmakers back new attempt to revamp property tax system after Prop. 1’s failure",
@@ -1838,5 +1865,5 @@
    ]
   }
  ],
- "generated_at": "2026-12-01T15:58:14Z"
+ "generated_at": "2026-12-28T12:02:41Z"
 }
