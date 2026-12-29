@@ -2,6 +2,33 @@
  "schema": "theway-news/1",
  "items": [
   {
+   "id": "ddcc1e4269ee5e04",
+   "kind": "news",
+   "title": "A tax test: In conservative Wyoming, voters defeated Proposition 1 - Casper Star-Tribune",
+   "source": "Casper Star-Tribune",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNbURNUlJtNHZaODd5WlZWLXVpM3BIYnFuMndsSTZUMUk3MmFTbGFTZHhxUjBIdHF2MTFoaVBHZzFZRWt5djd0cHdmeVFmNEJFZmZINTdEM1ZraVRZX1ZySzNHT0xEaVBNeHVlSGtuaFlLaWNzeGpoa2V2aHBaN0JsTGRCdDQwUFk5bnFLaERucm9KbFJObUlmTHZEaFcxYWZ0LXpUVHRtand5eUU?oc=5",
+   "published_at": "2026-12-29",
+   "first_seen_at": "2026-12-29T12:02:39Z",
+   "states": [
+    "wy"
+   ],
+   "places": [],
+   "topics": [],
+   "measures": [],
+   "snapshot": {
+    "status": "not_snapped"
+   },
+   "status": "Unchecked",
+   "about": [
+    {
+     "id": "wy-property-tax-exemption",
+     "kind": "measure",
+     "label": "Proposition 1: Cut the property tax on a home you live in by taking half of the house's value off the tax bill, Wyoming",
+     "page": "guide-wy/measures/property-tax-exemption.html"
+    }
+   ]
+  },
+  {
    "id": "126411cfe4083b4c",
    "kind": "news",
    "title": "A tax test: In conservative Wyoming, voters defeated Proposition 1",
@@ -1865,5 +1892,5 @@
    ]
   }
  ],
- "generated_at": "2026-12-28T12:02:41Z"
+ "generated_at": "2026-12-29T12:10:14Z"
 }
