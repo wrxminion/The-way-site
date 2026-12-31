@@ -132,7 +132,7 @@ def topic_page(t, skel, money_src):
 <link rel="icon" href="/news/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://michiinstitute.com/timeline/{slug}/">
 <script src="/money-trail/nav-early.js?v={v}" data-topic="{view}"></script>
-{links}<link rel="stylesheet" href="/members/waybar.css?v=30">
+{links}<link rel="stylesheet" href="/members/waybar.css?v=31">
 <link rel="stylesheet" href="/money-trail/nav.css?v={v}">
 <link rel="stylesheet" href="/timeline/topics.css?v={v}">
 </head>

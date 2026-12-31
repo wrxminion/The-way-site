@@ -640,3 +640,41 @@ html.wb-bubs-building .wb-dock > :not(.wb-bubbles-toggle),html.wb-bubs-building 
   .waybar.wb-compact .wb-pub{column-gap:18px}
   .waybar.wb-compact .wb-pub a{font-size:14px;letter-spacing:.06em}
 }
+/* D383 (Frank, Dec 31 2026): room for the floating bubbles, so they never sit on a page's text, buttons or boxes. /uk/ has its own copy of this in uk.css.
+   Each side column of bubbles ends 96px in from the edge. The centred page columns stop short of it; the backgrounds still run edge to edge.
+   Wide windows look the same as before, because the page margin there is already bigger than this. A new page layout needs its column added to a list here.
+   tools/test-bubble-room.js checks one page of every layout. */
+@media screen and (min-width:761px){
+  /* page columns with a small padding of their own */
+  html body>:is(main.cs,main.gw,main.wrap,main.layout,main.lk,main.top,main.trail-wrap,.wrap,header.top,.crumbs,.preview-note,.wb-archive,footer.bottom),
+  html .hero-wrap>:is(.top,.essay-top),html .refine-bar>.inner,
+  html main.ocean>:is(.cf-bar,.essay-top,.essay-content,.case-banner,.depth-cta){box-sizing:border-box;width:calc(100% - 184px);margin-inline:auto}
+  /* page columns with none */
+  html body>:is(main#precepts,main.sr-page,.judges-seo),
+  html main.ocean>.follow-box,
+  html .wd-link{box-sizing:border-box;width:calc(100% - 224px);margin-inline:auto}
+  /* full-width sections: --wb-col is the most the section can be wide */
+  html footer:not(.bottom,main:not([class])>footer),html body>header.hero,
+  html main.ocean>:is(.hero,.mapband,.enews,.fourways,.immersive,.end,.notify,.member-end,.cases-hub){box-sizing:border-box;padding-inline:max(24px,min(112px,112px + var(--wb-col,100vw)/2 - 50vw))}
+  html main.ocean>:is(.mapband,.enews){--wb-col:1100px}
+  /* two rows that did not shrink with their page */
+  html .michi-footer-links{flex-wrap:wrap}
+  html .tp-hero>*{flex-shrink:1;min-width:0}html .tp-steve{max-width:100%}
+  /* a page's own floating buttons stand beside the bubbles, not on them */
+  html .otp-jump{right:112px}
+  html .wh-stack{left:112px;max-width:calc(100vw - 224px)}
+}
+/* the Money pages: money.css already leaves this room from 1251px up */
+@media screen and (min-width:761px) and (max-width:1250px){html body>main:not([class]){padding-inline:112px}}
+/* mid-size windows: a slimmer side panel leaves the article a readable width, and the front page's two map links drop under their button */
+@media screen and (min-width:1000px) and (max-width:1180px){html body.wf .wf-grid{grid-template-columns:minmax(0,1fr) 260px;gap:22px}}
+@media screen and (min-width:801px) and (max-width:1250px){html .home .mapband .text-link{display:flex;width:max-content;margin:16px 0 0}}
+/* Phones have no spare width, so the bubbles get their own solid strip at the bottom and the page scrolls behind it.
+   Not on short screens, where the bubbles already sit after the content, and not while typing, when they are hidden. */
+@media screen and (max-width:760px) and (min-height:521px){
+  html.wb-has-bubs{--wb-strip:calc(92px + env(safe-area-inset-bottom))}
+  html.wb-has-bubs body.wb-floating-ready{padding-bottom:var(--wb-strip)}
+  html.wb-has-bubs:not(.wb-typing)::after{content:"";position:fixed;z-index:47;inset:auto 0 0;height:var(--wb-strip);background:#04192b;border-top:1px solid #a7f0e933}
+  html.wb-has-bubs .wb-dock{flex-direction:row;align-items:center}
+  html.wb-has-bubs body:not(.wf-open) :is(.otp-jump,.wf-sheet-btn,.bp-dock,.wh-stack){bottom:calc(var(--wb-strip) + 10px)}
+}

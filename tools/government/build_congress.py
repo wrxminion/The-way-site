@@ -166,7 +166,7 @@ def page(title, desc, canonical, crumbs, body, depth):
             '<title>%s - The Way</title>\n<meta name="description" content="%s">\n'
             '<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
             '<link rel="stylesheet" href="/pages-style.css?v=3">\n'
-            '<link rel="stylesheet" href="/members/waybar.css?v=30">\n'
+            '<link rel="stylesheet" href="/members/waybar.css?v=31">\n'
             '<link rel="stylesheet" href="/government-works.css?v=2">\n'
             '<link rel="stylesheet" href="/government/government.css?v=%s">\n'
             '<link rel="canonical" href="%s">\n'
