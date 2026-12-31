@@ -654,7 +654,7 @@ html.wb-bubs-building .wb-dock > :not(.wb-bubbles-toggle),html.wb-bubs-building 
   html main.ocean>.follow-box,
   html .wd-link{box-sizing:border-box;width:calc(100% - 224px);margin-inline:auto}
   /* full-width sections: --wb-col is the most the section can be wide */
-  html footer:not(.bottom,main:not([class])>footer),html body>header.hero,
+  html footer:not(.bottom,main:is(:not([class]),[class="whale-host"],[class="shark-host"],[class="whale-host shark-host"],[class="shark-host whale-host"])>footer),html body>header.hero,
   html main.ocean>:is(.hero,.mapband,.enews,.fourways,.immersive,.end,.notify,.member-end,.cases-hub){box-sizing:border-box;padding-inline:max(24px,min(112px,112px + var(--wb-col,100vw)/2 - 50vw))}
   html main.ocean>:is(.mapband,.enews){--wb-col:1100px}
   /* two rows that did not shrink with their page */
@@ -664,8 +664,9 @@ html.wb-bubs-building .wb-dock > :not(.wb-bubbles-toggle),html.wb-bubs-building 
   html .otp-jump{right:112px}
   html .wh-stack{left:112px;max-width:calc(100vw - 224px)}
 }
-/* the Money pages: money.css already leaves this room from 1251px up */
-@media screen and (min-width:761px) and (max-width:1250px){html body>main:not([class]){padding-inline:112px}}
+/* the Money and topic timeline pages: money.css already leaves this room from 1251px up. Their main has no class in the file,
+   but whale.js and shark-silhouette.js add theirs when motion is on, so both forms are listed */
+@media screen and (min-width:761px) and (max-width:1250px){html body>main:is(:not([class]),[class="whale-host"],[class="shark-host"],[class="whale-host shark-host"],[class="shark-host whale-host"]){padding-inline:112px}}
 /* mid-size windows: a slimmer side panel leaves the article a readable width, and the front page's two map links drop under their button */
 @media screen and (min-width:1000px) and (max-width:1180px){html body.wf .wf-grid{grid-template-columns:minmax(0,1fr) 260px;gap:22px}}
 @media screen and (min-width:801px) and (max-width:1250px){html .home .mapband .text-link{display:flex;width:max-content;margin:16px 0 0}}
